@@ -5,12 +5,12 @@
   "type": "module",
   "description": "Dailytective: satu kasus detektif setiap hari dari rumah Nenek (prototipe fase 1)",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "node tools/jalan.mjs vite dev",
+    "build": "node tools/jalan.mjs vite build",
+    "preview": "node tools/jalan.mjs vite preview",
     "start": "node build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "test": "vitest run",
+    "test": "node tools/jalan.mjs vitest run",
     "cek-kasus": "tsx tools/cek-kasus.ts",
     "buat-draf": "tsx tools/buat-draf.ts"
   },
