@@ -1,94 +1,77 @@
 {
-  "versi_skema": 1,
+  "versi_skema": 2,
   "id": 1,
   "tanggal": "2026-11-02",
   "judul": "Toples Nastar yang Raib",
   "jenis": "kehilangan",
   "kesulitan": { "bintang": 1, "label": "Senin" },
-  "jatah_periksa": 10,
-  "context_card": {
-    "cerita": "Mbok Sri selesai mengepel ruang tamu pukul 19.00. Pukul 21.00 Nenek mendapati toples nastar untuk tamu besok hilang dari meja kopi. \"Hujan deras begini, pasti masih disembunyikan di ruang tamu,\" kata Nenek.",
-    "clue_awal": [
-      { "id": "A1", "teks": "Yang mengambil toples itu tidak kidal." },
-      { "id": "A2", "teks": "Sarung terlalu tebal untuk muat di rak buku atau lemari kecil. Kalau dibungkus sarung, toplesnya pasti di kolong sofa." },
-      { "id": "A3", "teks": "Mbok Sri tidak pernah membawa apa pun tanpa kantong kresek." }
-    ]
+  "adegan": {
+    "ruangan": "ruang_tamu",
+    "waktu": "malam",
+    "tambah": ["bekas_toples"],
+    "belang": "sofa",
+    "keterangan": "Ruang tamu, pukul 21.00. Yang tersisa di meja kopi hanya bekas lingkaran toples.",
+    "gambar": "2026-11-02.webp"
   },
+  "cerita": "Mbok Sri selesai mengepel ruang tamu pukul 19.00. Pukul 21.00 Nenek mendapati toples nastar untuk tamu besok hilang dari meja kopi. Hujan deras, tidak ada yang keluar rumah: toplesnya pasti dibungkus sesuatu lalu disembunyikan di salah satu sudut ruang tamu.",
   "pilihan": {
-    "siapa":  ["dimas", "sri", "raka"],
-    "pakai":  ["kantong_kresek", "sarung", "tas_belanja"],
+    "siapa": ["dimas", "sri", "raka"],
+    "pakai": ["kantong_kresek", "sarung", "tas_belanja"],
     "dimana": ["kolong_sofa", "rak_buku", "lemari_telepon"]
   },
-  "pengakuan": [],
-  "state_ruangan": {
-    "ruang_tamu": { "tambah": ["jejak_sepatu", "bekas_toples"], "belang": "lantai", "waktu": "malam" }
+  "clue_awal": [
+    { "id": "A1", "teks": "Di dasar tas belanja ada remah nastar. Toplesnya dibawa pakai tas itu." },
+    { "id": "A2", "teks": "Mbok Sri tidak menyentuh tas belanja. Itu tas pasar Nenek, dan ia segan memakainya." }
+  ],
+  "kartu": [
+    { "id": "K1", "judul": "Lemari telepon", "teks": "Pintu lemari telepon wangi parfum mahal, menempel di gagangnya." },
+    { "id": "K2", "judul": "Kesaksian Pak Tono", "teks": "Pak Tono melihat Dimas mengantongi sesuatu ke dalam kantong kresek." },
+    { "id": "K3", "judul": "Kolong sofa", "teks": "Di kolong sofa berceceran remah keripik, masih renyah." },
+    { "id": "K4", "judul": "Rak buku", "teks": "Rak buku bersih bekas dilap. Kainnya bau bawang." }
+  ],
+  "solusi": {
+    "pelaku": "raka",
+    "penugasan": {
+      "raka": { "pakai": "tas_belanja", "dimana": "lemari_telepon" },
+      "dimas": { "pakai": "kantong_kresek", "dimana": "kolong_sofa" },
+      "sri": { "pakai": "sarung", "dimana": "rak_buku" }
+    }
   },
-  "benda": {
-    "rt_lemari":  { "hasil": "clue", "id_clue": "B1", "teks": "Toples nastar ada di dalam lemari kecil, terselip di balik tumpukan buku telepon lama." },
-    "rt_kolong":  { "hasil": "clue", "id_clue": "B2", "teks": "Kolong sofa hanya berisi debu dan sebutir kelereng. Tidak ada bekas benda diseret." },
-    "rt_keset":   { "hasil": "clue", "id_clue": "B3", "teks": "Lantai baru dipel. Satu-satunya jejak baru: sepatu ukuran 42, dari pintu menuju meja kopi." },
-    "rt_sofa":    { "hasil": "clue", "id_clue": "B4", "teks": "Sarung Nenek terlipat di bawah bantal sofa, masih licin bekas setrika." },
-    "rt_kursi":   { "hasil": "clue", "id_clue": "B5", "teks": "Semua kantong kresek di rumah ada di kursi mustard, terlipat segitiga rapi. Tidak satu pun terpakai." },
-    "rt_rak":     { "hasil": "clue", "id_clue": "B6", "teks": "Buku-buku Om Hendra berdebu tebal. Tidak ada satu pun yang bergeser dari tempatnya." },
-    "rt_meja":    { "hasil": "pendukung", "id_clue": "B7", "teks": "Ada bekas lingkaran toples di meja kopi. Di dekatnya tercium wangi parfum yang mahal." },
-    "rt_tirai":   { "hasil": "clue", "id_clue": "B8", "teks": "Tas belanja batik Nenek tergantung di balik tirai. Bagian dalamnya penuh remah nastar." },
-    "rt_jam":     { "hasil": "kosong", "teks": "Jarumnya berdetak normal. Pukul 21.07, kalau kamu penasaran." },
-    "rt_lukisan": { "hasil": "kosong", "teks": "Di balik lukisan cuma ada cicak yang sama kagetnya denganmu." },
-    "rt_telepon": { "hasil": "kosong", "teks": "Telepon berdering sekali, lalu diam. Salah sambung, sepertinya." },
-    "rt_foto":    { "hasil": "kosong", "teks": "Foto Lebaran tahun lalu. Semua tersenyum, kecuali Om Benny yang kesilauan." }
-  },
-  "teks_kosong_bawaan": "Kamu memeriksanya dengan teliti, tapi tidak ada yang mencurigakan.",
-  "solusi": { "siapa": "raka", "pakai": "tas_belanja", "dimana": "lemari_telepon" },
   "logika": {
-    "A1": { "tipe": "atribut_bukan", "atribut": "tangan", "nilai": "kidal" },
-    "A2": { "tipe": "jika_maka", "jika": { "pakai": "sarung" }, "maka": { "dimana": "kolong_sofa" } },
-    "A3": { "tipe": "jika_maka", "jika": { "siapa": "sri" }, "maka": { "pakai": "kantong_kresek" } },
-    "B1": { "tipe": "fakta", "dimana": "lemari_telepon" },
-    "B2": { "tipe": "bukan", "dimana": "kolong_sofa" },
-    "B3": { "tipe": "atribut", "atribut": "sepatu", "nilai": 42 },
-    "B4": { "tipe": "bukan", "pakai": "sarung" },
-    "B5": { "tipe": "bukan", "pakai": "kantong_kresek" },
-    "B6": { "tipe": "bukan", "dimana": "rak_buku" },
-    "B8": { "tipe": "fakta", "pakai": "tas_belanja" }
+    "A1": { "tipe": "sama", "a": { "pelaku": true }, "b": { "pakai": "tas_belanja" } },
+    "A2": { "tipe": "beda", "a": { "siapa": "sri" }, "b": { "pakai": "tas_belanja" } },
+    "K1": { "tipe": "atribut", "ref": { "dimana": "lemari_telepon" }, "atribut": "ciri", "nilai": "parfum_mahal" },
+    "K2": { "tipe": "sama", "a": { "siapa": "dimas" }, "b": { "pakai": "kantong_kresek" } },
+    "K3": { "tipe": "atribut", "ref": { "dimana": "kolong_sofa" }, "atribut": "ciri", "nilai": "ngemil_keripik" },
+    "K4": { "tipe": "atribut", "ref": { "dimana": "rak_buku" }, "atribut": "ciri", "nilai": "tangan_bau_bawang" }
   },
   "penjelasan": [
-    { "teks": "Pelakunya tidak kidal, jadi bukan Dimas.", "bukti": ["A1"] },
-    { "teks": "Tas belanja Nenek di balik tirai penuh remah nastar: toplesnya dibawa dengan tas belanja.", "bukti": ["B8"] },
-    { "teks": "Mbok Sri selalu memakai kantong kresek, jadi bukan dia. Pelakunya Raka, dan jejak sepatu ukuran 42 cocok dengannya.", "bukti": ["A3", "B8", "B3"] },
-    { "teks": "Toples nastar ditemukan di lemari kecil bawah telepon.", "bukti": ["B1"] }
+    { "teks": "Dimas memegang kantong kresek, dan Mbok Sri tidak menyentuh tas belanja. Jadi Mbok Sri memegang sarung, dan tas belanja tinggal milik Raka.", "bukti": ["K2", "A2"] },
+    { "teks": "Toples dibawa pakai tas belanja, jadi pelakunya Raka.", "bukti": ["A1"] },
+    { "teks": "Wangi parfum mahal di lemari telepon cuma milik Raka. Bisa juga dari sisa tempat: Dimas di kolong sofa, Mbok Sri di rak buku.", "bukti": ["K1", "K3", "K4"] }
   ],
   "komentar_nenek": "Raka, Raka… kalau mau bikin konten makan nastar, minta saja. Jangan disembunyikan, nanti semutan.",
   "terjemahan": {
     "en": {
       "judul": "The Missing Jar of Pineapple Tarts",
-      "cerita": "Mbok Sri finished mopping the living room at 7:00 p.m. At 9:00 p.m., Grandma found that the jar of pineapple tarts for tomorrow's guests was gone from the coffee table. \"With rain this heavy, it must still be hidden in the living room,\" said Grandma.",
+      "cerita": "Mbok Sri finished mopping the living room at 7 p.m. At 9 p.m. Grandma found the jar of pineapple tarts for tomorrow's guests gone from the coffee table. It's pouring outside and nobody left the house: the jar must have been wrapped in something and hidden in a corner of the living room.",
+      "adegan": "Living room, 9 p.m. All that's left on the coffee table is the ring where the jar stood.",
       "clue_awal": {
-        "A1": "Whoever took the jar is not left-handed.",
-        "A2": "A sarong is too thick to fit on the bookshelf or in the small cabinet. If the jar was wrapped in a sarong, it must be under the sofa.",
-        "A3": "Mbok Sri never carries anything without a plastic bag."
+        "A1": "There are tart crumbs at the bottom of the shopping bag. The jar was carried off in it.",
+        "A2": "Mbok Sri didn't touch the shopping bag. It's Grandma's market bag and she wouldn't dare."
       },
-      "benda": {
-        "rt_lemari": "The jar of tarts is inside the small cabinet, tucked behind a pile of old phone books.",
-        "rt_kolong": "Under the sofa there's only dust and a single marble. No sign of anything being dragged.",
-        "rt_keset": "The floor was just mopped. The only fresh footprints: size 42 shoes, from the door to the coffee table.",
-        "rt_sofa": "Grandma's sarong is folded under the sofa cushions, still crisp from the iron.",
-        "rt_kursi": "Every plastic bag in the house is on the mustard armchair, folded into neat triangles. Not one has been used.",
-        "rt_rak": "Uncle Hendra's books are thick with dust. Not a single one has moved.",
-        "rt_meja": "There's a round jar mark on the coffee table. Nearby hangs the scent of expensive perfume.",
-        "rt_tirai": "Grandma's batik shopping bag is hanging behind the curtain. The inside is full of tart crumbs.",
-        "rt_jam": "It's ticking normally. 9:07 p.m., if you're curious.",
-        "rt_lukisan": "Behind the painting there's only a gecko, just as startled as you are.",
-        "rt_telepon": "The phone rings once, then goes quiet. Wrong number, probably.",
-        "rt_foto": "Last year's Eid photo. Everyone is smiling, except Uncle Benny, who's squinting into the sun."
+      "kartu": {
+        "K1": { "judul": "Phone cabinet", "teks": "The phone cabinet door smells of expensive perfume, right on the handle." },
+        "K2": { "judul": "Pak Tono's account", "teks": "Pak Tono saw Dimas stuffing something into a plastic bag." },
+        "K3": { "judul": "Under the sofa", "teks": "Chip crumbs are scattered under the sofa, still crunchy." },
+        "K4": { "judul": "Bookshelf", "teks": "The bookshelf has just been wiped. The cloth smells of onions." }
       },
-      "teks_kosong_bawaan": "You check it carefully, but nothing looks suspicious.",
       "penjelasan": [
-        "The culprit isn't left-handed, so it's not Dimas.",
-        "Grandma's shopping bag behind the curtain is full of tart crumbs: the jar was carried in the shopping bag.",
-        "Mbok Sri always uses a plastic bag, so it wasn't her. The culprit is Raka, and the size 42 footprints match him.",
-        "The jar of tarts was found in the small cabinet under the phone."
+        "Dimas had the plastic bag, and Mbok Sri didn't touch the shopping bag. So Mbok Sri had the sarong, which leaves the shopping bag with Raka.",
+        "The jar left in the shopping bag, so the culprit is Raka.",
+        "Expensive perfume on the phone cabinet points to Raka. Or by elimination: Dimas was under the sofa and Mbok Sri at the bookshelf."
       ],
-      "komentar_nenek": "Raka, Raka… if you want to film yourself eating tarts, just ask. Don't hide them, or the ants will get them."
+      "komentar_nenek": "Raka, Raka… if you want to film yourself eating tarts, just ask. Don't hide them, the ants will get in."
     }
   }
 }

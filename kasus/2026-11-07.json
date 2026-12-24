@@ -1,119 +1,95 @@
 {
-  "versi_skema": 1,
+  "versi_skema": 2,
   "id": 6,
   "tanggal": "2026-11-07",
   "judul": "Rendang Lomba yang Mendadak Asam",
   "jenis": "sabotase",
   "kesulitan": { "bintang": 3, "label": "Sabtu" },
-  "jatah_periksa": 10,
-  "context_card": {
-    "cerita": "Nenek memasak rendang untuk lomba masak RT besok, lalu pukul 17.00 pancinya dipindah keluar dapur supaya cepat dingin. Pukul 21.00 rendangnya mendadak asam! Salah satu tersangka berbohong.",
-    "clue_awal": [
-      { "id": "A1", "teks": "Gula hanya ada di dapur. Kalau pakai gula, sabotasenya pasti dilakukan di Dapur." }
-    ]
+  "adegan": {
+    "ruangan": "dapur",
+    "waktu": "malam",
+    "tambah": ["tudung_terbuka"],
+    "belang": "kulkas",
+    "keterangan": "Dapur, pukul 21.00. Nenek mencicipi rendang yang baru dibawa masuk: asam!"
   },
+  "cerita": "Nenek memasak rendang untuk lomba masak RT besok, lalu pukul 17.00 pancinya dipindah keluar dapur supaya cepat dingin. Pukul 21.00 rendangnya mendadak asam! Sore itu empat orang masing-masing memegang satu bumbu dan berada di tempat yang berbeda. Hati-hati: pelakunya sempat menanam satu petunjuk palsu.",
   "pilihan": {
-    "siapa":  ["wati", "lia", "dimas", "raka", "benny"],
-    "pakai":  ["garam", "gula", "cabai_bubuk", "kecap", "cuka"],
-    "dimana": ["dapur", "ruang_tamu", "kamar_nenek", "ruang_kerja", "teras"]
+    "siapa": ["wati", "lia", "dimas", "benny"],
+    "pakai": ["garam", "gula", "cabai_bubuk", "cuka"],
+    "dimana": ["dapur", "ruang_tamu", "teras", "ruang_kerja"]
   },
-  "pengakuan": [
-    { "id": "P1", "oleh": "wati",  "teks": "Aku tidak ke teras sama sekali malam ini." },
-    { "id": "P2", "oleh": "lia",   "teks": "Aku tidak menyentuh garam. Kukuku baru dicat." },
-    { "id": "P3", "oleh": "dimas", "teks": "Aku tidak mengambil gula. Kopiku malam ini pahit." },
-    { "id": "P4", "oleh": "raka",  "teks": "Aku tidak menyentuh botol kecap, sumpah demi followers." },
-    { "id": "P5", "oleh": "benny", "teks": "Aku tidak masuk kamar Ibu malam ini." }
+  "clue_awal": [
+    { "id": "A1", "teks": "Rendangnya asam dan sedikit berkuah. Yang dimasukkan pasti bumbu cair." },
+    { "id": "A2", "teks": "Secarik kertas di meja: \"Pelakunya orang rumah sendiri. Tamu tidak ada yang mendekati panci.\"" },
+    { "id": "A3", "teks": "Gula tidak pernah keluar dari dapur. Toplesnya terlalu berat untuk dibawa." }
   ],
-  "state_ruangan": {
-    "teras": { "tambah": [], "belang": "lantai", "waktu": "malam" },
-    "dapur": { "tambah": [], "belang": "kulkas", "waktu": "malam" },
-    "ruang_tamu": { "tambah": [], "waktu": "malam" },
-    "kamar_nenek": { "tambah": [], "waktu": "malam" },
-    "ruang_kerja": { "tambah": ["kertas_berserakan"], "waktu": "malam" }
+  "bukti_palsu": "A2",
+  "kartu": [
+    { "id": "K1", "judul": "Bekas panci", "teks": "Ada bekas lingkaran panci di meja teras. Panci rendang didinginkan di sana sampai diambil Nenek." },
+    { "id": "K2", "judul": "Kesaksian Sekar", "teks": "Sekar melihat Tante Lia mengaduk teh manis di dapur sepanjang sore." },
+    { "id": "K3", "judul": "Kursi teras", "teks": "Sebuah kipas lipat tertinggal di kursi teras." },
+    { "id": "K4", "judul": "Tutup botol cuka", "teks": "Tutup botol cuka diputar ke arah yang aneh: pemegangnya kidal." },
+    { "id": "K5", "judul": "Ruang tamu", "teks": "Bungkus keripik pedas dan taburan cabai bubuk berserakan di ruang tamu." },
+    { "id": "K6", "judul": "Asbak", "teks": "Di ruang kerja, abu kretek di asbak bercampur sejumput garam yang tumpah." }
+  ],
+  "solusi": {
+    "pelaku": "wati",
+    "penugasan": {
+      "wati": { "pakai": "cuka", "dimana": "teras" },
+      "lia": { "pakai": "gula", "dimana": "dapur" },
+      "dimas": { "pakai": "cabai_bubuk", "dimana": "ruang_tamu" },
+      "benny": { "pakai": "garam", "dimana": "ruang_kerja" }
+    }
   },
-  "benda": {
-    "tk_meja":     { "hasil": "clue", "id_clue": "B1", "teks": "Ada bekas lingkaran panci di meja teras. Panci rendang didinginkan di sini sejak 17.00 sampai diambil Nenek." },
-    "dp_laci":     { "hasil": "clue", "id_clue": "B2", "teks": "Di laci bumbu, bungkus garam masih rapat dilakban. Belum dibuka sama sekali." },
-    "dp_kulkas":   { "hasil": "clue", "id_clue": "B3", "teks": "Botol kecap di pintu kulkas masih tersegel plastik. Kecap yang lain sudah habis sejak minggu lalu." },
-    "rk_meja":     { "hasil": "clue", "id_clue": "B4", "teks": "Semua sachet cabai bubuk dari tukang bakso masih utuh di meja kerja. Tidak ada satu pun yang terbuka." },
-    "kn_ranjang":  { "hasil": "clue", "id_clue": "B5", "teks": "Seprai dan lantai kamar bersih. Tidak ada bau rendang sama sekali; panci tidak pernah masuk ke sini." },
-    "dp_kompor":   { "hasil": "clue", "id_clue": "B6", "teks": "Kompor sudah dingin sejak sore. Panci rendang jelas tidak kembali ke dapur sebelum 21.00." },
-    "rt_meja":     { "hasil": "clue", "id_clue": "B7", "teks": "Meja kopi penuh piring kue tamu arisan. Panci rendang tak pernah mampir ke ruang tamu." },
-    "rk_papan":    { "hasil": "clue", "id_clue": "B8", "teks": "Tulisan di papan: \"Rapat RT 18.00–21.00.\" Ruang Kerja penuh bapak-bapak, tidak ada panci di sini." },
-    "tk_kursi":    { "hasil": "pendukung", "id_clue": "B9", "teks": "Kipas lipat bermotif bunga tertinggal di kursi rotan. Baunya seperti cuka." },
-    "tk_sampah":   { "hasil": "kosong", "teks": "Bak sampah teras berisi daun belimbing. Banyak sekali daun belimbing." },
-    "tk_kandang":  { "hasil": "kosong", "teks": "Ayam-ayam Pak Joko menatapmu. Mereka tidak akan bicara." },
-    "dp_toples":   { "hasil": "kosong", "teks": "Toples kerupuk penuh. Ada uang lipatan di dasarnya, tapi itu urusan Mbok Sri." },
-    "dp_wastafel": { "hasil": "kosong", "teks": "Wastafel bersih. Spons cuci piring sudah setipis rahasia keluarga." },
-    "kn_weker":    { "hasil": "kosong", "teks": "Jam weker disetel pukul 04.00. Nenek mau ke pasar sebelum lomba." },
-    "rk_komputer": { "hasil": "kosong", "teks": "Layar menampilkan slide rapat RT: \"Anggaran Lomba 17-an\". Membosankan, tapi bersih." },
-    "rt_foto":     { "hasil": "kosong", "teks": "Foto Nenek memegang piala lomba rendang tahun lalu. Senyumnya penuh percaya diri." }
-  },
-  "teks_kosong_bawaan": "Kamu memeriksanya dengan teliti, tapi tidak ada yang mencurigakan.",
-  "solusi": { "siapa": "wati", "pakai": "cuka", "dimana": "teras" },
   "logika": {
-    "A1": { "tipe": "jika_maka", "jika": { "pakai": "gula" }, "maka": { "dimana": "dapur" } },
-    "P1": { "tipe": "jika_maka", "jika": { "siapa": "wati" }, "maka": { "bukan": { "dimana": "teras" } } },
-    "P2": { "tipe": "jika_maka", "jika": { "siapa": "lia" }, "maka": { "bukan": { "pakai": "garam" } } },
-    "P3": { "tipe": "jika_maka", "jika": { "siapa": "dimas" }, "maka": { "bukan": { "pakai": "gula" } } },
-    "P4": { "tipe": "jika_maka", "jika": { "siapa": "raka" }, "maka": { "bukan": { "pakai": "kecap" } } },
-    "P5": { "tipe": "jika_maka", "jika": { "siapa": "benny" }, "maka": { "bukan": { "dimana": "kamar_nenek" } } },
-    "B1": { "tipe": "fakta", "dimana": "teras" },
-    "B2": { "tipe": "bukan", "pakai": "garam" },
-    "B3": { "tipe": "bukan", "pakai": "kecap" },
-    "B4": { "tipe": "bukan", "pakai": "cabai_bubuk" },
-    "B5": { "tipe": "bukan", "dimana": "kamar_nenek" },
-    "B6": { "tipe": "bukan", "dimana": "dapur" },
-    "B7": { "tipe": "bukan", "dimana": "ruang_tamu" },
-    "B8": { "tipe": "bukan", "dimana": "ruang_kerja" }
+    "A1": { "tipe": "sifat", "ref": { "pelaku": true }, "kategori": "pakai", "sifat": "cair" },
+    "A2": { "tipe": "atribut", "ref": { "pelaku": true }, "atribut": "tinggal_di_rumah", "nilai": true },
+    "A3": { "tipe": "sama", "a": { "pakai": "gula" }, "b": { "dimana": "dapur" } },
+    "K1": { "tipe": "sifat", "ref": { "pelaku": true }, "kategori": "dimana", "sifat": "luar" },
+    "K2": { "tipe": "sama", "a": { "siapa": "lia" }, "b": { "dimana": "dapur" } },
+    "K3": { "tipe": "atribut", "ref": { "dimana": "teras" }, "atribut": "ciri", "nilai": "bawa_kipas" },
+    "K4": { "tipe": "atribut", "ref": { "pakai": "cuka" }, "atribut": "tangan", "nilai": "kidal" },
+    "K5": { "tipe": "atribut", "ref": { "dimana": "ruang_tamu" }, "atribut": "ciri", "nilai": "ngemil_keripik" },
+    "K6": {
+      "tipe": "dan",
+      "isi": [
+        { "tipe": "atribut", "ref": { "dimana": "ruang_kerja" }, "atribut": "ciri", "nilai": "merokok_kretek" },
+        { "tipe": "sama", "a": { "pakai": "garam" }, "b": { "dimana": "ruang_kerja" } }
+      ]
+    }
   },
   "penjelasan": [
-    { "teks": "Pembohongnya selalu pelaku. Jadi kalau seseorang pelakunya, pengakuannya pasti salah: Bu Wati di teras, Tante Lia pakai garam, Dimas pakai gula, Raka pakai kecap, Om Benny di kamar Nenek.", "bukti": ["P1", "P2", "P3", "P4", "P5"] },
-    { "teks": "Panci rendang didinginkan di meja teras: sabotasenya terjadi di Teras.", "bukti": ["B1"] },
-    { "teks": "Garam, kecap, dan cabai bubuk tidak tersentuh. Gula hanya bisa dipakai di dapur. Yang tersisa: cuka.", "bukti": ["B2", "B3", "B4", "A1"] },
-    { "teks": "Cuka di teras hanya cocok dengan satu pembohong: Bu Wati, yang mengaku tidak ke teras.", "bukti": ["P1", "B1"] }
+    { "teks": "Panci didinginkan di teras, jadi sabotasenya terjadi di teras. Kipas di kursi teras milik Bu Wati: dialah pelakunya.", "bukti": ["K1", "K3"] },
+    { "teks": "Bu Wati bukan orang rumah ini, jadi kertas \"pelakunya orang rumah\" pasti petunjuk palsu yang ditanam pelaku. Hanya satu clue yang palsu, jadi dua clue awal lainnya benar.", "bukti": ["A2"] },
+    { "teks": "Clue awal yang benar bilang bumbunya cair. Dari empat bumbu hanya cuka yang cair, jadi Bu Wati memegang cuka.", "bukti": ["A1"] },
+    { "teks": "Sisanya mengisi grid: gula dan Tante Lia di dapur, Dimas dengan cabai di ruang tamu, Om Benny dengan garam di ruang kerja.", "bukti": ["A3", "K2", "K5", "K6"] }
   ],
-  "komentar_nenek": "Wati, kalau mau menang lomba, masak yang enak. Jangan rendang Nenek yang dikasih cuka.",
+  "komentar_nenek": "Wati, kalau mau menang lomba, masak yang enak. Jangan rendang Nenek yang dikasih cuka. Lalu kertas tadi juga tulisan tanganmu, kan?",
   "terjemahan": {
     "en": {
       "judul": "The Contest Rendang Turns Sour",
-      "cerita": "Grandma cooked rendang for tomorrow's neighborhood cooking contest, and at 5:00 p.m. the pot was moved out of the kitchen to cool. At 9:00 p.m. the rendang suddenly tasted sour! One of the suspects is lying.",
+      "cerita": "Grandma cooked rendang for tomorrow's neighborhood cooking contest, and at 5 p.m. moved the pot out of the kitchen to cool faster. At 9 p.m. the rendang had suddenly gone sour! That afternoon four people each held one seasoning and were each somewhere different. Careful: the culprit managed to plant one fake clue.",
+      "adegan": "Kitchen, 9 p.m. Grandma tastes the rendang she just brought back in: sour!",
       "clue_awal": {
-        "A1": "Sugar is only kept in the kitchen. If sugar was used, the sabotage must have happened in the Kitchen."
+        "A1": "The rendang is sour and a little runny. Whatever went in must have been a liquid.",
+        "A2": "A scrap of paper on the table: \"It was someone from this house. No guest went near the pot.\"",
+        "A3": "The sugar never left the kitchen. The jar is too heavy to carry."
       },
-      "pengakuan": {
-        "P1": "I didn't go to the porch at all tonight.",
-        "P2": "I didn't touch the salt. My nails were just painted.",
-        "P3": "I didn't take any sugar. My coffee was bitter tonight.",
-        "P4": "I didn't touch the soy sauce bottle, I swear on my followers.",
-        "P5": "I didn't go into Mother's bedroom tonight."
+      "kartu": {
+        "K1": { "judul": "Pot ring", "teks": "There's a ring from the pot on the porch table. The rendang cooled there until Grandma fetched it." },
+        "K2": { "judul": "Sekar's account", "teks": "Sekar saw Aunt Lia stirring sweet tea in the kitchen all afternoon." },
+        "K3": { "judul": "Porch chair", "teks": "A folding fan was left on a porch chair." },
+        "K4": { "judul": "Vinegar cap", "teks": "The vinegar cap was twisted the odd way round: whoever held it is left-handed." },
+        "K5": { "judul": "Living room", "teks": "Spicy chip wrappers and a dusting of chili powder are all over the living room." },
+        "K6": { "judul": "Ashtray", "teks": "In the study, clove-cigarette ash in the ashtray is mixed with a pinch of spilled salt." }
       },
-      "benda": {
-        "tk_meja": "There's a round pot mark on the porch table. The rendang pot cooled here from 5:00 p.m. until Grandma took it in.",
-        "dp_laci": "In the spice drawer, the packet of salt is still taped shut. It hasn't been opened at all.",
-        "dp_kulkas": "The soy sauce bottle in the fridge door is still sealed. The other one ran out last week.",
-        "rk_meja": "Every chili powder sachet from the meatball vendor is still on the desk, untouched. Not one has been opened.",
-        "kn_ranjang": "The sheets and the bedroom floor are clean. No smell of rendang at all; the pot never came in here.",
-        "dp_kompor": "The stove has been cold since the afternoon. The rendang pot clearly didn't come back to the kitchen before 9:00 p.m.",
-        "rt_meja": "The coffee table is covered with plates of cake for the savings-club guests. The rendang pot never stopped by the living room.",
-        "rk_papan": "Written on the board: \"Neighborhood meeting 6:00–9:00 p.m.\" The Study was full of men, and there was no pot here.",
-        "tk_kursi": "A folding fan with a floral pattern was left on the rattan chair. It smells like vinegar.",
-        "tk_sampah": "The porch bin is full of starfruit leaves. A lot of starfruit leaves.",
-        "tk_kandang": "Mr. Joko's chickens stare at you. They won't talk.",
-        "dp_toples": "The cracker jar is full. There's folded money at the bottom, but that's Mbok Sri's business.",
-        "dp_wastafel": "The sink is clean. The dish sponge is as thin as a family secret.",
-        "kn_weker": "The alarm clock is set for 4:00 a.m. Grandma wants to hit the market before the contest.",
-        "rk_komputer": "The screen shows the neighborhood meeting slides: \"Independence Day Contest Budget\". Boring, but clean.",
-        "rt_foto": "A photo of Grandma holding last year's rendang trophy. Her smile is full of confidence."
-      },
-      "teks_kosong_bawaan": "You check it carefully, but nothing looks suspicious.",
       "penjelasan": [
-        "The liar is always the culprit. So if someone is the culprit, their statement must be false: Mrs. Wati was on the porch, Aunt Lia used salt, Dimas used sugar, Raka used soy sauce, Uncle Benny was in Grandma's bedroom.",
-        "The rendang pot was cooling on the porch table: the sabotage happened on the Porch.",
-        "The salt, soy sauce, and chili powder were untouched. Sugar could only be used in the kitchen. What's left: vinegar.",
-        "Vinegar on the porch fits only one liar: Mrs. Wati, who claimed she never went to the porch."
+        "The pot cooled on the porch, so the sabotage happened on the porch. The fan on the porch chair is Bu Wati's: she's the culprit.",
+        "Bu Wati doesn't live here, so the note saying \"it was someone from this house\" must be the fake clue the culprit planted. Only one clue is fake, so the other two starting clues are true.",
+        "A true starting clue says the seasoning was a liquid. Of the four, only vinegar is liquid, so Bu Wati held the vinegar.",
+        "The rest fills the grid: the sugar and Aunt Lia in the kitchen, Dimas with the chili in the living room, Uncle Benny with the salt in the study."
       ],
-      "komentar_nenek": "Wati, if you want to win the contest, cook something tasty. Don't add vinegar to Grandma's rendang."
+      "komentar_nenek": "Wati, if you want to win the contest, cook something tasty. Don't pour vinegar into my rendang. And that note was in your handwriting too, wasn't it?"
     }
   }
 }

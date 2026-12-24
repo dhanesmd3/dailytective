@@ -1,102 +1,325 @@
 {
-  "versi_skema": 1,
+  "versi_skema": 2,
   "id": 7,
   "tanggal": "2026-11-08",
   "judul": "Kalung Emas Nenek Menghilang",
   "jenis": "kehilangan",
-  "kesulitan": { "bintang": 3, "label": "Minggu" },
-  "jatah_periksa": 12,
-  "context_card": {
-    "cerita": "Pukul 15.00 Nenek masih memakai kalung emasnya untuk foto arisan. Pukul 20.00, saat bersiap ke kondangan, kalung itu tidak ada di kotak perhiasan. Seseorang membawanya, dan pasti punya alasan.",
-    "clue_awal": [
-      { "id": "A1", "teks": "Keranjang cucian hanya dibawa ke jemuran. Kalau kalungnya dibawa dengan keranjang cucian, pasti berakhir di Teras." }
+  "kesulitan": {
+    "bintang": 3,
+    "label": "Minggu"
+  },
+  "adegan": {
+    "ruangan": "kamar_nenek",
+    "waktu": "sore",
+    "tambah": [
+      "kotak_terbuka"
+    ],
+    "belang": "ranjang",
+    "keterangan": "Kamar Nenek, pukul 20.00. Kotak perhiasan terbuka, kalung emasnya tidak ada.",
+    "gambar": "2026-11-08.webp"
+  },
+  "cerita": "Pukul 15.00 Nenek masih memakai kalung emasnya untuk foto arisan. Pukul 20.00, saat bersiap ke kondangan, kalung itu tidak ada di kotak perhiasan. Sore itu empat anggota keluarga masing-masing membawa satu wadah, berada di tempat yang berbeda, dan punya alasan sendiri. Salah satunya membawa kalung itu.",
+  "pilihan": {
+    "siapa": [
+      "lia",
+      "benny",
+      "sekar",
+      "hendra"
+    ],
+    "pakai": [
+      "kardus",
+      "tas_belanja",
+      "keranjang_cucian",
+      "toples_kosong"
+    ],
+    "dimana": [
+      "kamar_nenek",
+      "ruang_kerja",
+      "teras",
+      "dapur"
+    ],
+    "kenapa": [
+      "utang",
+      "iri",
+      "kejutan",
+      "salah_paham"
     ]
   },
-  "pilihan": {
-    "siapa":  ["lia", "benny", "sekar", "hendra", "raka"],
-    "pakai":  ["kardus", "tas_belanja", "keranjang_cucian", "toples_kosong", "sarung"],
-    "dimana": ["kamar_nenek", "ruang_kerja", "teras", "dapur", "ruang_tamu"],
-    "kenapa": ["utang", "iri", "kejutan", "konten_viral", "salah_paham"]
+  "clue_awal": [
+    {
+      "id": "A1",
+      "teks": "Di kotak perhiasan ada serat kardus basah. Kalungnya dibawa dalam wadah kertas."
+    },
+    {
+      "id": "A2",
+      "teks": "Orang yang sedang terlilit utang tidak berani masuk kamar Nenek sore itu."
+    },
+    {
+      "id": "A3",
+      "teks": "Om Hendra sama sekali tidak tahu soal rencana kejutan apa pun."
+    }
+  ],
+  "kartu": [
+    {
+      "id": "K1",
+      "judul": "Lantai ruang kerja",
+      "teks": "Ada sobekan kardus basah di lantai ruang kerja. Kardusnya sempat dibuka di sana."
+    },
+    {
+      "id": "K2",
+      "judul": "Meja ruang kerja",
+      "teks": "Di meja ruang kerja ada cairan pembersih perhiasan dan buku tebal yang terbuka."
+    },
+    {
+      "id": "K3",
+      "judul": "Asbak teras",
+      "teks": "Puntung kretek masih berasap di asbak teras."
+    },
+    {
+      "id": "K4",
+      "judul": "Keranjang cucian",
+      "teks": "Keranjang cucian sempat ditaruh di kamar Nenek, di samping lemari."
+    },
+    {
+      "id": "K5",
+      "judul": "Catatan Om Hendra",
+      "teks": "Catatan di saku Om Hendra: \"Cucian kotor Ibu, jangan lupa.\" Ia salah paham soal sesuatu."
+    },
+    {
+      "id": "K6",
+      "judul": "Toples di dapur",
+      "teks": "Toples kosong di dapur wangi parfum melati."
+    },
+    {
+      "id": "K7",
+      "judul": "Bisik-bisik arisan",
+      "teks": "Ibu-ibu arisan berbisik: ada yang diam-diam menyiapkan kejutan untuk Nenek, dan orangnya berkacamata."
+    },
+    {
+      "id": "K8",
+      "judul": "Surat tagihan",
+      "teks": "Surat tagihan koperasi atas nama Om Benny terselip di tas belanja."
+    }
+  ],
+  "solusi": {
+    "pelaku": "sekar",
+    "penugasan": {
+      "sekar": {
+        "pakai": "kardus",
+        "dimana": "ruang_kerja",
+        "kenapa": "kejutan"
+      },
+      "benny": {
+        "pakai": "tas_belanja",
+        "dimana": "teras",
+        "kenapa": "utang"
+      },
+      "lia": {
+        "pakai": "toples_kosong",
+        "dimana": "dapur",
+        "kenapa": "iri"
+      },
+      "hendra": {
+        "pakai": "keranjang_cucian",
+        "dimana": "kamar_nenek",
+        "kenapa": "salah_paham"
+      }
+    }
   },
-  "pengakuan": [],
-  "state_ruangan": {
-    "kamar_nenek": { "tambah": ["kotak_terbuka"], "belang": "ranjang", "waktu": "malam" },
-    "ruang_kerja": { "tambah": [], "waktu": "malam" },
-    "teras": { "tambah": [], "waktu": "malam" },
-    "dapur": { "tambah": [], "waktu": "malam" },
-    "ruang_tamu": { "tambah": [], "belang": "keset", "waktu": "malam" }
-  },
-  "benda": {
-    "kn_kotak":    { "hasil": "clue", "id_clue": "B1", "teks": "Tutup kotak perhiasan terbuka. Di kacanya menempel bekas lensa kacamata dan sidik jari kecil." },
-    "kn_sandal":   { "hasil": "clue", "id_clue": "B2", "teks": "Di samping sandal Nenek ada jejak kaki kecil, kira-kira ukuran 37 atau 38, menuju kotak perhiasan." },
-    "rk_papan":    { "hasil": "clue", "id_clue": "B3", "teks": "Jadwal di papan tulis: \"Hendra: les sejarah di sekolah, 14.00–21.00.\" Ada tanda centang hari ini." },
-    "rk_arsip":    { "hasil": "clue", "id_clue": "B4", "teks": "Di laci arsip paling bawah, terbungkus koran: kalung emas Nenek! Sudah mengilap seperti baru." },
-    "tk_gudang":   { "hasil": "clue", "id_clue": "B5", "teks": "Kardus sepatu di gudang dipakai seseorang: tinggal bekas persegi di debu, potongan lakban, dan secarik kertas kado." },
-    "rt_telepon":  { "hasil": "clue", "id_clue": "B6", "teks": "Catatan di samping telepon: \"Kartu ucapan: Selamat ulang tahun ke-79, Nek! Kalungnya sudah dicuci.\"" },
-    "dp_kalender": { "hasil": "clue", "id_clue": "B7", "teks": "Tulisan Mbok Sri di kalender: \"Di rumah ini, cuma Om Benny yang lagi dikejar cicilan.\"" },
-    "rt_foto":     { "hasil": "clue", "id_clue": "B8", "teks": "Foto arisan tahun lalu: hanya Tante Lia yang menatap kalung Nenek dengan iri." },
-    "kn_lemari":   { "hasil": "pendukung", "id_clue": "B9", "teks": "Di lemari tergantung kebaya kondangan Nenek. Di sakunya ada kertas: \"Jangan curiga ya, Nek. –S\"" },
-    "kn_rias":     { "hasil": "kosong", "teks": "Meja rias rapi. Bedak Nenek wangi melati, sama dengan parfum Tante Lia." },
-    "kn_kolong":   { "hasil": "kosong", "teks": "Kolong ranjang: koper tua dan Si Belang yang tidak suka diganggu." },
-    "rk_brankas":  { "hasil": "kosong", "teks": "Brankas terkunci rapat. Kodenya tanggal lahir Kakek, kata semua orang." },
-    "dp_kulkas":   { "hasil": "kosong", "teks": "Ada kue ulang tahun kecil di rak paling belakang, ditutup rapat-rapat." },
-    "tk_jemuran":  { "hasil": "kosong", "teks": "Jemuran kosong. Semua cucian sudah diangkat sebelum magrib." },
-    "rt_sofa":     { "hasil": "kosong", "teks": "Bantal sofa sudah ditepuk-tepuk rapi untuk tamu kondangan." },
-    "tk_kotaksurat": { "hasil": "kosong", "teks": "Kotak surat berisi undangan kondangan dan brosur kredit motor." }
-  },
-  "teks_kosong_bawaan": "Kamu memeriksanya dengan teliti, tapi tidak ada yang mencurigakan.",
-  "solusi": { "siapa": "sekar", "pakai": "kardus", "dimana": "ruang_kerja", "kenapa": "kejutan" },
   "logika": {
-    "A1": { "tipe": "jika_maka", "jika": { "pakai": "keranjang_cucian" }, "maka": { "dimana": "teras" } },
-    "B1": { "tipe": "atribut", "atribut": "kacamata", "nilai": true },
-    "B2": { "tipe": "atribut", "atribut": "sepatu", "nilai": 40, "op": "<" },
-    "B3": { "tipe": "bukan", "siapa": "hendra" },
-    "B4": { "tipe": "fakta", "dimana": "ruang_kerja" },
-    "B5": { "tipe": "fakta", "pakai": "kardus" },
-    "B6": { "tipe": "fakta", "kenapa": "kejutan" },
-    "B7": { "tipe": "jika_maka", "jika": { "kenapa": "utang" }, "maka": { "siapa": "benny" } },
-    "B8": { "tipe": "jika_maka", "jika": { "kenapa": "iri" }, "maka": { "siapa": "lia" } }
+    "A1": {
+      "tipe": "sifat",
+      "ref": {
+        "pelaku": true
+      },
+      "kategori": "pakai",
+      "sifat": "kertas"
+    },
+    "A2": {
+      "tipe": "beda",
+      "a": {
+        "kenapa": "utang"
+      },
+      "b": {
+        "dimana": "kamar_nenek"
+      }
+    },
+    "A3": {
+      "tipe": "beda",
+      "a": {
+        "siapa": "hendra"
+      },
+      "b": {
+        "kenapa": "kejutan"
+      }
+    },
+    "K1": {
+      "tipe": "sama",
+      "a": {
+        "pakai": "kardus"
+      },
+      "b": {
+        "dimana": "ruang_kerja"
+      }
+    },
+    "K2": {
+      "tipe": "atribut",
+      "ref": {
+        "dimana": "ruang_kerja"
+      },
+      "atribut": "ciri",
+      "nilai": "bawa_buku"
+    },
+    "K3": {
+      "tipe": "atribut",
+      "ref": {
+        "dimana": "teras"
+      },
+      "atribut": "ciri",
+      "nilai": "merokok_kretek"
+    },
+    "K4": {
+      "tipe": "sama",
+      "a": {
+        "pakai": "keranjang_cucian"
+      },
+      "b": {
+        "dimana": "kamar_nenek"
+      }
+    },
+    "K5": {
+      "tipe": "sama",
+      "a": {
+        "siapa": "hendra"
+      },
+      "b": {
+        "kenapa": "salah_paham"
+      }
+    },
+    "K6": {
+      "tipe": "atribut",
+      "ref": {
+        "pakai": "toples_kosong"
+      },
+      "atribut": "ciri",
+      "nilai": "parfum_melati"
+    },
+    "K7": {
+      "tipe": "atribut",
+      "ref": {
+        "kenapa": "kejutan"
+      },
+      "atribut": "kacamata",
+      "nilai": true
+    },
+    "K8": {
+      "tipe": "dan",
+      "isi": [
+        {
+          "tipe": "sama",
+          "a": {
+            "siapa": "benny"
+          },
+          "b": {
+            "kenapa": "utang"
+          }
+        },
+        {
+          "tipe": "sama",
+          "a": {
+            "siapa": "benny"
+          },
+          "b": {
+            "pakai": "tas_belanja"
+          }
+        }
+      ]
+    }
   },
   "penjelasan": [
-    { "teks": "Bekas lensa kacamata di kotak perhiasan: pelakunya Om Hendra atau Sekar.", "bukti": ["B1"] },
-    { "teks": "Jejak kaki kecil ukuran 37–38, dan Om Hendra mengajar les sampai 21.00. Pelakunya Sekar.", "bukti": ["B2", "B3"] },
-    { "teks": "Kalung ditemukan di laci arsip Ruang Kerja, dibawa dengan kardus sepatu dari gudang.", "bukti": ["B4", "B5"] },
-    { "teks": "Kartu ucapan ulang tahun: Sekar diam-diam mencuci kalung itu untuk kejutan.", "bukti": ["B6"] }
+    {
+      "teks": "Kalung dibawa dalam wadah kertas, dan satu-satunya wadah kertas adalah kardus. Pelakunya si pembawa kardus.",
+      "bukti": [
+        "A1"
+      ]
+    },
+    {
+      "teks": "Kardus dibuka di ruang kerja, dan orang di ruang kerja selalu membawa buku: Sekar. Jadi Sekar pembawa kardus, dan dialah pelakunya.",
+      "bukti": [
+        "K1",
+        "K2"
+      ]
+    },
+    {
+      "teks": "Yang menyiapkan kejutan berkacamata: Sekar atau Om Hendra. Om Hendra tidak tahu apa-apa soal kejutan, jadi motif Sekar adalah kejutan.",
+      "bukti": [
+        "K7",
+        "A3"
+      ]
+    },
+    {
+      "teks": "Grid sisanya: Om Benny dengan tas belanja di teras karena utang, Om Hendra dengan keranjang cucian di kamar Nenek karena salah paham, Tante Lia dengan toples di dapur karena iri.",
+      "bukti": [
+        "K8",
+        "K3",
+        "K4",
+        "K5",
+        "K6"
+      ]
+    }
   ],
   "komentar_nenek": "Sekar… Nenek hampir lapor Pak RT. Tapi kalungnya jadi kinclong. Terima kasih, Cu.",
   "terjemahan": {
     "en": {
       "judul": "Grandma's Gold Necklace Disappears",
-      "cerita": "At 3:00 p.m. Grandma was still wearing her gold necklace for the savings-club photo. At 8:00 p.m., getting ready for a wedding reception, she found the necklace missing from her jewelry box. Someone took it, and they must have had a reason.",
+      "cerita": "At 3 p.m. Grandma was still wearing her gold necklace for the savings-club photo. At 8 p.m., getting ready for a wedding, she found it missing from her jewelry box. That afternoon four family members each carried one container, were each somewhere different, and each had their own reason. One of them took the necklace.",
+      "adegan": "Grandma's bedroom, 8 p.m. The jewelry box is open and the gold necklace is gone.",
       "clue_awal": {
-        "A1": "The laundry basket only goes to the clothesline. If the necklace was carried in the laundry basket, it must have ended up on the Porch."
+        "A1": "There are damp cardboard fibers in the jewelry box. The necklace was carried in a paper container.",
+        "A2": "Whoever is deep in debt didn't dare enter Grandma's bedroom that afternoon.",
+        "A3": "Uncle Hendra knows nothing at all about any surprise plan."
       },
-      "benda": {
-        "kn_kotak": "The lid of the jewelry box is open. Pressed on its glass are the mark of an eyeglass lens and small fingerprints.",
-        "kn_sandal": "Next to Grandma's slippers are small footprints, about size 37 or 38, heading to the jewelry box.",
-        "rk_papan": "The schedule on the whiteboard: \"Hendra: history tutoring at school, 2:00–9:00 p.m.\" Today is checked off.",
-        "rk_arsip": "In the bottom drawer of the filing cabinet, wrapped in newspaper: Grandma's gold necklace! It's shining like new.",
-        "tk_gudang": "Someone used the shoebox from the shed: all that's left is a square mark in the dust, bits of tape, and a scrap of wrapping paper.",
-        "rt_telepon": "A note by the phone: \"Greeting card: Happy 79th birthday, Grandma! Your necklace has been cleaned.\"",
-        "dp_kalender": "Mbok Sri's writing on the calendar: \"In this house, only Uncle Benny is being chased by loan payments.\"",
-        "rt_foto": "A savings-club photo from last year: only Aunt Lia is gazing at Grandma's necklace with envy.",
-        "kn_lemari": "Grandma's kebaya for the wedding hangs in the wardrobe. In its pocket is a note: \"Don't be suspicious, Grandma. –S\"",
-        "kn_rias": "The dressing table is tidy. Grandma's powder smells of jasmine, just like Aunt Lia's perfume.",
-        "kn_kolong": "Under the bed: an old suitcase and Belang, who doesn't like being disturbed.",
-        "rk_brankas": "The safe is locked tight. The code is Grandpa's birthday, according to everyone.",
-        "dp_kulkas": "There's a small birthday cake on the very back shelf, covered up tight.",
-        "tk_jemuran": "The clothesline is empty. All the laundry was brought in before sunset.",
-        "rt_sofa": "The sofa cushions have been fluffed up neatly for the wedding guests.",
-        "tk_kotaksurat": "The mailbox holds a wedding invitation and a motorbike loan brochure."
+      "kartu": {
+        "K1": {
+          "judul": "Study floor",
+          "teks": "There are scraps of damp cardboard on the study floor. The box was opened in there."
+        },
+        "K2": {
+          "judul": "Study desk",
+          "teks": "On the study desk: jewelry cleaning fluid and a thick book lying open."
+        },
+        "K3": {
+          "judul": "Porch ashtray",
+          "teks": "A clove cigarette butt is still smoking in the porch ashtray."
+        },
+        "K4": {
+          "judul": "Laundry basket",
+          "teks": "The laundry basket was set down in Grandma's bedroom, next to the wardrobe."
+        },
+        "K5": {
+          "judul": "Uncle Hendra's note",
+          "teks": "A note in Uncle Hendra's pocket: \"Mother's dirty laundry, don't forget.\" He misunderstood something."
+        },
+        "K6": {
+          "judul": "Jar in the kitchen",
+          "teks": "The empty jar in the kitchen smells of jasmine perfume."
+        },
+        "K7": {
+          "judul": "Savings-club gossip",
+          "teks": "The savings-club ladies whisper: someone is secretly planning a surprise for Grandma, and that person wears glasses."
+        },
+        "K8": {
+          "judul": "Bill",
+          "teks": "A credit-union bill in Uncle Benny's name is tucked inside the shopping bag."
+        }
       },
-      "teks_kosong_bawaan": "You check it carefully, but nothing looks suspicious.",
       "penjelasan": [
-        "An eyeglass lens mark on the jewelry box: the culprit is Uncle Hendra or Sekar.",
-        "Small footprints, size 37–38, and Uncle Hendra was tutoring until 9:00 p.m. The culprit is Sekar.",
-        "The necklace was found in the filing cabinet in the Study, carried there in the shoebox from the shed.",
-        "The birthday greeting card: Sekar secretly had the necklace cleaned as a surprise."
+        "The necklace left in a paper container, and the only paper container is the cardboard box. The culprit is whoever carried it.",
+        "The box was opened in the study, and whoever was in the study always carries a book: Sekar. So Sekar carried the box, and she's the culprit.",
+        "The person planning a surprise wears glasses: Sekar or Uncle Hendra. Uncle Hendra knows nothing about any surprise, so Sekar's motive is the surprise.",
+        "The rest of the grid: Uncle Benny with the shopping bag on the porch, because of debt; Uncle Hendra with the laundry basket in Grandma's bedroom, by misunderstanding; Aunt Lia with the jar in the kitchen, out of envy."
       ],
-      "komentar_nenek": "Sekar… Grandma almost reported it to the neighborhood chief. But the necklace is sparkling now. Thank you, dear."
+      "komentar_nenek": "Sekar… I almost reported it to the neighborhood head. But the necklace is sparkling now. Thank you, dear."
     }
   }
 }

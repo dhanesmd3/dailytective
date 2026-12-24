@@ -35,7 +35,9 @@ if (existsSync(path)) {
 writeFileSync(path, JSON.stringify(kasus, null, 2) + '\n');
 
 console.log(`Draf #${idBaru} · ${namaHari(tanggal)} · ${'★'.repeat(kasus.kesulitan.bintang)} · ${jenis} → ${path} (${percobaan} percobaan)`);
-console.log(`  solusi: ${Object.values(kasus.solusi).join(' + ')}`);
-console.log(`  sisa setelah clue awal: ${laporan.sisaSetelahClueAwal} · bukti minimum: ${laporan.buktiMinimum} · jalur: ${laporan.jalur.length}`);
+console.log(`  pelaku: ${kasus.solusi.pelaku} · ${JSON.stringify(kasus.solusi.penugasan[kasus.solusi.pelaku])}`);
+console.log(
+	`  jawaban setelah clue awal: ${laporan.jawabanSetelahClueAwal} · kartu: ${kasus.kartu.length} · minimum: ${laporan.kartuMinimum} · jalur: ${laporan.jalur.length}`
+);
 for (const t of laporan.catatanTarget) console.log(`  ~ ${t}`);
-console.log('Langkah berikutnya: tulis ulang semua teks [DRAF], tambah clue pendukung & state ruangan, lalu pindahkan ke kasus/.');
+console.log('Langkah berikutnya: tulis ulang semua teks [DRAF] (cerita, adegan, clue, judul kartu, penjelasan), lalu pindahkan ke kasus/.');

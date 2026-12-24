@@ -96,10 +96,10 @@
 					{/each}
 				</div>
 				{#if !sesi}
-					<p>{t('beranda.menunggu', { jatah: k.jatah_periksa, maks: k.maks_tuduhan })}</p>
+					<p>{t('beranda.menunggu', { kartu: k.kartu.length, maks: k.maks_tuduhan })}</p>
 					<a class="tombol merah besar" href="/kasus{q}">{t('beranda.buka')}</a>
 				{:else if sesi.status === 'berjalan'}
-					<p>{t('beranda.berjalan', { p: sesi.periksa.length, t: sesi.tuduhan.length })}</p>
+					<p>{t('beranda.berjalan', { k: sesi.kartu.length, t: sesi.tuduhan.length })}</p>
 					<a class="tombol merah besar" href="/kasus{q}">{t('beranda.lanjutkan')}</a>
 				{:else}
 					<p class="selesai" class:menang={sesi.status === 'menang'}>

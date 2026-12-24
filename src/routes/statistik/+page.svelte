@@ -20,7 +20,7 @@
 		<div><dt>{t('stat.terpecahkan')}</dt><dd>{st.persen_menang}%</dd></div>
 		<div><dt>{t('stat.streak')}</dt><dd>{st.streak}</dd></div>
 		<div><dt>{t('stat.terpanjang')}</dt><dd>{st.streak_terpanjang}</dd></div>
-		<div><dt>{t('stat.rata_periksa')}</dt><dd>{st.rata_periksa}</dd></div>
+		<div><dt>{t('stat.rata_kartu')}</dt><dd>{st.rata_kartu}</dd></div>
 	</dl>
 	<h2>{t('stat.distribusi')}</h2>
 	<ul class="batang">

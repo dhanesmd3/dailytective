@@ -1,89 +1,284 @@
 {
-  "versi_skema": 1,
+  "versi_skema": 2,
   "id": 4,
   "tanggal": "2026-11-05",
   "judul": "Guci Kakek Tinggal Serpihan",
   "jenis": "pecah_rusak",
-  "kesulitan": { "bintang": 2, "label": "Kamis" },
-  "jatah_periksa": 10,
-  "context_card": {
-    "cerita": "Guci biru peninggalan Kakek dipindah Nenek tiap minggu supaya \"semua ruangan kebagian\". Pagi ini Nenek menemukan serpihannya disembunyikan di ruang tamu. Guci itu pecah kemarin sore, dan pelakunya diam saja.",
-    "clue_awal": [
-      { "id": "A1", "teks": "Pelakunya bersepatu di bawah ukuran 42." },
-      { "id": "A2", "teks": "Sapu selalu ada di dapur. Kalau gucinya kena sapu, pasti pecahnya di dapur." }
+  "kesulitan": {
+    "bintang": 2,
+    "label": "Kamis"
+  },
+  "adegan": {
+    "ruangan": "ruang_tamu",
+    "waktu": "siang",
+    "belang": "kursi",
+    "keterangan": "Ruang tamu, pagi ini. Serpihan guci biru Kakek disembunyikan di balik pot."
+  },
+  "cerita": "Guci biru peninggalan Kakek dipindah Nenek tiap minggu supaya \"semua ruangan kebagian\". Pagi ini Nenek menemukan serpihannya disembunyikan di ruang tamu. Guci itu pecah kemarin sore, dan pelakunya diam saja. Kemarin sore keempat tersangka masing-masing memegang satu benda dan berada di ruangan yang berbeda.",
+  "pilihan": {
+    "siapa": [
+      "dimas",
+      "sekar",
+      "tono",
+      "joko"
+    ],
+    "pakai": [
+      "bola",
+      "sapu",
+      "gagang_pel",
+      "pintu_dibanting"
+    ],
+    "dimana": [
+      "ruang_tamu",
+      "dapur",
+      "teras",
+      "ruang_kerja"
     ]
   },
-  "pilihan": {
-    "siapa":  ["dimas", "sekar", "tono", "joko"],
-    "pakai":  ["bola", "sapu", "gagang_pel", "pintu_dibanting"],
-    "dimana": ["ruang_tamu", "dapur", "teras", "ruang_kerja"]
+  "clue_awal": [
+    {
+      "id": "A1",
+      "teks": "Di serpihan guci menempel serpih cat kayu cokelat. Guci itu kemarin dipajang di dalam rumah."
+    },
+    {
+      "id": "A2",
+      "teks": "Pak Joko tidak masuk rumah kemarin sore. Sepatu botnya berlumpur dan Nenek melarangnya."
+    }
+  ],
+  "kartu": [
+    {
+      "id": "K1",
+      "judul": "Kesaksian Om Hendra",
+      "teks": "Om Hendra mendengar pintu dibanting, lalu melihat orang yang membantingnya lewat sambil memeluk buku tebal."
+    },
+    {
+      "id": "K2",
+      "judul": "Ruang kerja",
+      "teks": "Di meja ruang kerja ada kotak kacamata yang terbuka."
+    },
+    {
+      "id": "K3",
+      "judul": "Bola plastik",
+      "teks": "Bola Dimas tidak pernah keluar dari ruang tamu. Masih nyangkut di bawah kursi."
+    },
+    {
+      "id": "K4",
+      "judul": "Lantai dapur",
+      "teks": "Lantai dapur basah bekas dipel. Langkahnya lebar: yang mengepel lebih tinggi dari 170 cm."
+    },
+    {
+      "id": "K5",
+      "judul": "Gagang pel",
+      "teks": "Ada senter tergantung di gagang pel."
+    },
+    {
+      "id": "K6",
+      "judul": "Daun di teras",
+      "teks": "Daun kering di teras sudah tersapu rapi. Sapunya bersandar di pagar."
+    },
+    {
+      "id": "K7",
+      "judul": "Kesaksian Mbok Sri",
+      "teks": "Mbok Sri bolak-balik dapur dan ruang tamu sepanjang sore. Tidak ada yang pecah di kedua ruangan itu."
+    }
+  ],
+  "solusi": {
+    "pelaku": "sekar",
+    "penugasan": {
+      "sekar": {
+        "pakai": "pintu_dibanting",
+        "dimana": "ruang_kerja"
+      },
+      "dimas": {
+        "pakai": "bola",
+        "dimana": "ruang_tamu"
+      },
+      "tono": {
+        "pakai": "gagang_pel",
+        "dimana": "dapur"
+      },
+      "joko": {
+        "pakai": "sapu",
+        "dimana": "teras"
+      }
+    }
   },
-  "pengakuan": [],
-  "state_ruangan": {
-    "ruang_tamu": { "tambah": [], "belang": "kursi", "waktu": "siang" }
-  },
-  "benda": {
-    "rt_kolong":  { "hasil": "clue", "id_clue": "E1", "teks": "Serpihan guci dibungkus koran di kolong sofa, bercampur serpih cat cokelat dari daun pintu yang terbanting keras." },
-    "rt_telepon": { "hasil": "clue", "id_clue": "E2", "teks": "Pesan Pak Tono di samping telepon: \"Pintu dapur dan pintu ruang tamu dilepas untuk dicat sejak siang.\"" },
-    "rt_tirai":   { "hasil": "clue", "id_clue": "E3", "teks": "Dari jendela terlihat pintu teras diganjal batu bata sejak kemarin. Pintunya tidak bisa ditutup, apalagi dibanting." },
-    "rt_meja":    { "hasil": "clue", "id_clue": "E4", "teks": "Catatan Mbok Sri di meja kopi: \"Pak Joko seharian di kebun, tidak masuk rumah sama sekali.\"" },
-    "rt_rak":     { "hasil": "clue", "id_clue": "E5", "teks": "Daftar tulisan tangan Nenek terselip di rak buku: \"Guci minggu ini: Ruang Kerja.\"" },
-    "rt_sofa":    { "hasil": "pendukung", "id_clue": "E6", "teks": "Sebuah buku farmasi tertinggal di sofa. Halaman \"Mengelola Emosi\" dilipat ujungnya." },
-    "rt_jam":     { "hasil": "kosong", "teks": "Jam dinding tepat waktu. Pak Tono mencocokkannya dengan jam tangannya setiap pagi." },
-    "rt_foto":    { "hasil": "kosong", "teks": "Di foto ini guci biru itu masih utuh, berdiri di samping Kakek. Kamu jadi ikut sedih." },
-    "rt_lukisan": { "hasil": "kosong", "teks": "Lukisan sawah dan gunung. Miringnya sedikit, tapi memang sudah begitu sejak dulu." },
-    "rt_lemari":  { "hasil": "kosong", "teks": "Lilin, korek api, dan setumpuk struk belanja Mbok Sri." },
-    "rt_keset":   { "hasil": "kosong", "teks": "Keset bertuliskan \"Selamat Datang\". Huruf S-nya sudah hampir hilang." },
-    "rt_kursi":   { "hasil": "kosong", "teks": "Si Belang tidur pulas di kursi. Ia jelas tidak tahu apa-apa, atau pura-pura." }
-  },
-  "teks_kosong_bawaan": "Tidak ada yang aneh di sini.",
-  "solusi": { "siapa": "sekar", "pakai": "pintu_dibanting", "dimana": "ruang_kerja" },
   "logika": {
-    "A1": { "tipe": "atribut", "atribut": "sepatu", "nilai": 42, "op": "<" },
-    "A2": { "tipe": "jika_maka", "jika": { "pakai": "sapu" }, "maka": { "dimana": "dapur" } },
-    "E1": { "tipe": "fakta", "pakai": "pintu_dibanting" },
-    "E2": { "tipe": "jika_maka", "jika": { "pakai": "pintu_dibanting" }, "maka": [{ "bukan": { "dimana": "dapur" } }, { "bukan": { "dimana": "ruang_tamu" } }] },
-    "E3": { "tipe": "jika_maka", "jika": { "pakai": "pintu_dibanting" }, "maka": { "bukan": { "dimana": "teras" } } },
-    "E4": { "tipe": "jika_maka", "jika": { "siapa": "joko" }, "maka": { "dimana": "teras" } },
-    "E5": { "tipe": "fakta", "dimana": "ruang_kerja" }
+    "A1": {
+      "tipe": "dan",
+      "isi": [
+        {
+          "tipe": "sifat",
+          "ref": {
+            "pelaku": true
+          },
+          "kategori": "pakai",
+          "sifat": "kayu"
+        },
+        {
+          "tipe": "sifat",
+          "ref": {
+            "pelaku": true
+          },
+          "kategori": "dimana",
+          "sifat": "dalam"
+        }
+      ]
+    },
+    "A2": {
+      "tipe": "sama",
+      "a": {
+        "siapa": "joko"
+      },
+      "b": {
+        "dimana": "teras"
+      }
+    },
+    "K1": {
+      "tipe": "atribut",
+      "ref": {
+        "pakai": "pintu_dibanting"
+      },
+      "atribut": "ciri",
+      "nilai": "bawa_buku"
+    },
+    "K2": {
+      "tipe": "atribut",
+      "ref": {
+        "dimana": "ruang_kerja"
+      },
+      "atribut": "kacamata",
+      "nilai": true
+    },
+    "K3": {
+      "tipe": "sama",
+      "a": {
+        "pakai": "bola"
+      },
+      "b": {
+        "dimana": "ruang_tamu"
+      }
+    },
+    "K4": {
+      "tipe": "atribut",
+      "ref": {
+        "dimana": "dapur"
+      },
+      "atribut": "tinggi_cm",
+      "nilai": 170,
+      "op": ">"
+    },
+    "K5": {
+      "tipe": "atribut",
+      "ref": {
+        "pakai": "gagang_pel"
+      },
+      "atribut": "ciri",
+      "nilai": "bawa_senter"
+    },
+    "K6": {
+      "tipe": "sama",
+      "a": {
+        "pakai": "sapu"
+      },
+      "b": {
+        "dimana": "teras"
+      }
+    },
+    "K7": {
+      "tipe": "dan",
+      "isi": [
+        {
+          "tipe": "beda",
+          "a": {
+            "pelaku": true
+          },
+          "b": {
+            "dimana": "dapur"
+          }
+        },
+        {
+          "tipe": "beda",
+          "a": {
+            "pelaku": true
+          },
+          "b": {
+            "dimana": "ruang_tamu"
+          }
+        }
+      ]
+    }
   },
   "penjelasan": [
-    { "teks": "Pelakunya bersepatu di bawah 42: Sekar atau Pak Joko.", "bukti": ["A1"] },
-    { "teks": "Ada serpih cat pintu di antara serpihan: gucinya jatuh karena pintu dibanting.", "bukti": ["E1"] },
-    { "teks": "Menurut catatan Nenek, minggu ini guci ada di Ruang Kerja. Pintu dapur, ruang tamu, dan teras juga tidak bisa dibanting.", "bukti": ["E5", "E2", "E3"] },
-    { "teks": "Pak Joko tidak masuk rumah, jadi tidak mungkin di Ruang Kerja. Pelakunya Sekar.", "bukti": ["E4", "E5"] }
+    {
+      "teks": "Gucinya pecah oleh benda kayu, di dalam rumah. Bola itu karet, dan Pak Joko di teras. Dua-duanya tidak mungkin.",
+      "bukti": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "teks": "Pintu dibanting oleh pembawa buku, yaitu Sekar. Di ruang kerja ada orang berkacamata: Sekar juga.",
+      "bukti": [
+        "K1",
+        "K2"
+      ]
+    },
+    {
+      "teks": "Guci tidak pecah di dapur atau ruang tamu, dan juga tidak di teras. Tinggal ruang kerja, tempat Sekar berada, dengan pintu yang dibanting.",
+      "bukti": [
+        "K7",
+        "K2",
+        "K1"
+      ]
+    }
   ],
   "komentar_nenek": "Sekar, kesal sama Dimas boleh. Membanting pintu sampai guci Kakek jatuh, jangan.",
   "terjemahan": {
     "en": {
       "judul": "Grandpa's Vase in Pieces",
-      "cerita": "Grandma moves Grandpa's old blue vase to a different room every week so that \"every room gets a turn.\" This morning she found its pieces hidden in the living room. The vase broke yesterday afternoon, and the culprit kept quiet.",
+      "cerita": "Grandma moves Grandpa's old blue vase every week so that \"every room gets a turn\". This morning she found its pieces hidden in the living room. It broke yesterday afternoon, and the culprit has kept quiet. Yesterday afternoon the four suspects each held one thing and were each in a different room.",
+      "adegan": "Living room, this morning. The pieces of Grandpa's blue vase were hidden behind a plant pot.",
       "clue_awal": {
-        "A1": "The culprit wears shoes smaller than size 42.",
-        "A2": "The broom always stays in the kitchen. If the vase was hit by the broom, it must have broken in the Kitchen."
+        "A1": "Flakes of brown wood paint are stuck to the shards. Yesterday the vase was on display inside the house.",
+        "A2": "Pak Joko didn't come into the house yesterday afternoon. His boots were muddy and Grandma wouldn't let him."
       },
-      "benda": {
-        "rt_kolong": "Pieces of the vase are wrapped in newspaper under the sofa, mixed with brown paint chips from a door that was slammed hard.",
-        "rt_telepon": "Mr. Tono's note by the phone: \"The kitchen door and the living room door were taken off for painting this afternoon.\"",
-        "rt_tirai": "From the window you can see the porch door propped open with a brick since yesterday. It can't be closed, let alone slammed.",
-        "rt_meja": "Mbok Sri's note on the coffee table: \"Mr. Joko was in the garden all day and never came inside.\"",
-        "rt_rak": "A handwritten list from Grandma is tucked into the bookshelf: \"Vase this week: Study.\"",
-        "rt_sofa": "A pharmacy textbook was left on the sofa. The page \"Managing Your Emotions\" has its corner folded.",
-        "rt_jam": "The wall clock is right on time. Mr. Tono checks it against his watch every morning.",
-        "rt_foto": "In this photo the blue vase is still whole, standing next to Grandpa. It makes you a little sad.",
-        "rt_lukisan": "A painting of rice fields and a mountain. It's slightly crooked, but it's always been like that.",
-        "rt_lemari": "Candles, matches, and a pile of Mbok Sri's shopping receipts.",
-        "rt_keset": "The doormat says \"Selamat Datang\" (Welcome). The S has almost worn away.",
-        "rt_kursi": "Belang is fast asleep on the armchair. Clearly knows nothing, or is pretending."
+      "kartu": {
+        "K1": {
+          "judul": "Uncle Hendra's account",
+          "teks": "Uncle Hendra heard a door slam, then saw whoever slammed it walk past hugging a thick book."
+        },
+        "K2": {
+          "judul": "Study",
+          "teks": "There's an open glasses case on the study desk."
+        },
+        "K3": {
+          "judul": "Plastic ball",
+          "teks": "Dimas's ball never left the living room. It's still stuck under a chair."
+        },
+        "K4": {
+          "judul": "Kitchen floor",
+          "teks": "The kitchen floor is wet from mopping. Long strides: whoever mopped is taller than 170 cm."
+        },
+        "K5": {
+          "judul": "Mop handle",
+          "teks": "A flashlight is hanging from the mop handle."
+        },
+        "K6": {
+          "judul": "Leaves on the porch",
+          "teks": "The dry leaves on the porch have been swept up neatly. The broom leans on the fence."
+        },
+        "K7": {
+          "judul": "Mbok Sri's account",
+          "teks": "Mbok Sri went back and forth between the kitchen and the living room all afternoon. Nothing broke in either room."
+        }
       },
-      "teks_kosong_bawaan": "Nothing unusual here.",
       "penjelasan": [
-        "The culprit wears shoes under size 42: Sekar or Mr. Joko.",
-        "There are door paint chips among the pieces: the vase fell because a door was slammed.",
-        "According to Grandma's list, the vase was in the Study this week. The kitchen, living room, and porch doors couldn't be slammed anyway.",
-        "Mr. Joko never came inside, so it couldn't have been him in the Study. The culprit is Sekar."
+        "The vase was broken by something wooden, inside the house. The ball is rubber, and Pak Joko was on the porch. Neither fits.",
+        "The door was slammed by the book carrier, Sekar. Someone with glasses was in the study: Sekar again.",
+        "The vase didn't break in the kitchen, the living room, or on the porch. That leaves the study, where Sekar was, with the slammed door."
       ],
-      "komentar_nenek": "Sekar, you can be annoyed with Dimas. Slamming the door until Grandpa's vase falls, no."
+      "komentar_nenek": "Sekar, you can be cross with Dimas. Slamming doors until Grandpa's vase falls, you can't."
     }
   }
 }

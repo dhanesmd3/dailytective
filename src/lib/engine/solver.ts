@@ -1,15 +1,19 @@
-// Solver kasus (dokumen 04, bagian 4). Kombinasi maksimal 5^4 = 625 (dengan motif), jadi cukup dicoba semua.
+// Solver kasus v2 (logic grid). Satu "dunia" = pasangan lengkap setiap tersangka (barang, tempat, motif)
+// + siapa pelakunya (+ clue awal mana yang palsu). Jumlah dunia paling banyak
+// 4 × 4! × 4! × 4! = 55.296 (Minggu, dengan motif), jadi cukup dicoba semua.
 
 import type {
 	Karakter,
 	KasusFile,
 	Kategori,
+	KategoriPasangan,
 	Kombinasi,
-	Kondisi,
 	Logika,
 	NilaiAtribut,
 	Operator,
-	PilihanKasus
+	PilihanKasus,
+	Penugasan,
+	Rujukan
 } from './types';
 import { KATEGORI } from './types';
 
@@ -19,18 +23,125 @@ export function petaKarakter(karakter: Karakter[]): PetaKarakter {
 	return new Map(karakter.map((k) => [k.id, k]));
 }
 
+/** Sifat barang dan tempat, per id. */
+export type PetaSifat = Map<string, string[]>;
+
+export interface Konteks {
+	kar: PetaKarakter;
+	sifat: PetaSifat;
+}
+
+export function konteksDari(dunia: {
+	karakter: Karakter[];
+	barang: { id: string; sifat?: string[] }[];
+	lokasi: { id: string; sifat?: string[] }[];
+}): Konteks {
+	return {
+		kar: petaKarakter(dunia.karakter),
+		sifat: new Map([...dunia.barang, ...dunia.lokasi].map((x) => [x.id, x.sifat ?? []]))
+	};
+}
+
 /** Kategori yang dipakai kasus ini: selalu siapa/pakai/dimana, ditambah kenapa kalau ada motif. */
 export function kategoriDari(pilihan: PilihanKasus): Kategori[] {
 	return KATEGORI.filter((k) => (pilihan[k]?.length ?? 0) > 0);
 }
 
-export function semuaKombinasi(pilihan: PilihanKasus): Kombinasi[] {
-	let hasil: Partial<Kombinasi>[] = [{}];
-	for (const kat of kategoriDari(pilihan)) {
-		hasil = hasil.flatMap((k) => pilihan[kat]!.map((id) => ({ ...k, [kat]: id })));
-	}
-	return hasil as Kombinasi[];
+export function pasanganDari(pilihan: PilihanKasus): KategoriPasangan[] {
+	return kategoriDari(pilihan).filter((k): k is KategoriPasangan => k !== 'siapa');
 }
+
+// --- Dunia ---
+
+/**
+ * Satu dunia. `pas.pakai[i]` = indeks barang milik tersangka ke-i; `inv.pakai[j]` = indeks tersangka
+ * pemilik barang ke-j. `palsu` = indeks clue awal yang palsu (atau -1).
+ */
+export interface Dunia {
+	pelaku: number;
+	pas: Record<KategoriPasangan, number[]>;
+	inv: Record<KategoriPasangan, number[]>;
+	palsu: number;
+}
+
+export function permutasi(n: number): number[][] {
+	if (n === 0) return [[]];
+	const hasil: number[][] = [];
+	for (const sisa of permutasi(n - 1)) {
+		for (let i = 0; i <= sisa.length; i++) hasil.push([...sisa.slice(0, i), n - 1, ...sisa.slice(i)]);
+	}
+	return hasil;
+}
+
+function balik(p: number[]): number[] {
+	const r = new Array<number>(p.length);
+	p.forEach((v, i) => (r[v] = i));
+	return r;
+}
+
+/** Semua dunia yang mungkin untuk pilihan ini. `jumlahPalsu` = banyak clue awal kalau ada bukti palsu. */
+export function semuaDunia(pilihan: PilihanKasus, jumlahPalsu = 0): Dunia[] {
+	const n = pilihan.siapa.length;
+	const perm = permutasi(n).map((p) => ({ p, i: balik(p) }));
+	const kosong = { p: [] as number[], i: [] as number[] };
+	const adaMotif = !!pilihan.kenapa?.length;
+	const daftarPalsu = jumlahPalsu > 0 ? Array.from({ length: jumlahPalsu }, (_, i) => i) : [-1];
+	const hasil: Dunia[] = [];
+	for (const a of perm)
+		for (const b of perm)
+			for (const c of adaMotif ? perm : [kosong])
+				for (let pelaku = 0; pelaku < n; pelaku++)
+					for (const palsu of daftarPalsu)
+						hasil.push({
+							pelaku,
+							pas: { pakai: a.p, dimana: b.p, kenapa: c.p },
+							inv: { pakai: a.i, dimana: b.i, kenapa: c.i },
+							palsu
+						});
+	return hasil;
+}
+
+/** Penugasan (id) → dunia, untuk mengecek solusi yang ditulis penulis. */
+export function duniaDariSolusi(kasus: KasusFile): Dunia {
+	const { pilihan, solusi } = kasus;
+	const pas = { pakai: [] as number[], dimana: [] as number[], kenapa: [] as number[] };
+	for (const kat of pasanganDari(pilihan)) {
+		pas[kat] = pilihan.siapa.map((s) => pilihan[kat]!.indexOf(solusi.penugasan[s]?.[kat] ?? ''));
+	}
+	return {
+		pelaku: pilihan.siapa.indexOf(solusi.pelaku),
+		pas,
+		inv: { pakai: balik(pas.pakai), dimana: balik(pas.dimana), kenapa: balik(pas.kenapa) },
+		palsu: kasus.bukti_palsu ? kasus.clue_awal.findIndex((c) => c.id === kasus.bukti_palsu) : -1
+	};
+}
+
+export function penugasanDari(d: Dunia, pilihan: PilihanKasus): Penugasan {
+	const hasil: Penugasan = {};
+	pilihan.siapa.forEach((s, i) => {
+		hasil[s] = {
+			pakai: pilihan.pakai[d.pas.pakai[i]],
+			dimana: pilihan.dimana[d.pas.dimana[i]],
+			...(pilihan.kenapa?.length ? { kenapa: pilihan.kenapa[d.pas.kenapa[i]] } : {})
+		};
+	});
+	return hasil;
+}
+
+/** Jawaban (tuduhan yang benar) dari satu dunia. */
+export function jawabanDari(d: Dunia, kasus: Pick<KasusFile, 'pilihan' | 'clue_awal'>, adaPalsu: boolean): Kombinasi {
+	const { pilihan } = kasus;
+	const p = d.pelaku;
+	return {
+		siapa: pilihan.siapa[p],
+		pakai: pilihan.pakai[d.pas.pakai[p]],
+		dimana: pilihan.dimana[d.pas.dimana[p]],
+		...(pilihan.kenapa?.length ? { kenapa: pilihan.kenapa[d.pas.kenapa[p]] } : {}),
+		...(adaPalsu ? { palsu: kasus.clue_awal[d.palsu]?.id } : {})
+	};
+}
+
+// --- Logika ---
 
 function bandingkan(kiri: NilaiAtribut, op: Operator, kanan: NilaiAtribut): boolean {
 	switch (op) {
@@ -49,98 +160,141 @@ function bandingkan(kiri: NilaiAtribut, op: Operator, kanan: NilaiAtribut): bool
 	}
 }
 
-/** Apakah pelaku `siapaId` punya atribut tertentu. "ciri" dicek sebagai keanggotaan daftar ciri. */
-export function punyaAtribut(
-	siapaId: string,
-	atribut: string,
-	nilai: NilaiAtribut,
-	op: Operator = '=',
-	kar: PetaKarakter
-): boolean {
-	const k = kar.get(siapaId);
-	if (!k) throw new Error(`Karakter tidak dikenal: ${siapaId}`);
+/** Nilai atribut seorang karakter. "usia" diambil dari karakter, "ciri" tidak di sini (keanggotaan). */
+export function nilaiAtribut(k: Karakter, atribut: string): NilaiAtribut {
+	if (atribut === 'usia') return k.usia;
+	const v = (k.atribut as unknown as Record<string, NilaiAtribut>)[atribut];
+	if (v === undefined) throw new Error(`Atribut tidak dikenal: ${atribut}`);
+	return v;
+}
+
+export function punyaAtribut(k: Karakter, atribut: string, nilai: NilaiAtribut, op: Operator = '='): boolean {
 	if (atribut === 'ciri') {
 		const punya = k.ciri.includes(String(nilai));
 		return op === '!=' ? !punya : punya;
 	}
-	const sebenarnya = (k.atribut as unknown as Record<string, NilaiAtribut>)[atribut];
-	if (sebenarnya === undefined) throw new Error(`Atribut tidak dikenal: ${atribut}`);
-	return bandingkan(sebenarnya, op, nilai);
+	return bandingkan(nilaiAtribut(k, atribut), op, nilai);
 }
 
-export function cocokKondisi(kondisi: Kondisi, k: Kombinasi, kar: PetaKarakter): boolean {
-	for (const kat of KATEGORI) {
-		const nilai = kondisi[kat];
-		if (nilai !== undefined && k[kat] !== nilai) return false;
+export type Syarat = (d: Dunia) => boolean;
+
+/** Mengubah rujukan jadi fungsi dunia → indeks tersangka. Melempar galat kalau id tidak ada di pilihan. */
+function kompilasiRujukan(r: Rujukan, pilihan: PilihanKasus): (d: Dunia) => number {
+	if ('pelaku' in r) return (d) => d.pelaku;
+	if ('siapa' in r) {
+		const i = pilihan.siapa.indexOf(r.siapa);
+		if (i < 0) throw new Error(`Rujukan siapa "${r.siapa}" tidak ada di pilihan`);
+		return () => i;
 	}
-	if (kondisi.atribut) {
-		for (const [nama, nilai] of Object.entries(kondisi.atribut)) {
-			if (!punyaAtribut(k.siapa, nama, nilai, '=', kar)) return false;
+	const kat = (Object.keys(r)[0] ?? '') as KategoriPasangan;
+	const id = (r as Record<string, string>)[kat];
+	const j = pilihan[kat]?.indexOf(id) ?? -1;
+	if (j < 0) throw new Error(`Rujukan ${kat} "${id}" tidak ada di pilihan`);
+	return (d) => d.inv[kat][j];
+}
+
+/** Mengubah logika clue jadi fungsi cepat atas dunia. */
+export function kompilasi(l: Logika, pilihan: PilihanKasus, ktx: Konteks): Syarat {
+	const karakter = pilihan.siapa.map((s) => {
+		const k = ktx.kar.get(s);
+		if (!k) throw new Error(`Karakter tidak dikenal: ${s}`);
+		return k;
+	});
+	const rek = (x: Logika): Syarat => kompilasi(x, pilihan, ktx);
+	switch (l.tipe) {
+		case 'sama': {
+			const a = kompilasiRujukan(l.a, pilihan);
+			const b = kompilasiRujukan(l.b, pilihan);
+			return (d) => a(d) === b(d);
+		}
+		case 'beda': {
+			const a = kompilasiRujukan(l.a, pilihan);
+			const b = kompilasiRujukan(l.b, pilihan);
+			return (d) => a(d) !== b(d);
+		}
+		case 'atribut': {
+			const ref = kompilasiRujukan(l.ref, pilihan);
+			const cocok = karakter.map((k) => punyaAtribut(k, l.atribut, l.nilai, l.op ?? '='));
+			return (d) => cocok[ref(d)];
+		}
+		case 'sifat': {
+			const ref = kompilasiRujukan(l.ref, pilihan);
+			const daftar = pilihan[l.kategori];
+			const punya = daftar.map((id) => (ktx.sifat.get(id) ?? []).includes(l.sifat));
+			const ada = l.ada ?? true;
+			return (d) => punya[d.pas[l.kategori][ref(d)]] === ada;
+		}
+		case 'banding': {
+			const a = kompilasiRujukan(l.a, pilihan);
+			const b = kompilasiRujukan(l.b, pilihan);
+			const nilai = karakter.map((k) => nilaiAtribut(k, l.atribut));
+			return (d) => {
+				const x = a(d);
+				const y = b(d);
+				return x !== y && bandingkan(nilai[x], l.op, nilai[y]);
+			};
+		}
+		case 'tidak': {
+			const isi = rek(l.isi);
+			return (d) => !isi(d);
+		}
+		case 'atau': {
+			const isi = l.isi.map(rek);
+			return (d) => isi.some((f) => f(d));
+		}
+		case 'dan': {
+			const isi = l.isi.map(rek);
+			return (d) => isi.every((f) => f(d));
+		}
+		case 'jika': {
+			const jika = rek(l.jika);
+			const maka = rek(l.maka);
+			return (d) => !jika(d) || maka(d);
 		}
 	}
-	if (kondisi.bukan && cocokKondisi(kondisi.bukan, k, kar)) return false;
-	return true;
-}
-
-/** Nilai kebenaran satu clue untuk satu kombinasi. */
-export function evaluasi(logika: Logika, k: Kombinasi, kar: PetaKarakter): boolean {
-	switch (logika.tipe) {
-		case 'atribut':
-			return punyaAtribut(k.siapa, logika.atribut, logika.nilai, logika.op ?? '=', kar);
-		case 'atribut_bukan':
-			return !punyaAtribut(k.siapa, logika.atribut, logika.nilai, logika.op ?? '=', kar);
-		case 'fakta':
-			return KATEGORI.every((kat) => logika[kat] === undefined || k[kat] === logika[kat]);
-		case 'bukan':
-			return KATEGORI.every((kat) => logika[kat] === undefined || k[kat] !== logika[kat]);
-		case 'jika_maka': {
-			if (!cocokKondisi(logika.jika, k, kar)) return true;
-			const maka = Array.isArray(logika.maka) ? logika.maka : [logika.maka];
-			return maka.every((m) => cocokKondisi(m, k, kar));
-		}
-	}
-}
-
-/** Satu syarat yang harus dipenuhi kombinasi. Clue biasa dan aturan pengakuan sama-sama berbentuk ini. */
-export type Syarat = (k: Kombinasi) => boolean;
-
-export function syaratClue(logika: Logika, kar: PetaKarakter): Syarat {
-	return (k) => evaluasi(logika, k, kar);
 }
 
 /**
- * Aturan hari berbohong: pengakuan pelaku SALAH, pengakuan tersangka lain BENAR.
- * Pelaku yang tidak memberi pengakuan tidak mungkin (setiap tersangka memberi satu).
+ * Syarat dunia untuk satu clue. Clue awal ke-i di kasus berbukti palsu: benar kalau ia bukan yang palsu,
+ * salah kalau ia yang palsu. Kartu clue selalu benar.
  */
-export function syaratPengakuan(kasus: KasusFile, kar: PetaKarakter): Syarat | null {
-	if (!kasus.pengakuan?.length) return null;
-	return (k) =>
-		kasus.pengakuan.some((p) => p.oleh === k.siapa) &&
-		kasus.pengakuan.every((p) => {
-			const benar = evaluasi(kasus.logika[p.id], k, kar);
-			return p.oleh === k.siapa ? !benar : benar;
-		});
-}
-
-export function saring(kombinasi: Kombinasi[], syarat: Syarat[]): Kombinasi[] {
-	return kombinasi.filter((k) => syarat.every((s) => s(k)));
-}
-
-/** Versi lama yang menerima logika langsung; dipakai test dan alat bantu. */
-export function saringLogika(kombinasi: Kombinasi[], logika: Logika[], kar: PetaKarakter): Kombinasi[] {
-	return saring(kombinasi, logika.map((l) => syaratClue(l, kar)));
+export function syaratClue(kasus: KasusFile, id: string, ktx: Konteks): Syarat {
+	const l = kasus.logika[id];
+	if (!l) throw new Error(`Clue ${id} tidak punya logika`);
+	const f = kompilasi(l, kasus.pilihan, ktx);
+	const iAwal = kasus.clue_awal.findIndex((c) => c.id === id);
+	if (!kasus.bukti_palsu || iAwal < 0) return f;
+	return (d) => (d.palsu === iAwal ? !f(d) : f(d));
 }
 
 export function samaKombinasi(a: Kombinasi, b: Kombinasi): boolean {
-	return KATEGORI.every((kat) => a[kat] === b[kat]);
+	return KATEGORI.every((kat) => a[kat] === b[kat]) && a.palsu === b.palsu;
+}
+
+/** Bagian yang dinilai dalam tuduhan kasus ini. */
+export function bagianTuduhan(kasus: Pick<KasusFile, 'pilihan' | 'bukti_palsu'>): (Kategori | 'palsu')[] {
+	return [...kategoriDari(kasus.pilihan), ...(kasus.bukti_palsu ? (['palsu'] as const) : [])];
 }
 
 /** Jumlah bagian tuduhan yang tepat (feedback "X dari 3/4 benar"). */
 export function hitungBenar(tuduhan: Kombinasi, solusi: Kombinasi): number {
-	return KATEGORI.filter((kat) => solusi[kat] !== undefined && tuduhan[kat] === solusi[kat]).length;
+	const bagian = [...KATEGORI, 'palsu'] as const;
+	return bagian.filter((b) => solusi[b] !== undefined && tuduhan[b] === solusi[b]).length;
 }
 
-// --- Analisis lengkap S1–S6 ---
+/** Jawaban resmi kasus (dari solusi yang ditulis). */
+export function jawabanKasus(kasus: KasusFile): Kombinasi {
+	const p = kasus.solusi.penugasan[kasus.solusi.pelaku];
+	return {
+		siapa: kasus.solusi.pelaku,
+		pakai: p?.pakai ?? '',
+		dimana: p?.dimana ?? '',
+		...(kasus.pilihan.kenapa?.length ? { kenapa: p?.kenapa } : {}),
+		...(kasus.bukti_palsu ? { palsu: kasus.bukti_palsu } : {})
+	};
+}
+
+// --- Analisis lengkap ---
 
 export interface HasilCek {
 	lolos: boolean;
@@ -151,193 +305,182 @@ export type KodeCek = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6';
 
 export interface LaporanSolver {
 	idKasus: number;
-	totalKombinasi: number;
+	totalDunia: number;
+	/** Dunia yang tersisa setelah clue awal. */
 	sisaSetelahClueAwal: number;
-	sisaSetelahSemua: Kombinasi[];
-	/** Himpunan bukti TKP yang minimal (tidak bisa dikurangi lagi), urut dari yang terkecil. */
+	/** Jawaban berbeda yang masih mungkin setelah clue awal. */
+	jawabanSetelahClueAwal: number;
+	/** Dunia yang tersisa dengan semua clue (harus 1: grid bisa diisi penuh). */
+	sisaSetelahSemua: number;
+	/** Himpunan kartu minimal yang sudah cukup untuk menjawab, urut dari yang terkecil. */
 	jalur: string[][];
-	buktiMinimum: number | null;
-	clueTunggalMenjawab: string[];
+	kartuMinimum: number | null;
+	kartuTunggalMenjawab: string[];
 	clueSalahUntukSolusi: string[];
-	/** Ruangan tempat clue TKP berada (dokumen 04: sebar di minimal 3 ruangan). */
-	sebaranRuangan: string[];
 	cek: Record<KodeCek, HasilCek>;
-	/** Target kasar dari dokumen 04 bagian 4.3. Bukan syarat lolos. */
+	/** Target kasar per bintang. Bukan syarat lolos. */
 	catatanTarget: string[];
 	lolos: boolean;
 }
 
-const BATAS_SUBSET = 16; // 2^16 subset masih cepat; kasus normal punya <= 14 clue TKP
+/** Batas kartu: 2^8 subset masih sangat cepat. */
+export const MAKS_KARTU = 8;
 
-/** Id clue TKP yang punya logika (benda berhasil "clue"). Clue "pendukung" tidak dipakai solver. */
-export function idClueTkp(kasus: KasusFile): string[] {
-	return Object.values(kasus.benda)
-		.filter((b) => b.hasil === 'clue' && b.id_clue)
-		.map((b) => b.id_clue as string);
-}
+export function analisis(kasus: KasusFile, ktx: Konteks): LaporanSolver {
+	const adaPalsu = !!kasus.bukti_palsu;
+	const semua = semuaDunia(kasus.pilihan, adaPalsu ? kasus.clue_awal.length : 0);
+	const idAwal = kasus.clue_awal.map((c) => c.id);
+	const idKartu = kasus.kartu.map((k) => k.id);
+	if (idKartu.length > MAKS_KARTU) throw new Error(`Terlalu banyak kartu (${idKartu.length}); maksimal ${MAKS_KARTU}`);
 
-export function analisis(kasus: KasusFile, kar: PetaKarakter, bendaKeRuangan?: Map<string, string>): LaporanSolver {
-	const semua = semuaKombinasi(kasus.pilihan);
-	const syaratDari = (ids: string[]) =>
-		ids.map((id) => {
-			const l = kasus.logika[id];
-			if (!l) throw new Error(`Clue ${id} tidak punya logika`);
-			return syaratClue(l, kar);
-		});
+	const syaratAwal = idAwal.map((id) => syaratClue(kasus, id, ktx));
+	const sisaAwal = semua.filter((d) => syaratAwal.every((s) => s(d)));
 
-	const idAwal = kasus.context_card.clue_awal.map((c) => c.id);
-	const idTkp = idClueTkp(kasus);
-	if (idTkp.length > BATAS_SUBSET) {
-		throw new Error(`Terlalu banyak clue TKP (${idTkp.length}) untuk dianalisis; maksimal ${BATAS_SUBSET}`);
-	}
+	// Setiap jawaban berbeda diberi nomor; subset kartu "menjawab" kalau semua dunia tersisa punya nomor yang sama.
+	const kunciJawaban = (d: Dunia) => {
+		const j = jawabanDari(d, kasus, adaPalsu);
+		return `${j.siapa}|${j.pakai}|${j.dimana}|${j.kenapa ?? ''}|${j.palsu ?? ''}`;
+	};
+	const nomorJawaban = new Map<string, number>();
+	const jawabanDunia = sisaAwal.map((d) => {
+		const k = kunciJawaban(d);
+		if (!nomorJawaban.has(k)) nomorJawaban.set(k, nomorJawaban.size);
+		return nomorJawaban.get(k)!;
+	});
+	const resmi = jawabanKasus(kasus);
+	const nomorResmi =
+		nomorJawaban.get(`${resmi.siapa}|${resmi.pakai}|${resmi.dimana}|${resmi.kenapa ?? ''}|${resmi.palsu ?? ''}`) ?? -1;
 
-	// Pengakuan adalah informasi gratis seperti clue awal.
-	const syaratAwal = syaratDari(idAwal);
-	const pengakuan = syaratPengakuan(kasus, kar);
-	if (pengakuan) syaratAwal.push(pengakuan);
-
-	const sisaAwal = saring(semua, syaratAwal);
-	const sisaSemua = saring(sisaAwal, syaratDari(idTkp));
-
-	// Setiap clue TKP diubah sekali jadi bitset kombinasi (dari sisaAwal) yang lolos; sebuah subset clue
-	// cukup di-AND. Hasil per subset dimemo, jadi pencarian semua subset tetap cepat untuk 5x5x5(x5).
-	const n = idTkp.length;
+	const n = idKartu.length;
 	const kata = Math.max(1, Math.ceil(sisaAwal.length / 32));
-	const bitClue = syaratDari(idTkp).map((s) => {
+	const bitKartu = idKartu.map((id) => {
+		const s = syaratClue(kasus, id, ktx);
 		const b = new Uint32Array(kata);
-		sisaAwal.forEach((k, i) => {
-			if (s(k)) b[i >> 5] |= 1 << (i & 31);
+		sisaAwal.forEach((d, i) => {
+			if (s(d)) b[i >> 5] |= 1 << (i & 31);
 		});
 		return b;
 	});
-	const idxSolusi = sisaAwal.findIndex((k) => samaKombinasi(k, kasus.solusi));
-	const memo = new Int8Array(1 << n).fill(-1);
-	const jumlahSisa = (mask: number): number => {
-		if (sisaAwal.length === 0) return 0;
-		let total = 0;
+
+	/** Untuk satu subset kartu: banyak dunia tersisa dan apakah semuanya berjawaban resmi. */
+	const memo = new Map<number, { dunia: number; menjawab: boolean }>();
+	const nilai = (mask: number) => {
+		const ada = memo.get(mask);
+		if (ada) return ada;
+		let dunia = 0;
+		let menjawab = true;
 		for (let w = 0; w < kata; w++) {
 			let v = w === kata - 1 && sisaAwal.length % 32 ? (1 << sisaAwal.length % 32) - 1 : 0xffffffff;
-			for (let i = 0; i < n; i++) if (mask & (1 << i)) v &= bitClue[i][w];
-			v = v - ((v >>> 1) & 0x55555555);
-			v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
-			total += (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+			for (let i = 0; i < n; i++) if (mask & (1 << i)) v &= bitKartu[i][w];
+			while (v) {
+				const bit = v & -v;
+				const idx = (w << 5) + (31 - Math.clz32(bit));
+				dunia++;
+				if (jawabanDunia[idx] !== nomorResmi) menjawab = false;
+				v ^= bit;
+			}
 		}
-		return total;
-	};
-	const unikMask = (mask: number): boolean => {
-		if (memo[mask] === -1) {
-			const lolosSolusi = idxSolusi >= 0 && Array.from({ length: n }).every((_, i) => !(mask & (1 << i)) || (bitClue[i][idxSolusi >> 5] >>> (idxSolusi & 31)) & 1);
-			memo[mask] = lolosSolusi && jumlahSisa(mask) === 1 ? 1 : 0;
-		}
-		return memo[mask] === 1;
+		const hasil = { dunia, menjawab: menjawab && dunia > 0 };
+		memo.set(mask, hasil);
+		return hasil;
 	};
 
-	// Cari semua himpunan clue TKP yang menghasilkan solusi tunggal, lalu ambil yang minimal.
-	// Menambah clue hanya bisa mempersempit, jadi cukup cek dengan membuang satu clue.
+	const penuh = (1 << n) - 1;
+	const akhir = nilai(penuh);
+	const duniaResmi = duniaDariSolusi(kasus);
+	const sisaSemua = sisaAwal.filter((_, i) => {
+		for (let k = 0; k < n; k++) if (!((bitKartu[k][i >> 5] >>> (i & 31)) & 1)) return false;
+		return true;
+	});
+	const unikDanResmi =
+		sisaSemua.length === 1 &&
+		JSON.stringify(penugasanDari(sisaSemua[0], kasus.pilihan)) === JSON.stringify(penugasanDari(duniaResmi, kasus.pilihan)) &&
+		sisaSemua[0].pelaku === duniaResmi.pelaku &&
+		sisaSemua[0].palsu === duniaResmi.palsu;
+
+	// Subset kartu minimal yang menjawab. Menambah kartu hanya mempersempit, jadi cukup cek membuang satu.
 	const jalur: string[][] = [];
-	for (let mask = 1; mask < 1 << n; mask++) {
-		if (!unikMask(mask)) continue;
+	for (let mask = 0; mask <= penuh; mask++) {
+		if (!nilai(mask).menjawab) continue;
 		let minimal = true;
-		for (let i = 0; i < n && minimal; i++) if (mask & (1 << i) && unikMask(mask & ~(1 << i))) minimal = false;
-		if (minimal) jalur.push(idTkp.filter((_, i) => mask & (1 << i)));
+		for (let i = 0; i < n && minimal; i++) if (mask & (1 << i) && nilai(mask & ~(1 << i)).menjawab) minimal = false;
+		if (minimal) jalur.push(idKartu.filter((_, i) => mask & (1 << i)));
 	}
 	jalur.sort((a, b) => a.length - b.length || a.join().localeCompare(b.join()));
-	const buktiMinimum = jalur.length ? jalur[0].length : null;
+	const kartuMinimum = jalur.length ? jalur[0].length : null;
+	const kartuTunggalMenjawab = idKartu.filter((_, i) => nilai(1 << i).menjawab);
 
-	const clueTunggalMenjawab = idTkp.filter((_, i) => jumlahSisa(1 << i) === 1);
-
-	const clueSalahUntukSolusi = [...idAwal, ...idTkp].filter(
-		(id) => !evaluasi(kasus.logika[id], kasus.solusi, kar)
-	);
-	if (pengakuan && !pengakuan(kasus.solusi)) clueSalahUntukSolusi.push('pengakuan (pelaku harus satu-satunya pembohong)');
-
-	const sebaranRuangan = bendaKeRuangan
-		? [...new Set(Object.entries(kasus.benda).filter(([, b]) => b.hasil === 'clue').map(([id]) => bendaKeRuangan.get(id) ?? '?'))]
-		: [];
+	const clueSalahUntukSolusi = [...idAwal, ...idKartu].filter((id) => !syaratClue(kasus, id, ktx)(duniaResmi));
 
 	const bintang = kasus.kesulitan.bintang;
-	const minSisaAwal = bintang === 1 ? 3 : 6;
-	const batasBukti = kasus.jatah_periksa - 4;
-
+	const target = TARGET[bintang];
 	const cek: LaporanSolver['cek'] = {
 		S1: {
-			lolos: sisaSemua.length === 1 && samaKombinasi(sisaSemua[0], kasus.solusi),
-			pesan:
-				sisaSemua.length === 1
-					? samaKombinasi(sisaSemua[0], kasus.solusi)
-						? 'Tepat 1 kombinasi tersisa dan itu solusinya'
-						: `Kombinasi tersisa bukan solusi: ${fmt(sisaSemua[0])}`
-					: `${sisaSemua.length} kombinasi tersisa dengan semua clue (harus 1)`
+			lolos: unikDanResmi,
+			pesan: unikDanResmi
+				? 'Dengan semua clue, grid terisi penuh dan cocok dengan solusi'
+				: sisaSemua.length === 1
+					? 'Satu dunia tersisa, tapi tidak sama dengan solusi yang ditulis'
+					: `${sisaSemua.length} kemungkinan grid tersisa dengan semua clue (harus 1)`
 		},
 		S2: {
-			lolos: sisaAwal.length >= minSisaAwal,
-			pesan: `${sisaAwal.length} kombinasi tersisa setelah clue awal${pengakuan ? ' dan pengakuan' : ''} (minimal ${minSisaAwal})`
+			lolos: nomorJawaban.size > 1 && kartuMinimum !== 0,
+			pesan: `${nomorJawaban.size} jawaban masih mungkin setelah clue awal (harus > 1: kartu harus berguna)`
 		},
 		S3: {
-			lolos: buktiMinimum !== null && buktiMinimum <= batasBukti,
+			lolos: kartuMinimum !== null && kartuMinimum < n,
 			pesan:
-				buktiMinimum === null
-					? 'Tidak ada himpunan bukti yang menghasilkan solusi tunggal'
-					: `Bukti minimum ${buktiMinimum} (maksimal ${batasBukti} = jatah ${kasus.jatah_periksa} - 4)`
+				kartuMinimum === null
+					? 'Bahkan dengan semua kartu, jawabannya belum tunggal'
+					: `Kartu minimum ${kartuMinimum} dari ${n} (harus kurang dari semua kartu, supaya skor bermakna)`
 		},
 		S4: {
 			lolos: jalur.length >= 2,
-			pesan: `${jalur.length} jalur bukti minimal (minimal 2)`
+			pesan: `${jalur.length} jalur kartu minimal (minimal 2, supaya pemain punya pilihan)`
 		},
 		S5: {
-			lolos: bintang === 1 || clueTunggalMenjawab.length === 0,
+			lolos: bintang === 1 || kartuTunggalMenjawab.length === 0,
 			pesan:
-				clueTunggalMenjawab.length === 0
-					? 'Tidak ada satu clue TKP yang langsung menjawab'
-					: `Clue ${clueTunggalMenjawab.join(', ')} langsung menjawab bersama clue awal` +
+				kartuTunggalMenjawab.length === 0
+					? 'Tidak ada satu kartu yang langsung menjawab'
+					: `Kartu ${kartuTunggalMenjawab.join(', ')} langsung menjawab bersama clue awal` +
 						(bintang === 1 ? ' (diizinkan untuk bintang 1)' : '')
 		},
 		S6: {
 			lolos: clueSalahUntukSolusi.length === 0,
 			pesan:
 				clueSalahUntukSolusi.length === 0
-					? 'Semua clue benar untuk solusi'
-					: `Clue ${clueSalahUntukSolusi.join(', ')} bernilai salah untuk solusi`
+					? adaPalsu
+						? 'Semua clue cocok dengan solusi (bukti palsu memang salah)'
+						: 'Semua clue benar untuk solusi'
+					: `Clue ${clueSalahUntukSolusi.join(', ')} tidak cocok dengan solusi`
 		}
 	};
 
-	const target = TARGET[bintang];
 	const catatanTarget: string[] = [];
-	if (sisaAwal.length < target.sisaAwal[0] || sisaAwal.length > target.sisaAwal[1])
-		catatanTarget.push(
-			`Sisa kombinasi setelah clue awal ${sisaAwal.length}, target ${target.sisaAwal[0]}–${target.sisaAwal[1] === Infinity ? '∞' : target.sisaAwal[1]}`
-		);
-	if (buktiMinimum !== null && (buktiMinimum < target.bukti[0] || buktiMinimum > target.bukti[1]))
-		catatanTarget.push(`Bukti minimum ${buktiMinimum}, target ${target.bukti[0]}–${target.bukti[1]}`);
-	if (jalur.length < target.jalur[0] || jalur.length > target.jalur[1])
-		catatanTarget.push(
-			`Jalur ${jalur.length}, target ${target.jalur[0]}–${target.jalur[1] === Infinity ? '∞' : target.jalur[1]}`
-		);
-	if (bendaKeRuangan && sebaranRuangan.length < 3)
-		catatanTarget.push(`Clue TKP hanya di ${sebaranRuangan.length} ruangan (${sebaranRuangan.join(', ')}); disarankan minimal 3`);
+	if (kartuMinimum !== null && (kartuMinimum < target.kartu[0] || kartuMinimum > target.kartu[1]))
+		catatanTarget.push(`Kartu minimum ${kartuMinimum}, target ${target.kartu[0]}–${target.kartu[1]}`);
+	if (nomorJawaban.size < target.jawabanAwal)
+		catatanTarget.push(`Jawaban mungkin setelah clue awal ${nomorJawaban.size}, target minimal ${target.jawabanAwal}`);
 
 	return {
 		idKasus: kasus.id,
-		totalKombinasi: semua.length,
+		totalDunia: semua.length,
 		sisaSetelahClueAwal: sisaAwal.length,
-		sisaSetelahSemua: sisaSemua,
+		jawabanSetelahClueAwal: nomorJawaban.size,
+		sisaSetelahSemua: sisaSemua.length,
 		jalur,
-		buktiMinimum,
-		clueTunggalMenjawab,
+		kartuMinimum,
+		kartuTunggalMenjawab,
 		clueSalahUntukSolusi,
-		sebaranRuangan,
 		cek,
 		catatanTarget,
-		lolos: Object.values(cek).every((c) => c.lolos)
+		lolos: Object.values(cek).every((c) => c.lolos) && akhir.dunia >= 1
 	};
 }
 
-const TARGET: Record<1 | 2 | 3, { sisaAwal: [number, number]; bukti: [number, number]; jalur: [number, number] }> = {
-	1: { sisaAwal: [6, 12], bukti: [2, 2], jalur: [3, Infinity] },
-	2: { sisaAwal: [15, 35], bukti: [3, 3], jalur: [2, 4] },
-	3: { sisaAwal: [40, Infinity], bukti: [4, 5], jalur: [2, 3] }
+const TARGET: Record<1 | 2 | 3, { kartu: [number, number]; jawabanAwal: number }> = {
+	1: { kartu: [1, 2], jawabanAwal: 3 },
+	2: { kartu: [2, 3], jawabanAwal: 6 },
+	3: { kartu: [2, 4], jawabanAwal: 10 }
 };
-
-function fmt(k: Kombinasi): string {
-	return KATEGORI.filter((kat) => k[kat]).map((kat) => k[kat]).join(' + ');
-}

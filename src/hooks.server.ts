@@ -20,7 +20,7 @@ function rahasia(): string {
 	error(500, 'Server belum dikonfigurasi');
 }
 
-/** Aksi API (periksa, tuduh, mulai): 30 beruntun, terisi 1 per detik per IP. */
+/** Aksi API (buka kartu, tuduh, mulai): 30 beruntun, terisi 1 per detik per IP. */
 const pembatas = new PembatasLaju(30, 1);
 
 export const handle: Handle = async ({ event, resolve }) => {

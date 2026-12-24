@@ -1,6 +1,6 @@
 <!--
 	Teras & Kebun versi sementara. Kanvas 1200 x 700. Latar kebun di belakang, lantai teras di depan.
-	Posisi hotspot di data/ruangan.json harus cocok dengan koordinat di sini.
+	Dipakai sebagai ilustrasi adegan kasus (KartuAdegan).
 -->
 <script lang="ts">
 	import type { StateRuangan } from '$lib/engine/types';

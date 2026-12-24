@@ -16,11 +16,8 @@ export function duniaDalam(dunia: DataDunia, bahasa: BahasaData): DataDunia {
 		barang: dunia.barang.map((b) => ({ ...b, nama: b.nama_en ?? b.nama })),
 		lokasi: dunia.lokasi.map((l) => ({ ...l, nama: l.nama_en ?? l.nama })),
 		motif: dunia.motif.map((m) => ({ ...m, nama: m.nama_en ?? m.nama })),
-		ruangan: dunia.ruangan.map((r) => ({
-			...r,
-			nama: r.nama_en ?? r.nama,
-			benda: r.benda.map((b) => ({ ...b, nama: b.nama_en ?? b.nama }))
-		}))
+		ruangan: dunia.ruangan.map((r) => ({ ...r, nama: r.nama_en ?? r.nama })),
+		sifat: dunia.sifat.map((s) => ({ ...s, nama: s.nama_en ?? s.nama }))
 	};
 }
 
@@ -30,15 +27,14 @@ export function kasusDalam(kasus: KasusFile, bahasa: BahasaData): KasusFile {
 	return {
 		...kasus,
 		judul: tr.judul ?? kasus.judul,
-		context_card: {
-			cerita: tr.cerita ?? kasus.context_card.cerita,
-			clue_awal: kasus.context_card.clue_awal.map((c) => ({ ...c, teks: tr.clue_awal?.[c.id] ?? c.teks }))
-		},
-		pengakuan: kasus.pengakuan.map((p) => ({ ...p, teks: tr.pengakuan?.[p.id] ?? p.teks })),
-		benda: Object.fromEntries(
-			Object.entries(kasus.benda).map(([id, b]) => [id, { ...b, teks: tr.benda?.[id] ?? b.teks }])
-		),
-		teks_kosong_bawaan: tr.teks_kosong_bawaan ?? kasus.teks_kosong_bawaan,
+		cerita: tr.cerita ?? kasus.cerita,
+		adegan: { ...kasus.adegan, keterangan: tr.adegan ?? kasus.adegan.keterangan },
+		clue_awal: kasus.clue_awal.map((c) => ({ ...c, teks: tr.clue_awal?.[c.id] ?? c.teks })),
+		kartu: kasus.kartu.map((k) => ({
+			...k,
+			judul: tr.kartu?.[k.id]?.judul ?? k.judul,
+			teks: tr.kartu?.[k.id]?.teks ?? k.teks
+		})),
 		penjelasan: kasus.penjelasan.map((p, i) => ({ ...p, teks: tr.penjelasan?.[i] ?? p.teks })),
 		komentar_nenek: tr.komentar_nenek ?? kasus.komentar_nenek
 	};
@@ -51,10 +47,12 @@ export function terjemahanKurang(kasus: KasusFile, bahasa: 'en'): string[] {
 	const kurang: string[] = [];
 	if (!tr.judul) kurang.push('judul');
 	if (!tr.cerita) kurang.push('cerita');
-	for (const c of kasus.context_card.clue_awal) if (!tr.clue_awal?.[c.id]) kurang.push(`clue_awal.${c.id}`);
-	for (const p of kasus.pengakuan) if (!tr.pengakuan?.[p.id]) kurang.push(`pengakuan.${p.id}`);
-	for (const id of Object.keys(kasus.benda)) if (!tr.benda?.[id]) kurang.push(`benda.${id}`);
-	if (!tr.teks_kosong_bawaan) kurang.push('teks_kosong_bawaan');
+	if (!tr.adegan) kurang.push('adegan');
+	for (const c of kasus.clue_awal) if (!tr.clue_awal?.[c.id]) kurang.push(`clue_awal.${c.id}`);
+	for (const k of kasus.kartu) {
+		if (!tr.kartu?.[k.id]?.judul) kurang.push(`kartu.${k.id}.judul`);
+		if (!tr.kartu?.[k.id]?.teks) kurang.push(`kartu.${k.id}.teks`);
+	}
 	if ((tr.penjelasan?.length ?? 0) !== kasus.penjelasan.length) kurang.push('penjelasan');
 	if (!tr.komentar_nenek) kurang.push('komentar_nenek');
 	return kurang;

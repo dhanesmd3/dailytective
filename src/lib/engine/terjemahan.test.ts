@@ -3,7 +3,7 @@ import { bahasaDariHeader, terjemah } from '../i18n';
 import { KAMUS } from '../i18n/kamus';
 import { muatDunia, muatSemuaKasus } from '../server/data';
 import { kasusPublik, teksShare } from './permainan';
-import { analisis, petaKarakter } from './solver';
+import { analisis, konteksDari } from './solver';
 import { duniaDalam, kasusDalam, terjemahanKurang } from './terjemahan';
 
 const dunia = muatDunia();
@@ -15,14 +15,16 @@ describe('terjemahan kasus', () => {
 	});
 
 	it('mengganti teks tanpa mengubah logika, solusi, atau hasil solver', () => {
-		const kar = petaKarakter(dunia.karakter);
+		const ktx = konteksDari(dunia);
 		for (const kasus of semua) {
 			const en = kasusDalam(kasus, 'en');
 			expect(en.judul).not.toBe(kasus.judul);
 			expect(en.solusi).toEqual(kasus.solusi);
 			expect(en.logika).toEqual(kasus.logika);
-			expect(Object.keys(en.benda)).toEqual(Object.keys(kasus.benda));
-			expect(analisis(en, kar).jalur).toEqual(analisis(kasus, kar).jalur);
+			expect(en.kartu.map((k) => k.id)).toEqual(kasus.kartu.map((k) => k.id));
+			expect(en.kartu.map((k) => k.teks)).not.toEqual(kasus.kartu.map((k) => k.teks));
+			expect(en.adegan.ruangan).toBe(kasus.adegan.ruangan);
+			expect(analisis(en, ktx).jalur).toEqual(analisis(kasus, ktx).jalur);
 		}
 	});
 
@@ -30,25 +32,27 @@ describe('terjemahan kasus', () => {
 		expect(kasusDalam(semua[0], 'id')).toBe(semua[0]);
 	});
 
-	it('data publik berbahasa Inggris tetap tidak membocorkan isi benda atau solusi', () => {
+	it('data publik berbahasa Inggris tetap tidak membocorkan isi kartu atau solusi', () => {
 		const kasus = semua.find((k) => k.tanggal === '2026-11-02')!;
 		const pub = JSON.stringify(kasusPublik(kasusDalam(kasus, 'en'), duniaDalam(dunia, 'en')));
 		expect(pub).toContain('The Missing Jar of Pineapple Tarts');
 		expect(pub).toContain('Housekeeper'); // peran Mbok Sri dalam bahasa Inggris
-		expect(pub).not.toContain('batik shopping bag'); // teks clue B8
+		for (const k of kasusDalam(kasus, 'en').kartu) expect(pub).not.toContain(k.teks);
 		expect(pub).not.toContain('"solusi"');
 		expect(pub).not.toContain('terjemahan');
 	});
 });
 
 describe('terjemahan data dunia', () => {
-	it('semua tokoh, barang, lokasi, motif, ruangan, dan benda punya nama Inggris', () => {
+	it('semua tokoh, barang, lokasi, motif, sifat, dan ruangan punya nama Inggris', () => {
 		const en = duniaDalam(dunia, 'en');
 		expect(dunia.karakter.every((k) => k.en)).toBe(true);
 		expect(dunia.barang.every((b) => b.nama_en)).toBe(true);
 		expect(dunia.lokasi.every((l) => l.nama_en)).toBe(true);
 		expect(dunia.motif.every((m) => m.nama_en)).toBe(true);
-		expect(dunia.ruangan.flatMap((r) => [r, ...r.benda]).every((x) => x.nama_en)).toBe(true);
+		expect(dunia.ruangan.every((r) => r.nama_en)).toBe(true);
+		expect(dunia.sifat.every((x) => x.nama_en)).toBe(true);
+		expect(en.sifat.find((x) => x.id === 'logam')?.nama).toBe(dunia.sifat.find((x) => x.id === 'logam')?.nama_en);
 		expect(en.karakter.find((k) => k.id === 'benny')?.nama).toBe('Uncle Benny');
 		// atribut logika tidak berubah
 		expect(en.karakter.find((k) => k.id === 'benny')?.atribut.tangan).toBe('kidal');
@@ -72,11 +76,11 @@ describe('kamus UI', () => {
 
 	it('teks share memakai label bahasa pemain', () => {
 		const t = teksShare({
-			id: 2, bintang: 1, jatah: 10, periksa: [true, false], tuduhanBenar: [false, true], maksTuduhan: 3,
+			id: 2, bintang: 1, totalKartu: 4, kartuDibuka: 2, tuduhanBenar: [false, true], maksTuduhan: 3,
 			menang: true, durasiDetik: 65, streak: 3, situs: 'dailytective.com',
-			label: { periksa: (n) => `${n} checks`, tebakan: (n) => `guess #${n}`, ditutup: 'case closed' }
+			label: { kartu: (a, b) => `${a}/${b} cards`, tebakan: (n) => `guess #${n}`, ditutup: 'case closed' }
 		});
-		expect(t).toContain('2 checks');
+		expect(t).toContain('2/4 cards');
 		expect(t).toContain('guess #2');
 	});
 });

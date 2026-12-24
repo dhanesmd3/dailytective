@@ -1,137 +1,148 @@
 import { describe, expect, it } from 'vitest';
-import bolu from '../../../tests/fixtures/bolu-pandan.json';
-import { muatDunia } from '../server/data';
+import { muatDunia, muatSemuaKasus } from '../server/data';
 import {
 	analisis,
-	evaluasi,
+	duniaDariSolusi,
 	hitungBenar,
-	petaKarakter,
-	saring,
-	saringLogika,
-	semuaKombinasi,
-	syaratPengakuan
+	jawabanDari,
+	jawabanKasus,
+	kompilasi,
+	konteksDari,
+	permutasi,
+	samaKombinasi,
+	semuaDunia,
+	syaratClue
 } from './solver';
 import type { KasusFile, Logika } from './types';
-import { validasiKasus } from './validator';
 
 const dunia = muatDunia();
-const kar = petaKarakter(dunia.karakter);
-const kasus = bolu as unknown as KasusFile;
+const ktx = konteksDari(dunia);
+const semua = muatSemuaKasus().map((k) => k.kasus);
+const kasusTanggal = (t: string) => structuredClone(semua.find((k) => k.tanggal === t)!) as KasusFile;
 
-describe('solver: contoh "Bolu Pandan yang Dicuil" (dokumen 04 bagian 5)', () => {
-	const lap = analisis(kasus, kar);
-
-	it('menyisakan 9 kombinasi setelah clue awal', () => {
-		expect(lap.totalKombinasi).toBe(27);
-		expect(lap.sisaSetelahClueAwal).toBe(9);
+describe('dunia', () => {
+	it('permutasi n! tanpa duplikat', () => {
+		expect(permutasi(3)).toHaveLength(6);
+		expect(new Set(permutasi(4).map((p) => p.join())).size).toBe(24);
 	});
 
-	it('menghasilkan solusi tunggal Bu Wati + pisau roti + Teras (S1)', () => {
-		expect(lap.sisaSetelahSemua).toEqual([{ siapa: 'wati', pakai: 'pisau_roti', dimana: 'teras' }]);
-		expect(lap.cek.S1.lolos).toBe(true);
+	it('jumlah dunia: pasangan × pelaku × clue palsu', () => {
+		const nastar = kasusTanggal('2026-11-02');
+		expect(semuaDunia(nastar.pilihan)).toHaveLength(6 * 6 * 3);
+		const rendang = kasusTanggal('2026-11-07');
+		expect(semuaDunia(rendang.pilihan, rendang.clue_awal.length)).toHaveLength(24 * 24 * 4 * rendang.clue_awal.length);
+		const kalung = kasusTanggal('2026-11-08');
+		expect(semuaDunia(kalung.pilihan)).toHaveLength(24 * 24 * 24 * 4);
 	});
 
-	it('menemukan 4 jalur bukti minimal persis seperti dokumen (S3, S4)', () => {
-		expect(lap.buktiMinimum).toBe(2);
-		const jalur = lap.jalur.map((j) => [...j].sort().join('+')).sort();
-		expect(jalur).toEqual(['B1+B2', 'B1+B3', 'B2+B7+B8', 'B3+B7+B8']);
-	});
-
-	it('tidak ada clue tunggal yang langsung menjawab, dan semua cek lolos', () => {
-		expect(lap.clueTunggalMenjawab).toEqual([]);
-		expect(lap.lolos).toBe(true);
-	});
-
-	it('lolos validator skema', () => {
-		const v = validasiKasus(kasus, dunia);
-		// Bolu Pandan memakai benda di Teras/Dapur/Ruang Kerja yang belum digambar: itu peringatan, bukan galat.
-		expect(v.galat).toEqual([]);
-	});
-});
-
-describe('solver: tipe clue', () => {
-	const pilihan = { siapa: ['benny', 'sekar', 'joko'], pakai: ['obeng', 'sapu'], dimana: ['dapur', 'teras'] };
-	const semua = semuaKombinasi(pilihan);
-	const jumlah = (l: Logika) => saringLogika(semua, [l], kar).length;
-
-	it('atribut dan atribut_bukan', () => {
-		expect(jumlah({ tipe: 'atribut', atribut: 'kacamata', nilai: true })).toBe(4); // Sekar
-		expect(jumlah({ tipe: 'atribut_bukan', atribut: 'kacamata', nilai: true })).toBe(8);
-		expect(jumlah({ tipe: 'atribut', atribut: 'sepatu', nilai: 42, op: '<' })).toBe(8); // Sekar 37, Joko 41
-		expect(jumlah({ tipe: 'atribut', atribut: 'ciri', nilai: 'merokok_kretek' })).toBe(4); // Benny
-	});
-
-	it('fakta dan bukan', () => {
-		expect(jumlah({ tipe: 'fakta', dimana: 'teras' })).toBe(6);
-		expect(jumlah({ tipe: 'bukan', pakai: 'sapu' })).toBe(6);
-	});
-
-	it('jika_maka dengan atribut, negasi, dan beberapa akibat', () => {
-		// Orang bertubuh tinggi tidak memakai sapu
-		const l: Logika = { tipe: 'jika_maka', jika: { atribut: { tinggi: 'tinggi' } }, maka: { bukan: { pakai: 'sapu' } } };
-		expect(evaluasi(l, { siapa: 'benny', pakai: 'sapu', dimana: 'dapur' }, kar)).toBe(false);
-		expect(evaluasi(l, { siapa: 'sekar', pakai: 'sapu', dimana: 'dapur' }, kar)).toBe(true);
-		const dua: Logika = { tipe: 'jika_maka', jika: { siapa: 'joko' }, maka: [{ pakai: 'sapu' }, { dimana: 'teras' }] };
-		expect(jumlah(dua)).toBe(9); // Joko hanya sapu+teras
-	});
-
-	it('atribut_kombinasi: "orang setinggi itu tidak mungkin memakai X"', () => {
-		const l: Logika = { tipe: 'jika_maka', jika: { atribut: { tinggi: 'tinggi' } }, maka: { bukan: { pakai: 'obeng' } } };
-		// Benny tinggi: obeng gugur (2 kombinasi); Sekar & Joko tidak terpengaruh
-		expect(jumlah(l)).toBe(10);
-	});
-
-	it('hitungBenar memberi jumlah bagian yang tepat', () => {
-		const sol = { siapa: 'wati', pakai: 'pisau_roti', dimana: 'teras' };
-		expect(hitungBenar({ siapa: 'wati', pakai: 'sendok', dimana: 'teras' }, sol)).toBe(2);
-		expect(hitungBenar({ siapa: 'dimas', pakai: 'sendok', dimana: 'dapur' }, sol)).toBe(0);
-	});
-});
-
-describe('solver: kategori motif (Minggu)', () => {
-	it('menambah dimensi ke-4 dan feedback dari 4', () => {
-		const pilihan = { siapa: ['benny', 'lia'], pakai: ['obeng'], dimana: ['dapur', 'teras'], kenapa: ['utang', 'iri', 'iseng'] };
-		expect(semuaKombinasi(pilihan)).toHaveLength(12);
-		const sol = { siapa: 'benny', pakai: 'obeng', dimana: 'dapur', kenapa: 'utang' };
-		expect(hitungBenar({ ...sol, kenapa: 'iri' }, sol)).toBe(3);
-		expect(hitungBenar(sol, sol)).toBe(4);
-		const l: Logika = { tipe: 'jika_maka', jika: { siapa: 'lia' }, maka: { kenapa: 'iri' } };
-		expect(saringLogika(semuaKombinasi(pilihan), [l], kar)).toHaveLength(8);
-	});
-});
-
-describe('solver: tersangka berbohong (contoh dokumen 04 bagian 6)', () => {
-	const kasusBohong = {
-		pilihan: {
-			siapa: ['benny', 'lia', 'raka', 'sri'],
-			pakai: ['kunci_cadangan', 'obeng', 'sendok', 'garpu'],
-			dimana: ['kamar_nenek', 'ruang_tamu', 'ruang_kerja', 'dapur']
-		},
-		pengakuan: [
-			{ id: 'P1', oleh: 'benny', teks: 'Aku tidak menyentuh kunci cadangan.' },
-			{ id: 'P2', oleh: 'lia', teks: 'Aku di Ruang Tamu terus, tidak ke Kamar Nenek.' },
-			{ id: 'P3', oleh: 'raka', teks: 'Aku tidak pernah masuk Ruang Kerja.' },
-			{ id: 'P4', oleh: 'sri', teks: 'Sendok dan garpu semua masih di dapur.' }
-		],
-		logika: {
-			P1: { tipe: 'bukan', pakai: 'kunci_cadangan' },
-			P2: { tipe: 'jika_maka', jika: { siapa: 'lia' }, maka: { bukan: { dimana: 'kamar_nenek' } } },
-			P3: { tipe: 'jika_maka', jika: { siapa: 'raka' }, maka: { bukan: { dimana: 'ruang_kerja' } } },
-			P4: { tipe: 'jika_maka', jika: {}, maka: [{ bukan: { pakai: 'sendok' } }, { bukan: { pakai: 'garpu' } }] }
+	it('dunia dari solusi menghasilkan jawaban resmi', () => {
+		for (const kasus of semua) {
+			const d = duniaDariSolusi(kasus);
+			expect(samaKombinasi(jawabanDari(d, kasus, !!kasus.bukti_palsu), jawabanKasus(kasus))).toBe(true);
 		}
-	} as unknown as KasusFile;
+	});
+});
 
-	it('pengakuan pelaku salah, pengakuan lain benar', () => {
-		const sisa = saring(semuaKombinasi(kasusBohong.pilihan), [syaratPengakuan(kasusBohong, kar)!]);
-		const per = (s: string) => sisa.filter((k) => k.siapa === s);
-		// Benny bohong -> ia memakai kunci cadangan, di mana saja
-		expect(per('benny')).toHaveLength(4);
-		expect(per('benny').every((k) => k.pakai === 'kunci_cadangan')).toBe(true);
-		// Lia bohong -> Kamar Nenek; yang lain jujur -> bukan kunci, bukan sendok/garpu -> obeng
-		expect(per('lia')).toEqual([{ siapa: 'lia', pakai: 'obeng', dimana: 'kamar_nenek' }]);
-		expect(per('raka')).toEqual([{ siapa: 'raka', pakai: 'obeng', dimana: 'ruang_kerja' }]);
-		// Mbok Sri bohong -> sendok atau garpu
-		expect(per('sri')).toHaveLength(8);
-		expect(sisa).toHaveLength(14);
+describe('logika clue', () => {
+	const kasus = kasusTanggal('2026-11-02');
+	const d = duniaDariSolusi(kasus); // raka + tas_belanja + lemari_telepon
+	const cek = (l: Logika) => kompilasi(l, kasus.pilihan, ktx)(d);
+
+	it('sama dan beda', () => {
+		expect(cek({ tipe: 'sama', a: { siapa: 'raka' }, b: { pakai: 'tas_belanja' } })).toBe(true);
+		expect(cek({ tipe: 'sama', a: { siapa: 'sri' }, b: { dimana: 'rak_buku' } })).toBe(true);
+		expect(cek({ tipe: 'sama', a: { pakai: 'sarung' }, b: { dimana: 'kolong_sofa' } })).toBe(false);
+		expect(cek({ tipe: 'beda', a: { pelaku: true }, b: { siapa: 'dimas' } })).toBe(true);
+	});
+
+	it('atribut tokoh, termasuk lewat barang/tempat', () => {
+		expect(cek({ tipe: 'atribut', ref: { pelaku: true }, atribut: 'ciri', nilai: 'parfum_mahal' })).toBe(true);
+		expect(cek({ tipe: 'atribut', ref: { dimana: 'rak_buku' }, atribut: 'ciri', nilai: 'tangan_bau_bawang' })).toBe(true);
+		const raka = dunia.karakter.find((k) => k.id === 'raka')!;
+		expect(
+			cek({ tipe: 'atribut', ref: { pakai: 'tas_belanja' }, atribut: 'tinggi', nilai: raka.atribut.tinggi })
+		).toBe(true);
+	});
+
+	it('sifat barang/tempat milik seseorang', () => {
+		const sifatTempat = dunia.lokasi.find((l) => l.id === 'lemari_telepon')!.sifat ?? [];
+		expect(sifatTempat).toContain('dalam');
+		expect(cek({ tipe: 'sifat', ref: { pelaku: true }, kategori: 'dimana', sifat: 'dalam' })).toBe(true);
+		expect(cek({ tipe: 'sifat', ref: { pelaku: true }, kategori: 'dimana', sifat: 'luar' })).toBe(false);
+		expect(cek({ tipe: 'sifat', ref: { pelaku: true }, kategori: 'dimana', sifat: 'luar', ada: false })).toBe(true);
+	});
+
+	it('banding atribut angka antara dua orang', () => {
+		const sepatu = (id: string) => Number(dunia.karakter.find((k) => k.id === id)!.atribut.sepatu);
+		const lebih = sepatu('raka') > sepatu('sri');
+		expect(cek({ tipe: 'banding', a: { pelaku: true }, b: { siapa: 'sri' }, atribut: 'sepatu', op: '>' })).toBe(lebih);
+		expect(cek({ tipe: 'banding', a: { pelaku: true }, b: { siapa: 'sri' }, atribut: 'sepatu', op: '<' })).toBe(
+			sepatu('raka') < sepatu('sri')
+		);
+	});
+
+	it('tidak, atau, dan, jika', () => {
+		const benar: Logika = { tipe: 'sama', a: { siapa: 'raka' }, b: { pelaku: true } };
+		const salah: Logika = { tipe: 'sama', a: { siapa: 'dimas' }, b: { pelaku: true } };
+		expect(cek({ tipe: 'tidak', isi: salah })).toBe(true);
+		expect(cek({ tipe: 'atau', isi: [salah, benar] })).toBe(true);
+		expect(cek({ tipe: 'dan', isi: [salah, benar] })).toBe(false);
+		expect(cek({ tipe: 'jika', jika: salah, maka: salah })).toBe(true);
+		expect(cek({ tipe: 'jika', jika: benar, maka: salah })).toBe(false);
+	});
+});
+
+describe('analisis kasus terbit', () => {
+	const MIN: Record<string, number> = {
+		'2026-11-02': 2,
+		'2026-11-03': 2,
+		'2026-11-04': 2,
+		'2026-11-05': 3,
+		'2026-11-06': 2,
+		'2026-11-07': 2,
+		'2026-11-08': 3
+	};
+
+	it.each(semua.map((k) => [k.tanggal, k] as const))('%s lolos S1–S6', (tanggal, kasus) => {
+		const lap = analisis(kasus, ktx);
+		expect(Object.entries(lap.cek).filter(([, c]) => !c.lolos)).toEqual([]);
+		expect(lap.sisaSetelahSemua).toBe(1);
+		expect(lap.jawabanSetelahClueAwal).toBeGreaterThan(1);
+		expect(lap.kartuMinimum).toBe(MIN[tanggal]);
+		expect(lap.jalur.length).toBeGreaterThanOrEqual(2);
+	});
+
+	it('menolak kasus yang grid-nya tidak unik', () => {
+		const kasus = kasusTanggal('2026-11-02');
+		kasus.clue_awal = kasus.clue_awal.filter((c) => c.id !== 'A2');
+		delete kasus.logika.A2;
+		const lap = analisis(kasus, ktx);
+		expect(lap.cek.S1.lolos).toBe(false);
+		expect(lap.lolos).toBe(false);
+	});
+
+	it('menolak kartu yang bertentangan dengan solusi', () => {
+		const kasus = kasusTanggal('2026-11-02');
+		kasus.logika.K2 = { tipe: 'sama', a: { siapa: 'dimas' }, b: { pakai: 'sarung' } };
+		const lap = analisis(kasus, ktx);
+		expect(lap.clueSalahUntukSolusi).toContain('K2');
+		expect(lap.lolos).toBe(false);
+	});
+});
+
+describe('bukti palsu', () => {
+	const kasus = kasusTanggal('2026-11-07');
+
+	it('clue palsu bernilai salah di dunia solusi, clue lain benar', () => {
+		const d = duniaDariSolusi(kasus);
+		expect(kompilasi(kasus.logika[kasus.bukti_palsu!], kasus.pilihan, ktx)(d)).toBe(false);
+		for (const c of kasus.clue_awal) expect(syaratClue(kasus, c.id, ktx)(d)).toBe(true);
+	});
+
+	it('jawaban menyertakan clue palsu dan dinilai sebagai bagian keempat', () => {
+		const j = jawabanKasus(kasus);
+		expect(j.palsu).toBe(kasus.bukti_palsu);
+		expect(hitungBenar(j, j)).toBe(4);
+		expect(hitungBenar({ ...j, palsu: 'A1' }, j)).toBe(3);
 	});
 });

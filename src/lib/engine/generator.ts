@@ -1,20 +1,36 @@
-// Generator kasus semi-otomatis (dokumen 04 bagian 8). Membantu penulis, tidak menggantikannya:
-// keluarannya draf yang LOLOS solver, dengan teks bertanda [DRAF] yang wajib ditulis ulang.
+// Generator kasus semi-otomatis v2. Membantu penulis, tidak menggantikannya: keluarannya draf yang LOLOS
+// solver, dengan teks bertanda [DRAF] yang wajib ditulis ulang (cerita, kalimat clue, penjelasan).
+//
+// Cara kerja: pilih tersangka/barang/tempat dan satu dunia solusi, susun banyak calon clue yang benar
+// untuk dunia itu, pilih clue awal yang masih menyisakan banyak jawaban, lalu tambah kartu satu per satu
+// sampai grid terisi penuh. Diulang sampai cek S1–S6 lolos.
 
-import { analisis, petaKarakter, type LaporanSolver } from './solver';
-import type { DataDunia, IsiBenda, JenisKasus, KasusFile, Kombinasi, Logika, Pengakuan, PilihanKasus } from './types';
+import { analisis, kompilasi, konteksDari, permutasi, semuaDunia, type Dunia, type LaporanSolver } from './solver';
+import type {
+	DataDunia,
+	JenisKasus,
+	KasusFile,
+	KategoriPasangan,
+	Logika,
+	PilihanKasus,
+	Penugasan,
+	Rujukan
+} from './types';
+import { BINTANG_PER_HARI, HARI_MOTIF, HARI_PALSU, PENANDA_DRAF, UKURAN_PER_BINTANG } from './jadwal';
 import { indeksHari, namaHari } from './waktu';
 
-export const PENANDA_DRAF = '[DRAF]';
+export { PENANDA_DRAF };
 
 export interface OpsiGenerator {
 	tanggal: string;
 	id: number;
 	jenis: JenisKasus;
-	/** Bawaan: sesuai jadwal mingguan (GDD bagian 10). */
+	/** Bawaan: sesuai jadwal mingguan. */
 	bintang?: 1 | 2 | 3;
 	seed?: number;
-	solusi?: Partial<Kombinasi>;
+	/** Pakai pilihan & solusi tertentu (mis. dari cerita yang sudah ditulis). */
+	pilihan?: PilihanKasus;
+	solusi?: { pelaku: string; penugasan: Penugasan };
 	percobaan?: number;
 }
 
@@ -23,12 +39,6 @@ export interface HasilGenerator {
 	laporan: LaporanSolver;
 	percobaan: number;
 }
-
-const BINTANG_PER_HARI = [3, 1, 1, 2, 2, 2, 3] as const;
-const UKURAN = { 1: 3, 2: 4, 3: 5 } as const;
-const CLUE_AWAL = { 1: 3, 2: 2, 3: 1 } as const;
-const TARGET_SISA = { 1: [6, 12], 2: [15, 35], 3: [40, 400] } as const;
-const TARGET_BUKTI = { 1: [2, 2], 2: [3, 3], 3: [4, 5] } as const;
 
 const KELOMPOK_BARANG: Record<JenisKasus, string> = {
 	pencurian: 'membuka',
@@ -64,229 +74,193 @@ function rng(seed: number) {
 interface Calon {
 	logika: Logika;
 	teks: string;
-	/** Ruangan yang cocok untuk menaruh clue ini (untuk clue TKP). */
-	ruangan?: string;
 }
+
+const ATRIBUT_TEKS: { atribut: string; nilai: string | boolean; teks: string }[] = [
+	{ atribut: 'tangan', nilai: 'kidal', teks: 'kidal' },
+	{ atribut: 'tangan', nilai: 'kanan', teks: 'tidak kidal' },
+	{ atribut: 'kacamata', nilai: true, teks: 'berkacamata' },
+	{ atribut: 'kacamata', nilai: false, teks: 'tidak berkacamata' },
+	{ atribut: 'kelamin', nilai: 'L', teks: 'laki-laki' },
+	{ atribut: 'kelamin', nilai: 'P', teks: 'perempuan' },
+	{ atribut: 'tinggal_di_rumah', nilai: false, teks: 'datang dari luar rumah' },
+	{ atribut: 'tinggi', nilai: 'tinggi', teks: 'bertubuh tinggi' },
+	{ atribut: 'tinggi', nilai: 'pendek', teks: 'bertubuh pendek' }
+];
 
 export function buatDraf(dunia: DataDunia, opsi: OpsiGenerator): HasilGenerator {
 	const r = rng(opsi.seed ?? Date.parse(opsi.tanggal));
-	const kar = petaKarakter(dunia.karakter);
+	const ktx = konteksDari(dunia);
 	const hari = indeksHari(opsi.tanggal);
 	const bintang = opsi.bintang ?? BINTANG_PER_HARI[hari];
-	const n = UKURAN[bintang];
-	const pakaiMotif = hari === 0;
-	const pakaiBohong = hari === 5 || hari === 6;
-	const jatah = hari === 0 ? 12 : 10;
-	const maks = opsi.percobaan ?? 400;
+	const n = opsi.pilihan?.siapa.length ?? UKURAN_PER_BINTANG[bintang];
+	const pakaiMotif = opsi.pilihan ? !!opsi.pilihan.kenapa : hari === HARI_MOTIF;
+	const pakaiPalsu = hari === HARI_PALSU;
+	const maks = opsi.percobaan ?? 300;
 
 	const namaK = new Map(dunia.karakter.map((k) => [k.id, k.nama]));
 	const namaB = new Map(dunia.barang.map((b) => [b.id, b.nama.toLowerCase()]));
 	const namaL = new Map(dunia.lokasi.map((l) => [l.id, l.nama]));
 	const namaM = new Map(dunia.motif.map((m) => [m.id, m.nama.toLowerCase()]));
-	const ruanganIlustrasi = dunia.ruangan.filter((r) => r.ilustrasi).map((r) => r.id);
-	const calonAtribut = calonAtributUntuk(kar);
+	const namaS = new Map(dunia.sifat.map((s) => [s.id, s.nama.toLowerCase()]));
+	const ruanganIlustrasi = dunia.ruangan.filter((x) => x.ilustrasi).map((x) => x.id);
+	let terakhir: HasilGenerator | null = null;
 
 	for (let percobaan = 1; percobaan <= maks; percobaan++) {
-		// 1. Pilihan dan solusi
-		const pilihan: PilihanKasus = {
+		// 1. Pilihan dan dunia solusi
+		const pilihan: PilihanKasus = opsi.pilihan ?? {
 			siapa: r.sampel(dunia.karakter.map((k) => k.id), n),
 			pakai: r.sampel(dunia.barang.filter((b) => b.kelompok === KELOMPOK_BARANG[opsi.jenis]).map((b) => b.id), n),
-			dimana: r.sampel(dunia.lokasi.filter((l) => l.jenis === 'ruangan' && ruanganIlustrasi.includes(l.id)).map((l) => l.id), n)
+			dimana: r.sampel(ruanganIlustrasi, n),
+			...(pakaiMotif ? { kenapa: r.sampel(dunia.motif.map((m) => m.id), n) } : {})
 		};
-		if (pakaiMotif) pilihan.kenapa = r.sampel(dunia.motif.map((m) => m.id), n);
-		const solusi: Kombinasi = {
-			siapa: opsi.solusi?.siapa ?? r.ambil(pilihan.siapa),
-			pakai: opsi.solusi?.pakai ?? r.ambil(pilihan.pakai),
-			dimana: opsi.solusi?.dimana ?? r.ambil(pilihan.dimana)
-		};
-		if (pilihan.kenapa) solusi.kenapa = opsi.solusi?.kenapa ?? r.ambil(pilihan.kenapa);
-		for (const k of ['siapa', 'pakai', 'dimana'] as const)
-			if (!pilihan[k].includes(solusi[k])) pilihan[k][0] = solusi[k];
+		const kat: KategoriPasangan[] = pakaiMotif ? ['pakai', 'dimana', 'kenapa'] : ['pakai', 'dimana'];
+		const penugasan: Penugasan =
+			opsi.solusi?.penugasan ??
+			(() => {
+				const p = Object.fromEntries(kat.map((k) => [k, r.ambil(permutasi(n))]));
+				return Object.fromEntries(
+					pilihan.siapa.map((s, i) => [
+						s,
+						{
+							pakai: pilihan.pakai[p.pakai[i]],
+							dimana: pilihan.dimana[p.dimana[i]],
+							...(pakaiMotif ? { kenapa: pilihan.kenapa![p.kenapa[i]] } : {})
+						}
+					])
+				);
+			})();
+		const pelaku = opsi.solusi?.pelaku ?? r.ambil(pilihan.siapa);
+		const milik = (k: KategoriPasangan, id: string) => pilihan.siapa.find((s) => penugasan[s][k] === id)!;
 
-		// 2. Calon clue awal: syarat bersyarat dan atribut (selalu benar untuk solusi)
-		const pelaku = kar.get(solusi.siapa)!;
-		const lain = <T extends string>(xs: T[], kecuali: T) => xs.filter((x) => x !== kecuali);
-		const calonAwal: Calon[] = [];
-		for (const s of lain(pilihan.siapa, solusi.siapa)) {
-			const d = r.ambil(pilihan.dimana);
-			calonAwal.push({
-				logika: { tipe: 'jika_maka', jika: { siapa: s }, maka: { dimana: d } },
-				teks: `${namaK.get(s)} tidak keluar dari ${namaL.get(d)} sepanjang malam.`
-			});
-		}
-		for (const p of lain(pilihan.pakai, solusi.pakai)) {
-			const d = r.ambil(pilihan.dimana);
-			calonAwal.push({
-				logika: { tipe: 'jika_maka', jika: { pakai: p }, maka: { dimana: d } },
-				teks: `Siapa pun yang memakai ${namaB.get(p)} melakukannya di ${namaL.get(d)}.`
-			});
-		}
-		calonAwal.push(...calonAtribut(pelaku.id, pilihan.siapa));
+		// 2. Calon clue: semuanya benar untuk dunia solusi
+		const refTeks = (ref: Rujukan): string =>
+			'pelaku' in ref
+				? 'Pelakunya'
+				: 'siapa' in ref
+					? namaK.get(ref.siapa)!
+					: 'pakai' in ref
+						? `Orang yang memegang ${namaB.get(ref.pakai)}`
+						: 'dimana' in ref
+							? `Orang yang berada di ${namaL.get(ref.dimana)}`
+							: `Orang dengan motif ${namaM.get(ref.kenapa)}`;
+		const orangDari = (ref: Rujukan): string =>
+			'pelaku' in ref ? pelaku : 'siapa' in ref ? ref.siapa : 'pakai' in ref ? milik('pakai', ref.pakai) : 'dimana' in ref ? milik('dimana', ref.dimana) : milik('kenapa', ref.kenapa);
 
-		// 3. Calon clue TKP: fakta, bukan, dan atribut, ditaruh di ruangan yang masuk akal
-		const calonTkp: Calon[] = [
-			{ logika: { tipe: 'fakta', dimana: solusi.dimana }, teks: `Ada jejak kejadian yang jelas di sini, di ${namaL.get(solusi.dimana)}.`, ruangan: solusi.dimana },
-			{ logika: { tipe: 'fakta', pakai: solusi.pakai }, teks: `Ada ${namaB.get(solusi.pakai)} dengan bekas baru dipakai.` }
+		const calon: Calon[] = [];
+		const rujukan: Rujukan[] = [
+			...pilihan.siapa.map((siapa) => ({ siapa })),
+			...pilihan.pakai.map((pakai) => ({ pakai })),
+			...pilihan.dimana.map((dimana) => ({ dimana })),
+			...(pilihan.kenapa ?? []).map((kenapa) => ({ kenapa }))
 		];
-		for (const d of lain(pilihan.dimana, solusi.dimana))
-			calonTkp.push({ logika: { tipe: 'bukan', dimana: d }, teks: `${namaL.get(d)} rapi dan tidak tersentuh malam itu.`, ruangan: d });
-		for (const p of lain(pilihan.pakai, solusi.pakai))
-			calonTkp.push({ logika: { tipe: 'bukan', pakai: p }, teks: `${cap(namaB.get(p)!)} ada di tempatnya dan jelas tidak dipakai.` });
-		for (const s of lain(pilihan.siapa, solusi.siapa))
-			calonTkp.push({ logika: { tipe: 'bukan', siapa: s }, teks: `Ada bukti ${namaK.get(s)} berada jauh dari kejadian sepanjang malam.` });
-		calonTkp.push(...calonAtribut(pelaku.id, pilihan.siapa));
-		if (pilihan.kenapa) {
-			calonTkp.push({ logika: { tipe: 'fakta', kenapa: solusi.kenapa }, teks: `Sebuah catatan mengungkap alasannya: ${namaM.get(solusi.kenapa!)}.` });
-			for (const m of lain(pilihan.kenapa, solusi.kenapa!))
-				calonTkp.push({ logika: { tipe: 'bukan', kenapa: m }, teks: `Jelas ini bukan soal ${namaM.get(m)}.` });
+		// sama/beda antar dua rujukan dari kategori berbeda
+		for (const a of rujukan)
+			for (const b of rujukan) {
+				const ka = Object.keys(a)[0];
+				const kb = Object.keys(b)[0];
+				if (ka >= kb) continue;
+				const sama = orangDari(a) === orangDari(b);
+				calon.push({
+					logika: { tipe: sama ? 'sama' : 'beda', a, b },
+					teks: `${refTeks(a)} ${sama ? 'adalah' : 'bukan'} ${refTeks(b).replace(/^Orang/, 'orang')}.`
+				});
+			}
+		// atribut orang yang dirujuk (termasuk pelaku)
+		for (const ref of [...rujukan.filter((x) => !('siapa' in x)), { pelaku: true } as const])
+			for (const at of ATRIBUT_TEKS) {
+				const k = ktx.kar.get(orangDari(ref))!;
+				if ((k.atribut as unknown as Record<string, unknown>)[at.atribut] !== at.nilai) continue;
+				calon.push({ logika: { tipe: 'atribut', ref, atribut: at.atribut, nilai: at.nilai }, teks: `${refTeks(ref)} ${at.teks}.` });
+			}
+		// sifat barang/tempat yang dipegang
+		for (const ref of [...rujukan.filter((x) => 'siapa' in x), { pelaku: true } as const])
+			for (const k of ['pakai', 'dimana'] as const) {
+				const id = penugasan[orangDari(ref)][k];
+				for (const s of ktx.sifat.get(id) ?? [])
+					calon.push({
+						logika: { tipe: 'sifat', ref, kategori: k, sifat: s },
+						teks: `${refTeks(ref)} ${k === 'pakai' ? 'memegang benda' : 'berada di tempat'} ${namaS.get(s)}.`
+					});
+			}
+		// banding tinggi
+		for (const a of rujukan.filter((x) => !('siapa' in x)))
+			for (const b of rujukan.filter((x) => 'siapa' in x)) {
+				const x = ktx.kar.get(orangDari(a))!;
+				const y = ktx.kar.get(orangDari(b))!;
+				if (x.id === y.id) continue;
+				const op = x.atribut.tinggi_cm > y.atribut.tinggi_cm ? '>' : '<';
+				calon.push({
+					logika: { tipe: 'banding', a, b, atribut: 'tinggi_cm', op },
+					teks: `${refTeks(a)} lebih ${op === '>' ? 'tinggi' : 'pendek'} dari ${refTeks(b)}.`
+				});
+			}
+
+		// 3. Pilih clue awal (dan bukti palsu di hari Sabtu), lalu kartu
+		const kocok = r.kocok(calon);
+		const jumlahAwal = bintang === 1 ? 2 : bintang === 2 ? 2 : 3;
+		const awal = kocok.slice(0, jumlahAwal);
+		let palsu: string | undefined;
+		if (pakaiPalsu) {
+			// ganti satu clue awal dengan kebalikannya: itu yang ditanam pelaku
+			const i = Math.floor(r.acak() * awal.length);
+			const asli = awal[i];
+			awal[i] = { logika: { tipe: 'tidak', isi: asli.logika }, teks: `TIDAK BENAR: ${asli.teks}` };
+			palsu = `A${i + 1}`;
 		}
+		const sisaCalon = kocok.slice(jumlahAwal);
 
-		// 4. Pengakuan (Jumat–Sabtu): pelaku berbohong tentang dirinya, yang lain jujur
-		const pengakuan: Pengakuan[] = [];
-		const logikaPengakuan: Record<string, Logika> = {};
-		if (pakaiBohong) {
-			pilihan.siapa.forEach((s, i) => {
-				const id = `P${i + 1}`;
-				if (s === solusi.siapa) {
-					logikaPengakuan[id] = { tipe: 'jika_maka', jika: { siapa: s }, maka: { bukan: { dimana: solusi.dimana } } };
-					pengakuan.push({ id, oleh: s, teks: `Aku tidak ke ${namaL.get(solusi.dimana)} sama sekali malam ini.` });
-				} else {
-					const p = r.ambil(lain(pilihan.pakai, solusi.pakai));
-					logikaPengakuan[id] = { tipe: 'jika_maka', jika: { siapa: s }, maka: { bukan: { pakai: p } } };
-					pengakuan.push({ id, oleh: s, teks: `Aku tidak menyentuh ${namaB.get(p)}.` });
-				}
-			});
-		}
-
-		// 5. Pilih clue awal dan clue TKP secara acak, lalu uji dengan solver
-		const awal = r.sampel(calonAwal, CLUE_AWAL[bintang]);
-		const jumlahTkp = Math.min(calonTkp.length, bintang === 1 ? 6 : bintang === 2 ? 7 : 9);
-		const tkp = r.sampel(calonTkp, jumlahTkp);
-
-		const kasus = rakit({
-			opsi, bintang, jatah, pilihan, solusi, pengakuan, logikaPengakuan, awal, tkp, dunia, r, hari
-		});
-		const lap = analisis(kasus, kar);
-		const [sisaMin, sisaMaks] = TARGET_SISA[bintang];
-		const [buktiMin, buktiMaks] = TARGET_BUKTI[bintang];
-		const dekatTarget =
-			lap.sisaSetelahClueAwal >= sisaMin * 0.6 &&
-			lap.sisaSetelahClueAwal <= sisaMaks * 1.3 &&
-			lap.buktiMinimum !== null &&
-			lap.buktiMinimum >= buktiMin - 1 &&
-			lap.buktiMinimum <= buktiMaks;
-		if (lap.lolos && (dekatTarget || percobaan > maks * 0.8)) {
-			kasus.penjelasan = penjelasanDari(kasus, lap);
-			return { kasus, laporan: lap, percobaan };
-		}
-	}
-	throw new Error(`Tidak menemukan draf yang lolos solver dalam ${maks} percobaan; coba seed lain`);
-}
-
-/** Clue atribut yang benar untuk pelaku dan benar-benar menyaring (tidak semua/tidak satu pun tersangka cocok). */
-function calonAtributUntuk(kar: ReturnType<typeof petaKarakter>) {
-	return function calonAtribut(pelakuId: string, tersangka: string[]): Calon[] {
-		const p = kar.get(pelakuId)!;
-		const hasil: Calon[] = [];
-		const bagi = (lolos: (id: string) => boolean) => {
-			const n = tersangka.filter(lolos).length;
-			return n > 0 && n < tersangka.length;
+		const draf: KasusFile = {
+			versi_skema: 2,
+			id: opsi.id,
+			tanggal: opsi.tanggal,
+			judul: `${PENANDA_DRAF} Judul kasus`,
+			jenis: opsi.jenis,
+			kesulitan: { bintang, label: namaHari(opsi.tanggal) },
+			adegan: { ruangan: r.ambil(ruanganIlustrasi), waktu: 'malam', keterangan: `${PENANDA_DRAF} Ruangan, pukul berapa` },
+			cerita: `${PENANDA_DRAF} Dua–tiga kalimat: apa yang terjadi, kapan, siapa yang melapor. Masing-masing tersangka memegang satu barang dan berada di satu tempat.`,
+			pilihan,
+			clue_awal: awal.map((c, i) => ({ id: `A${i + 1}`, teks: `${PENANDA_DRAF} ${c.teks}` })),
+			kartu: [],
+			...(palsu ? { bukti_palsu: palsu } : {}),
+			solusi: { pelaku, penugasan },
+			logika: Object.fromEntries(awal.map((c, i) => [`A${i + 1}`, c.logika])),
+			penjelasan: [],
+			komentar_nenek: `${PENANDA_DRAF} Komentar Nenek untuk pelaku.`
 		};
-		const a = p.atribut;
-		if (bagi((id) => kar.get(id)!.atribut.tangan === a.tangan))
-			hasil.push({ logika: { tipe: 'atribut', atribut: 'tangan', nilai: a.tangan }, teks: `Pelakunya ${a.tangan === 'kidal' ? 'kidal' : 'bertangan kanan'}.` });
-		if (bagi((id) => kar.get(id)!.atribut.kacamata === a.kacamata))
-			hasil.push({ logika: { tipe: a.kacamata ? 'atribut' : 'atribut_bukan', atribut: 'kacamata', nilai: true }, teks: a.kacamata ? 'Ada bekas lensa kacamata di sini: pelakunya berkacamata.' : 'Pelakunya tidak berkacamata.' });
-		if (bagi((id) => kar.get(id)!.atribut.tinggi === a.tinggi))
-			hasil.push({ logika: { tipe: 'atribut', atribut: 'tinggi', nilai: a.tinggi }, teks: `Pelakunya bertubuh ${a.tinggi}.` });
-		const ambang = 42; // membagi 10 tersangka jadi 5 : 5 (dokumen 03)
-		const besar = a.sepatu >= ambang;
-		if (bagi((id) => kar.get(id)!.atribut.sepatu >= ambang === besar))
-			hasil.push({
-				logika: { tipe: 'atribut', atribut: 'sepatu', nilai: ambang, op: besar ? '>=' : '<' },
-				teks: `Ada jejak sepatu pelaku: ukurannya ${besar ? `${ambang} ke atas` : `di bawah ${ambang}`}.`
-			});
-		if (bagi((id) => kar.get(id)!.atribut.kelamin === a.kelamin))
-			hasil.push({ logika: { tipe: 'atribut', atribut: 'kelamin', nilai: a.kelamin }, teks: `Pelakunya ${a.kelamin === 'L' ? 'laki-laki' : 'perempuan'}.` });
-		return hasil;
-	};
-}
 
-function rakit(x: {
-	opsi: OpsiGenerator;
-	bintang: 1 | 2 | 3;
-	jatah: number;
-	pilihan: PilihanKasus;
-	solusi: Kombinasi;
-	pengakuan: Pengakuan[];
-	logikaPengakuan: Record<string, Logika>;
-	awal: Calon[];
-	tkp: Calon[];
-	dunia: DataDunia;
-	r: ReturnType<typeof rng>;
-	hari: number;
-}): KasusFile {
-	const logika: Record<string, Logika> = { ...x.logikaPengakuan };
-	const clue_awal = x.awal.map((c, i) => {
-		logika[`A${i + 1}`] = c.logika;
-		return { id: `A${i + 1}`, teks: c.teks };
-	});
+		// Kartu: tambah calon yang mempersempit dunia sampai tinggal satu dunia
+		const semua = semuaDunia(pilihan, palsu ? awal.length : 0);
+		const syaratAwal = draf.clue_awal.map((c, i) => {
+			const f = kompilasi(draf.logika[c.id], pilihan, ktx);
+			return (d: Dunia) => (palsu && d.palsu === i ? !f(d) : f(d));
+		});
+		let sisa = semua.filter((d) => syaratAwal.every((s) => s(d)));
+		const kartu: Calon[] = [];
+		const target = bintang === 1 ? 4 : bintang === 2 ? 5 : 6;
+		for (const c of sisaCalon) {
+			if (sisa.length <= 1 && kartu.length >= target) break;
+			const f = kompilasi(c.logika, pilihan, ktx);
+			const baru = sisa.filter(f);
+			if (baru.length === sisa.length) {
+				if (sisa.length <= 1 && kartu.length < target) kartu.push(c); // kartu cadangan: jalur alternatif
+				continue;
+			}
+			kartu.push(c);
+			sisa = baru;
+		}
+		draf.kartu = kartu.map((c, i) => ({ id: `K${i + 1}`, judul: `${PENANDA_DRAF} Judul kartu ${i + 1}`, teks: `${PENANDA_DRAF} ${c.teks}` }));
+		for (const [i, c] of kartu.entries()) draf.logika[`K${i + 1}`] = c.logika;
+		if (draf.kartu.length > 8 || draf.kartu.length < 3) continue;
+		draf.penjelasan = [
+			{ teks: `${PENANDA_DRAF} Langkah logika dari clue awal.`, bukti: draf.clue_awal.map((c) => c.id) },
+			{ teks: `${PENANDA_DRAF} Langkah logika dari kartu.`, bukti: draf.kartu.map((k) => k.id) }
+		];
 
-	// Taruh clue TKP: clue berlokasi ke ruangannya, sisanya disebar supaya minimal 3 ruangan terisi.
-	const ruangan = x.dunia.ruangan.filter((r) => r.ilustrasi);
-	const terpakai = new Set<string>();
-	const benda: Record<string, IsiBenda> = {};
-	let putaran = 0;
-	x.tkp.forEach((c, i) => {
-		const id = `B${i + 1}`;
-		logika[id] = c.logika;
-		const target = ruangan.find((r) => r.id === c.ruangan) ?? ruangan[putaran++ % ruangan.length];
-		const kosong = target.benda.filter((b) => !terpakai.has(b.id));
-		const b = x.r.ambil(kosong.length ? kosong : ruangan.flatMap((r) => r.benda).filter((b) => !terpakai.has(b.id)));
-		terpakai.add(b.id);
-		benda[b.id] = { hasil: 'clue', id_clue: id, teks: `${PENANDA_DRAF} ${c.teks}` };
-	});
-	// Beberapa benda kosong khusus sebagai pengingat untuk penulis
-	for (const r of ruangan) {
-		const b = x.r.ambil(r.benda.filter((b) => !terpakai.has(b.id)));
-		if (!b) continue;
-		terpakai.add(b.id);
-		benda[b.id] = { hasil: 'kosong', teks: `${PENANDA_DRAF} Teks kosong yang jenaka untuk ${b.nama.toLowerCase()}.` };
+		const laporan = analisis(draf, ktx);
+		terakhir = { kasus: draf, laporan, percobaan };
+		if (laporan.lolos && laporan.catatanTarget.length === 0) return terakhir;
 	}
-
-	return {
-		versi_skema: 1,
-		id: x.opsi.id,
-		tanggal: x.opsi.tanggal,
-		judul: `${PENANDA_DRAF} Judul kasus`,
-		jenis: x.opsi.jenis,
-		kesulitan: { bintang: x.bintang, label: namaHari(x.opsi.tanggal) },
-		jatah_periksa: x.jatah,
-		context_card: {
-			cerita: `${PENANDA_DRAF} Cerita 2–3 kalimat: apa yang terjadi, kapan, dan siapa yang melapor.${x.pengakuan.length ? ' Salah satu tersangka berbohong.' : ''}`,
-			clue_awal
-		},
-		pilihan: x.pilihan,
-		pengakuan: x.pengakuan,
-		state_ruangan: {},
-		benda,
-		teks_kosong_bawaan: 'Kamu memeriksanya dengan teliti, tapi tidak ada yang mencurigakan.',
-		solusi: x.solusi,
-		logika,
-		penjelasan: [],
-		komentar_nenek: `${PENANDA_DRAF} Komentar Nenek yang hangat dan jenaka.`
-	};
-}
-
-/** Penjelasan otomatis dari jalur bukti terpendek. Penulis tetap harus menulis ulang dengan bahasa manusia. */
-function penjelasanDari(kasus: KasusFile, lap: LaporanSolver) {
-	const ids = [...kasus.context_card.clue_awal.map((c) => c.id), ...kasus.pengakuan.map((p) => p.id), ...lap.jalur[0]];
-	return [
-		{ teks: `${PENANDA_DRAF} Jelaskan alur logikanya langkah demi langkah memakai clue berikut.`, bukti: ids },
-		{ teks: `${PENANDA_DRAF} Jalur lain yang juga sah: ${lap.jalur.slice(1, 4).map((j) => j.join(' + ')).join(' · ') || '-'}.`, bukti: [] }
-	];
-}
-
-function cap(s: string): string {
-	return s.charAt(0).toUpperCase() + s.slice(1);
+	if (terakhir?.laporan.lolos) return terakhir;
+	throw new Error(`Tidak menemukan draf yang lolos dalam ${maks} percobaan; coba seed lain.`);
 }

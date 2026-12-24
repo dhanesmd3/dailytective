@@ -1,5 +1,5 @@
 <!--
-	Ruang Kerja versi sementara. Kanvas 1200 x 700. Posisi hotspot di data/ruangan.json harus cocok dengan koordinat di sini.
+	Ruang Kerja versi sementara. Kanvas 1200 x 700. Dipakai sebagai ilustrasi adegan kasus (KartuAdegan).
 -->
 <script lang="ts">
 	import type { StateRuangan } from '$lib/engine/types';

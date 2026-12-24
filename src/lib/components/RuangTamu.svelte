@@ -1,8 +1,7 @@
 <!--
 	Ilustrasi Ruang Tamu versi sementara. Kanvas 1200 x 700 (rasio 12:7, dokumen 05 bagian 6).
 	Lapisan: arsitektur → furnitur & benda tetap → benda sementara (per kasus) → Si Belang → pencahayaan.
-	Aturan hidden object: benda yang bisa diklik digambar dengan gaya yang sama dengan dekorasi.
-	Posisi hotspot ada di data/ruangan.json (persen), cocok dengan koordinat di sini.
+	Dipakai sebagai ilustrasi adegan kasus (KartuAdegan).
 -->
 <script lang="ts">
 	import type { StateRuangan } from '$lib/engine/types';

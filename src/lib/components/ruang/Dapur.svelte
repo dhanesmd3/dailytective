@@ -1,5 +1,5 @@
 <!--
-	Dapur versi sementara. Kanvas 1200 x 700. Posisi hotspot di data/ruangan.json harus cocok dengan koordinat di sini.
+	Dapur versi sementara. Kanvas 1200 x 700. Dipakai sebagai ilustrasi adegan kasus (KartuAdegan).
 	Benda yang bisa diklik digambar dengan gaya yang sama dengan dekorasi.
 -->
 <script lang="ts">

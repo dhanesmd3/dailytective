@@ -22,7 +22,8 @@ export function rakitDunia(baca: (nama: string) => any): DataDunia {
 		barang: baca('barang').barang,
 		lokasi: baca('lokasi').lokasi,
 		motif: baca('motif').motif,
-		ruangan: baca('ruangan').ruangan
+		ruangan: baca('ruangan').ruangan,
+		sifat: baca('sifat').sifat
 	};
 }
 

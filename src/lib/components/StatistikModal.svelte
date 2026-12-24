@@ -31,7 +31,7 @@
 			</li>
 		{/each}
 	</ul>
-	<p class="catatan">{t('stat.rata_ket')} <strong>{statistik.rata_periksa}</strong></p>
+	<p class="catatan">{t('stat.rata_ket')} <strong>{statistik.rata_kartu}</strong></p>
 	<p class="catatan">{t('stat.lokal')}</p>
 </Modal>
 

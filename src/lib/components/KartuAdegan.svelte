@@ -1,0 +1,118 @@
+<!--
+	Kartu pembuka kasus: ilustrasi tempat kejadian ditemukan (bukan petunjuk jawaban), cerita, dan aturan.
+	Menggantikan context card + TKP versi lama.
+-->
+<script lang="ts">
+	import type { KasusPublik } from '$lib/engine/permainan';
+	import { namaHari } from '$lib/engine/waktu';
+	import { pakaiT } from '$lib/i18n';
+	import { labelJenis } from '$lib/teks';
+	import Bintang from './Bintang.svelte';
+	import Adegan from './ruang/Adegan.svelte';
+
+	let { kasus }: { kasus: KasusPublik } = $props();
+	const t = pakaiT();
+	/** Ilustrasi jadi; kalau gagal dimuat, kembali ke ilustrasi vektor. */
+	let gambarGagal = $state(false);
+	const gambar = $derived(kasus.adegan.gambar && !gambarGagal ? `/adegan/${kasus.adegan.gambar}` : null);
+	const adaMotif = $derived(kasus.bagian.includes('kenapa'));
+</script>
+
+<article class="kartu adegan">
+	<figure>
+		<div class="gambar">
+			{#if gambar}
+				<img src={gambar} alt={kasus.adegan.keterangan} width="1200" height="700" onerror={() => (gambarGagal = true)} />
+			{:else}
+				<Adegan id={kasus.adegan.ruangan} state={kasus.adegan} />
+			{/if}
+		</div>
+		<figcaption>{kasus.adegan.keterangan}</figcaption>
+	</figure>
+	<div class="isi">
+		<p class="meta">
+			{t('umum.kasus_no', { id: kasus.id })} · {namaHari(kasus.tanggal, t.bahasa)} · <Bintang jumlah={kasus.kesulitan.bintang} warna="var(--tinta)" />
+			· <span class="jenis">{labelJenis(t, kasus.jenis).label}</span>
+		</p>
+		<h1>{kasus.judul}</h1>
+		<p class="cerita">{kasus.cerita}</p>
+		<p class="aturan">{t('papan.aturan', { motif: adaMotif ? t('papan.aturan_motif') : '' })}</p>
+	</div>
+</article>
+
+<style>
+	.adegan {
+		overflow: hidden;
+	}
+	figure {
+		margin: 0;
+		position: relative;
+		border-bottom: var(--garis);
+	}
+	.gambar {
+		background: var(--kayu-gelap);
+		line-height: 0;
+	}
+	.gambar :global(svg) {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+	/* Rasio 12:7 seperti ilustrasi vektor; gambar dengan rasio lain dipotong dari tengah. */
+	.gambar img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 12 / 7;
+		object-fit: cover;
+		display: block;
+	}
+	figcaption {
+		position: absolute;
+		left: 10px;
+		bottom: 10px;
+		right: 10px;
+		width: fit-content;
+		max-width: calc(100% - 20px);
+		background: rgba(31, 24, 18, 0.86);
+		color: var(--krem);
+		font-size: 13px;
+		font-weight: 600;
+		padding: 5px 10px;
+		border-radius: 6px;
+	}
+	.isi {
+		padding: 14px 18px 16px;
+		display: grid;
+		gap: 8px;
+	}
+	.meta {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--coklat-teks);
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		flex-wrap: wrap;
+	}
+	.jenis {
+		font-family: var(--font-judul);
+		color: var(--merah-bata);
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		font-size: 12px;
+	}
+	h1 {
+		font-size: 26px;
+	}
+	.cerita {
+		font-size: 15px;
+	}
+	.aturan {
+		font-size: 13px;
+		font-weight: 600;
+		background: rgba(226, 167, 46, 0.22);
+		border-left: 4px solid var(--mustard);
+		padding: 7px 10px;
+		border-radius: 0 6px 6px 0;
+	}
+</style>

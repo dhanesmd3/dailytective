@@ -1,6 +1,6 @@
 // Panggilan API dari browser. Parameter ?tanggal= di URL halaman (mode pratinjau) ikut diteruskan.
 
-import type { BuktiDitemukan, HasilTuduh, StatistikPribadi } from '$lib/engine/permainan';
+import type { HasilTuduh, KartuTerbuka, StatistikPribadi } from '$lib/engine/permainan';
 import type { Kombinasi, Tuduhan } from '$lib/engine/types';
 import type { FungsiT, KunciTeks } from '$lib/i18n';
 import type { SesiTampil } from '$lib/server/layanan';
@@ -32,9 +32,9 @@ async function panggil<T>(method: string, path: string, body?: unknown): Promise
 
 export const api = {
 	mulai: (id: number) => panggil<{ sesi: SesiTampil }>('POST', `/api/kasus/${id}/mulai`),
-	periksa: (id: number, benda: string) =>
-		panggil<BuktiDitemukan & { sisa_jatah: number }>('POST', `/api/kasus/${id}/periksa`, { benda }),
-	tuduh: (id: number, k: Kombinasi) =>
+	buka: (id: number, kartu: string) =>
+		panggil<{ kartu: KartuTerbuka; jumlah_dibuka: number }>('POST', `/api/kasus/${id}/buka`, { kartu }),
+	tuduh: (id: number, k: Partial<Kombinasi>) =>
 		panggil<HasilTuduh & { tuduhan: Tuduhan[]; statistik?: StatistikPribadi }>('POST', `/api/kasus/${id}/tuduh`, k),
 	statistik: () => panggil<StatistikPribadi>('GET', '/api/saya'),
 	pratinjau: () =>
@@ -48,12 +48,11 @@ export const api = {
 };
 
 const KODE_GALAT = [
-	'jatah_habis',
 	'kasus_selesai',
 	'tuduhan_habis',
 	'tuduhan_ganda',
 	'pilihan_tidak_valid',
-	'benda_tidak_dikenal',
+	'kartu_tidak_dikenal',
 	'terlalu_banyak',
 	'tidak_bisa_ulang'
 ];

@@ -8,11 +8,12 @@ import {
 	GalatPermainan,
 	hasilAkhir,
 	hitungStatistik,
+	kartuTerbuka,
 	kasusPublik,
-	lihatBenda,
-	semuaBendaIds,
-	type GalatMain
+	type GalatMain,
+	type InfoSolver
 } from '$lib/engine/permainan';
+import { analisis, konteksDari } from '$lib/engine/solver';
 import { duniaDalam, kasusDalam } from '$lib/engine/terjemahan';
 import type { DataDunia, KasusFile, Sesi } from '$lib/engine/types';
 import type { Bahasa } from '$lib/i18n/kamus';
@@ -27,7 +28,6 @@ interface Katalog {
 	dunia: DataDunia;
 	/** Data dunia yang sudah diterjemahkan, per bahasa. */
 	duniaPer: Record<Bahasa, DataDunia>;
-	bendaDikenal: Set<string>;
 	perTanggal: Map<string, KasusFile>;
 	perId: Map<number, KasusFile>;
 }
@@ -42,11 +42,27 @@ export function katalog(): Katalog {
 	cache = {
 		dunia,
 		duniaPer: { id: dunia, en: duniaDalam(dunia, 'en') },
-		bendaDikenal: semuaBendaIds(dunia),
 		perTanggal: new Map(semua.map((k) => [k.tanggal, k])),
 		perId: new Map(semua.map((k) => [k.id, k]))
 	};
 	return cache;
+}
+
+const infoCache = new Map<number, InfoSolver>();
+
+/**
+ * Kartu minimum dan jalur terpendek dari solver, untuk skor dan layar hasil. Dihitung sekali per kasus
+ * (paling lama ~0,5 detik untuk kasus Minggu) lalu disimpan selama instance hidup.
+ */
+export function infoSolver(kasusId: number): InfoSolver {
+	const ada = infoCache.get(kasusId);
+	if (ada) return ada;
+	const kasus = katalog().perId.get(kasusId);
+	if (!kasus) throw new Error(`Kasus #${kasusId} tidak ada`);
+	const lap = analisis(kasus, konteksDari(katalog().dunia));
+	const info = { kartu_minimum: lap.kartuMinimum ?? kasus.kartu.length, jalur_terpendek: lap.jalur[0] ?? kasus.kartu.map((k) => k.id) };
+	infoCache.set(kasusId, info);
+	return info;
 }
 
 /** Tanggal "hari ini" menurut server, atau tanggal pratinjau kalau diizinkan. */
@@ -72,20 +88,19 @@ export async function statistikPemain(pemainId: string, url: URL) {
 	return hitungStatistik(await penyimpanan().milikPemain(pemainId), tanggal, hariIni(url));
 }
 
-/** Progres pemain dalam bentuk yang aman dikirim: hanya isi benda yang sudah ia periksa. */
+/** Progres pemain dalam bentuk yang aman dikirim: hanya isi kartu yang sudah ia buka. */
 export function sesiTampil(kasus: KasusFile, sesi: Sesi) {
 	return {
 		status: sesi.status,
 		mulai_at: sesi.mulai_at,
 		percobaan: sesi.percobaan ?? 1,
-		periksa: sesi.periksa.map((b) => lihatBenda(kasus, sesi, b)),
-		sisa_jatah: kasus.jatah_periksa - sesi.periksa.length,
+		kartu: kartuTerbuka(kasus, sesi),
 		tuduhan: sesi.tuduhan,
-		akhir: sesi.status === 'berjalan' ? null : hasilAkhir(kasus, sesi)
+		akhir: sesi.status === 'berjalan' ? null : hasilAkhir(kasus, sesi, infoSolver(kasus.id))
 	};
 }
 
-/**  harus sudah dalam bahasa pemain (lihat kasusTerbit/kasusDalam). */
+/** `kasus` harus sudah dalam bahasa pemain (lihat kasusTerbit/kasusDalam). */
 export function responsKasus(kasus: KasusFile, sesi: Sesi | null, bahasa: Bahasa) {
 	return {
 		kasus: kasusPublik(kasus, katalog().duniaPer[bahasa]),
@@ -122,11 +137,10 @@ export type DataHariIni = Awaited<ReturnType<typeof dataHariIni>>;
 export type SesiTampil = ReturnType<typeof sesiTampil>;
 
 const STATUS_GALAT: Record<GalatMain, number> = {
-	jatah_habis: 409,
 	kasus_selesai: 409,
 	tuduhan_habis: 409,
 	tuduhan_ganda: 409,
-	benda_tidak_dikenal: 400,
+	kartu_tidak_dikenal: 400,
 	pilihan_tidak_valid: 400,
 	tidak_bisa_ulang: 409
 };

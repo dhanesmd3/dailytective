@@ -1,15 +1,15 @@
 {
   "lokasi": [
-    {"id": "ruang_tamu", "nama": "Ruang Tamu", "jenis": "ruangan", "nama_en": "Living Room"},
-    {"id": "dapur", "nama": "Dapur", "jenis": "ruangan", "nama_en": "Kitchen"},
-    {"id": "kamar_nenek", "nama": "Kamar Nenek", "jenis": "ruangan", "nama_en": "Grandma's Bedroom"},
-    {"id": "ruang_kerja", "nama": "Ruang Kerja", "jenis": "ruangan", "nama_en": "Study"},
-    {"id": "teras", "nama": "Teras & Kebun", "jenis": "ruangan", "nama_en": "Porch & Garden"},
-    {"id": "kolong_sofa", "nama": "Kolong sofa", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Under the sofa"},
-    {"id": "rak_buku", "nama": "Rak buku", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Bookshelf"},
-    {"id": "lemari_telepon", "nama": "Lemari telepon", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Phone cabinet"},
-    {"id": "balik_lukisan", "nama": "Balik lukisan", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Behind the painting"},
-    {"id": "balik_tirai", "nama": "Balik tirai", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Behind the curtain"},
-    {"id": "pos_jaga", "nama": "Pos jaga", "jenis": "titik", "ruangan": "teras", "nama_en": "Guard post"}
+    {"id": "ruang_tamu", "nama": "Ruang Tamu", "jenis": "ruangan", "nama_en": "Living Room", "sifat": ["dalam"]},
+    {"id": "dapur", "nama": "Dapur", "jenis": "ruangan", "nama_en": "Kitchen", "sifat": ["dalam"]},
+    {"id": "kamar_nenek", "nama": "Kamar Nenek", "jenis": "ruangan", "nama_en": "Grandma's Bedroom", "sifat": ["dalam"]},
+    {"id": "ruang_kerja", "nama": "Ruang Kerja", "jenis": "ruangan", "nama_en": "Study", "sifat": ["dalam"]},
+    {"id": "teras", "nama": "Teras & Kebun", "jenis": "ruangan", "nama_en": "Porch & Garden", "sifat": ["luar"]},
+    {"id": "kolong_sofa", "nama": "Kolong sofa", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Under the sofa", "sifat": ["dalam", "rendah"]},
+    {"id": "rak_buku", "nama": "Rak buku", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Bookshelf", "sifat": ["dalam", "tinggi"]},
+    {"id": "lemari_telepon", "nama": "Lemari telepon", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Phone cabinet", "sifat": ["dalam", "rendah"]},
+    {"id": "balik_lukisan", "nama": "Balik lukisan", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Behind the painting", "sifat": ["dalam", "tinggi"]},
+    {"id": "balik_tirai", "nama": "Balik tirai", "jenis": "titik", "ruangan": "ruang_tamu", "nama_en": "Behind the curtain", "sifat": ["dalam"]},
+    {"id": "pos_jaga", "nama": "Pos jaga", "jenis": "titik", "ruangan": "teras", "nama_en": "Guard post", "sifat": ["luar"]}
   ]
 }

@@ -1,106 +1,85 @@
 {
-  "versi_skema": 1,
+  "versi_skema": 2,
   "id": 5,
   "tanggal": "2026-11-06",
   "judul": "HP Raka Hilang Saat Live",
   "jenis": "kehilangan",
   "kesulitan": { "bintang": 2, "label": "Jumat" },
-  "jatah_periksa": 10,
-  "context_card": {
-    "cerita": "Raka sedang live di ruang tamu saat listrik padam sebentar pukul 20.00. Begitu lampu menyala, HP-nya hilang dari tripod dan sudah dibawa keluar dari ruang tamu. Salah satu tersangka berbohong.",
-    "clue_awal": [
-      { "id": "A1", "teks": "Pelakunya bertangan kanan." },
-      { "id": "A2", "teks": "Pak Tono selalu membungkus barang temuan dengan kantong kresek, lalu menyimpannya di pos jaga." }
-    ]
+  "adegan": {
+    "ruangan": "ruang_tamu",
+    "waktu": "malam",
+    "tambah": ["tripod_kosong"],
+    "keterangan": "Ruang tamu, pukul 20.00. Begitu lampu menyala, tripod Raka sudah kosong."
   },
+  "cerita": "Raka sedang live di ruang tamu saat listrik padam sebentar pukul 20.00. Begitu lampu menyala, HP-nya hilang dari tripod dan sudah dibawa keluar dari ruang tamu. Saat itu empat orang lain di rumah masing-masing memegang satu wadah dan berada di tempat yang berbeda.",
   "pilihan": {
-    "siapa":  ["hendra", "sri", "tono", "wati"],
-    "pakai":  ["sarung", "keranjang_cucian", "toples_kosong", "kantong_kresek"],
+    "siapa": ["hendra", "sri", "tono", "wati"],
+    "pakai": ["sarung", "keranjang_cucian", "toples_kosong", "kantong_kresek"],
     "dimana": ["kamar_nenek", "dapur", "pos_jaga", "ruang_kerja"]
   },
-  "pengakuan": [
-    { "id": "P1", "oleh": "hendra", "teks": "Aku tidak menyentuh toples apa pun malam ini." },
-    { "id": "P2", "oleh": "sri",    "teks": "Aku tidak membawa apa-apa ke dapur sejak magrib." },
-    { "id": "P3", "oleh": "tono",   "teks": "Malam ini tidak ada barang temuan di pos jaga." },
-    { "id": "P4", "oleh": "wati",   "teks": "Aku sudah pulang sebelum listrik padam." }
+  "clue_awal": [
+    { "id": "A1", "teks": "Notifikasi live masih berbunyi samar dari balik dinding kaca. HP-nya disembunyikan dalam wadah kaca." },
+    { "id": "A2", "teks": "Pak Tono tidak meninggalkan pos jaga selama listrik padam. Itu tugasnya." }
   ],
-  "state_ruangan": {
-    "ruang_tamu": { "tambah": ["tripod_kosong"], "belang": "rak", "waktu": "malam" }
+  "kartu": [
+    { "id": "K1", "judul": "Tutup toples", "teks": "Tutup toples kosong itu bau bawang merah." },
+    { "id": "K2", "judul": "Kamar Nenek", "teks": "Ada kipas lipat tertinggal di atas ranjang Nenek." },
+    { "id": "K3", "judul": "Ruang kerja", "teks": "Segelas kopi hitam masih hangat di meja ruang kerja." },
+    { "id": "K4", "judul": "Sarung", "teks": "Sarung itu terlipat rapi, dengan kacamata baca terselip di lipatannya." },
+    { "id": "K5", "judul": "Keranjang cucian", "teks": "Keranjang cucian dibawa orang yang tidak tinggal di rumah ini. Isinya kue untuk Nenek." },
+    { "id": "K6", "judul": "Pos jaga", "teks": "Di pos jaga ada kantong kresek berisi gorengan yang masih hangat." },
+    { "id": "K7", "judul": "Lantai dapur", "teks": "Ada jejak sandal jepit basah di lantai dapur." }
+  ],
+  "solusi": {
+    "pelaku": "sri",
+    "penugasan": {
+      "sri": { "pakai": "toples_kosong", "dimana": "dapur" },
+      "hendra": { "pakai": "sarung", "dimana": "ruang_kerja" },
+      "tono": { "pakai": "kantong_kresek", "dimana": "pos_jaga" },
+      "wati": { "pakai": "keranjang_cucian", "dimana": "kamar_nenek" }
+    }
   },
-  "benda": {
-    "rt_kursi":   { "hasil": "clue", "id_clue": "F1", "teks": "Laptop Raka di kursi mustard memutar ulang live-nya. Detik terakhir, dalam remang: HP dimasukkan ke toples kaca." },
-    "rt_meja":    { "hasil": "clue", "id_clue": "F2", "teks": "Tripod HP di meja kopi lengket. Bekas tangan yang mencabut HP itu berbau bawang merah." },
-    "rt_rak":     { "hasil": "clue", "id_clue": "F3", "teks": "Catatan Nenek di rak buku: \"Barang yang dipinjam Hendra selalu berakhir di meja Ruang Kerja.\"" },
-    "rt_lemari":  { "hasil": "clue", "id_clue": "F4", "teks": "Kunci gembok Ruang Kerja ada di lemari kecil ini. Ruang Kerja terkunci sejak magrib." },
-    "rt_telepon": { "hasil": "clue", "id_clue": "F5", "teks": "Raka menelepon HP-nya dari telepon rumah. Deringnya terdengar samar dari arah dapur." },
-    "rt_keset":   { "hasil": "pendukung", "id_clue": "F6", "teks": "Sepasang sandal jepit tipis tergeletak miring di depan rak sepatu, seperti ditinggal buru-buru." },
-    "rt_jam":     { "hasil": "kosong", "teks": "Jamnya sempat mati waktu listrik padam. Sekarang terlambat lima menit." },
-    "rt_foto":    { "hasil": "kosong", "teks": "Raka tidak ada di foto keluarga ini. Ia datang dua tahun setelahnya." },
-    "rt_lukisan": { "hasil": "kosong", "teks": "Lukisannya sedikit berdebu. Tidak ada apa-apa di baliknya." },
-    "rt_sofa":    { "hasil": "kosong", "teks": "Bantal sofa penyok bekas diduduki Raka berjam-jam." },
-    "rt_kolong":  { "hasil": "kosong", "teks": "Kolong sofa: kabel charger putus dan satu koin lima ratus." },
-    "rt_tirai":   { "hasil": "kosong", "teks": "Lampu ring Raka bersandar di balik tirai, padam dan sedih." }
-  },
-  "teks_kosong_bawaan": "Tidak ada yang aneh di sini.",
-  "solusi": { "siapa": "sri", "pakai": "toples_kosong", "dimana": "dapur" },
   "logika": {
-    "A1": { "tipe": "atribut", "atribut": "tangan", "nilai": "kanan" },
-    "A2": { "tipe": "jika_maka", "jika": { "siapa": "tono" }, "maka": [{ "pakai": "kantong_kresek" }, { "dimana": "pos_jaga" }] },
-    "P1": { "tipe": "jika_maka", "jika": { "siapa": "hendra" }, "maka": { "bukan": { "pakai": "toples_kosong" } } },
-    "P2": { "tipe": "jika_maka", "jika": { "siapa": "sri" }, "maka": { "bukan": { "dimana": "dapur" } } },
-    "P3": { "tipe": "bukan", "dimana": "pos_jaga" },
-    "P4": { "tipe": "bukan", "siapa": "wati" },
-    "F1": { "tipe": "fakta", "pakai": "toples_kosong" },
-    "F2": { "tipe": "atribut", "atribut": "ciri", "nilai": "tangan_bau_bawang" },
-    "F3": { "tipe": "jika_maka", "jika": { "siapa": "hendra" }, "maka": { "dimana": "ruang_kerja" } },
-    "F4": { "tipe": "bukan", "dimana": "ruang_kerja" },
-    "F5": { "tipe": "fakta", "dimana": "dapur" }
+    "A1": { "tipe": "sifat", "ref": { "pelaku": true }, "kategori": "pakai", "sifat": "kaca" },
+    "A2": { "tipe": "sama", "a": { "siapa": "tono" }, "b": { "dimana": "pos_jaga" } },
+    "K1": { "tipe": "atribut", "ref": { "pakai": "toples_kosong" }, "atribut": "ciri", "nilai": "tangan_bau_bawang" },
+    "K2": { "tipe": "atribut", "ref": { "dimana": "kamar_nenek" }, "atribut": "ciri", "nilai": "bawa_kipas" },
+    "K3": { "tipe": "atribut", "ref": { "dimana": "ruang_kerja" }, "atribut": "ciri", "nilai": "kopi_hitam" },
+    "K4": { "tipe": "atribut", "ref": { "pakai": "sarung" }, "atribut": "kacamata", "nilai": true },
+    "K5": { "tipe": "atribut", "ref": { "pakai": "keranjang_cucian" }, "atribut": "tinggal_di_rumah", "nilai": false },
+    "K6": { "tipe": "sama", "a": { "pakai": "kantong_kresek" }, "b": { "dimana": "pos_jaga" } },
+    "K7": { "tipe": "atribut", "ref": { "dimana": "dapur" }, "atribut": "ciri", "nilai": "sandal_jepit" }
   },
   "penjelasan": [
-    { "teks": "Pelakunya bertangan kanan, jadi bukan Bu Wati.", "bukti": ["A1"] },
-    { "teks": "Rekaman live menunjukkan HP dimasukkan ke toples kaca. Pak Tono selalu memakai kresek, jadi bukan dia.", "bukti": ["F1", "A2"] },
-    { "teks": "Dering HP terdengar dari arah dapur.", "bukti": ["F5"] },
-    { "teks": "Barang pinjaman Om Hendra selalu berakhir di Ruang Kerja, bukan di dapur. Pelakunya Mbok Sri, cocok dengan tangan berbau bawang.", "bukti": ["F3", "F5", "F2"] },
-    { "teks": "Mbok Sri mengaku tidak membawa apa-apa ke dapur, padahal dering HP terdengar dari sana. Dialah yang berbohong.", "bukti": ["P2", "F5"] }
+    { "teks": "Dari empat wadah, hanya toples yang kaca. Pelakunya si pemegang toples.", "bukti": ["A1"] },
+    { "teks": "Tutup toples bau bawang: itu tangan Mbok Sri. Jejak sandal jepit di dapur juga miliknya.", "bukti": ["K1", "K7"] },
+    { "teks": "Jalan lain lewat tempat: Pak Tono di pos jaga, Bu Wati (si pembawa kipas) di kamar Nenek, Om Hendra (si peminum kopi hitam) di ruang kerja. Mbok Sri tinggal di dapur.", "bukti": ["A2", "K2", "K3"] }
   ],
   "komentar_nenek": "Sri, Nenek paham kamu bosan direkam terus waktu masak. Tapi toples kerupuk itu bukan brankas.",
   "terjemahan": {
     "en": {
       "judul": "Raka's Phone Vanishes Mid-Livestream",
-      "cerita": "Raka was livestreaming in the living room when the power went out briefly at 8:00 p.m. When the lights came back, his phone was gone from the tripod and had already been carried out of the living room. One of the suspects is lying.",
+      "cerita": "Raka was livestreaming in the living room when the power cut out briefly at 8 p.m. When the lights came back, his phone was gone from the tripod and had already left the living room. At that moment the four other people in the house each held one container and were each somewhere different.",
+      "adegan": "Living room, 8 p.m. When the lights came back on, Raka's tripod was empty.",
       "clue_awal": {
-        "A1": "The culprit is right-handed.",
-        "A2": "Mr. Tono always wraps found items in a plastic bag, then keeps them at the guard post."
+        "A1": "Live notifications are still pinging faintly from behind glass. The phone was hidden in a glass container.",
+        "A2": "Pak Tono never left the guard post during the blackout. That's his job."
       },
-      "pengakuan": {
-        "P1": "I didn't touch any jar tonight.",
-        "P2": "I didn't take anything to the kitchen since sunset.",
-        "P3": "There were no found items at the guard post tonight.",
-        "P4": "I'd already gone home before the power went out."
+      "kartu": {
+        "K1": { "judul": "Jar lid", "teks": "The empty jar's lid smells of shallots." },
+        "K2": { "judul": "Grandma's bedroom", "teks": "A folding fan was left on Grandma's bed." },
+        "K3": { "judul": "Study", "teks": "A cup of black coffee is still warm on the study desk." },
+        "K4": { "judul": "Sarong", "teks": "The sarong is neatly folded, with reading glasses tucked into the fold." },
+        "K5": { "judul": "Laundry basket", "teks": "The laundry basket was brought by someone who doesn't live here. It's full of cakes for Grandma." },
+        "K6": { "judul": "Guard post", "teks": "At the guard post there's a plastic bag of fritters, still warm." },
+        "K7": { "judul": "Kitchen floor", "teks": "There are wet flip-flop prints on the kitchen floor." }
       },
-      "benda": {
-        "rt_kursi": "Raka's laptop on the mustard armchair is replaying his stream. The last second, in the dim light: the phone being put into a glass jar.",
-        "rt_meja": "The phone tripod on the coffee table is sticky. The hand that pulled the phone off it smelled of onions.",
-        "rt_rak": "Grandma's note on the bookshelf: \"Anything Hendra borrows always ends up on the Study desk.\"",
-        "rt_lemari": "The key to the Study padlock is in this small cabinet. The Study has been locked since sunset.",
-        "rt_telepon": "Raka calls his phone from the house phone. The ringing is faintly heard from the direction of the kitchen.",
-        "rt_keset": "A pair of thin flip-flops lies crooked in front of the shoe rack, as if left in a hurry.",
-        "rt_jam": "The clock stopped when the power went out. Now it's five minutes slow.",
-        "rt_foto": "Raka isn't in this family photo. He arrived two years later.",
-        "rt_lukisan": "The painting is a little dusty. There's nothing behind it.",
-        "rt_sofa": "The sofa cushions are flattened from Raka sitting on them for hours.",
-        "rt_kolong": "Under the sofa: a broken charging cable and a 500-rupiah coin.",
-        "rt_tirai": "Raka's ring light leans behind the curtain, switched off and sad."
-      },
-      "teks_kosong_bawaan": "Nothing unusual here.",
       "penjelasan": [
-        "The culprit is right-handed, so it's not Mrs. Wati.",
-        "The stream shows the phone being put into a glass jar. Mr. Tono always uses a plastic bag, so it wasn't him.",
-        "The phone was heard ringing from the kitchen.",
-        "Things Uncle Hendra borrows always end up in the Study, not the kitchen. The culprit is Mbok Sri, which matches the hand that smelled of onions.",
-        "Mbok Sri said she didn't take anything to the kitchen, yet the phone was ringing in there. She's the one who lied."
+        "Of the four containers, only the jar is glass. The culprit is whoever held the jar.",
+        "The jar lid smells of shallots: Mbok Sri's hands. The flip-flop prints in the kitchen are hers too.",
+        "Another route, by places: Pak Tono at the guard post, Bu Wati (the fan carrier) in Grandma's bedroom, Uncle Hendra (the black-coffee drinker) in the study. That leaves Mbok Sri in the kitchen."
       ],
-      "komentar_nenek": "Sri, Grandma understands you're tired of being filmed while you cook. But the cracker jar is not a safe."
+      "komentar_nenek": "Sri, I understand you're tired of being filmed while you cook. But the cracker jar is not a safe."
     }
   }
 }

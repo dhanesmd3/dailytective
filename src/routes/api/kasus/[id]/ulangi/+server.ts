@@ -4,7 +4,7 @@ import { penyimpanan } from '$lib/server/store';
 import { idDariParam, kasusTerbit, sesiTampil, tanganiGalat } from '$lib/server/layanan';
 import type { RequestHandler } from './$types';
 
-/** Setelah gagal (dan jawaban belum dibuka): mulai lagi dengan jatah dan tuduhan penuh. */
+/** Setelah gagal (dan jawaban belum dibuka): mulai lagi dengan 3 kesempatan menuduh. Kartu tetap terbuka. */
 export const POST: RequestHandler = async ({ params, url, locals }) => {
 	const kasus = kasusTerbit(idDariParam(params.id), url, locals.bahasa);
 	const store = penyimpanan();

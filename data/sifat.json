@@ -1,0 +1,119 @@
+{
+  "sifat": [
+    {
+      "id": "logam",
+      "nama": "logam",
+      "nama_en": "metal"
+    },
+    {
+      "id": "tajam",
+      "nama": "tajam",
+      "nama_en": "sharp"
+    },
+    {
+      "id": "kecil",
+      "nama": "kecil",
+      "nama_en": "small"
+    },
+    {
+      "id": "berat",
+      "nama": "berat",
+      "nama_en": "heavy"
+    },
+    {
+      "id": "plastik",
+      "nama": "plastik",
+      "nama_en": "plastic"
+    },
+    {
+      "id": "kain",
+      "nama": "kain",
+      "nama_en": "cloth"
+    },
+    {
+      "id": "kertas",
+      "nama": "kertas",
+      "nama_en": "paper"
+    },
+    {
+      "id": "kaca",
+      "nama": "kaca",
+      "nama_en": "glass"
+    },
+    {
+      "id": "kayu",
+      "nama": "kayu",
+      "nama_en": "wooden"
+    },
+    {
+      "id": "karet",
+      "nama": "karet",
+      "nama_en": "rubber"
+    },
+    {
+      "id": "bubuk",
+      "nama": "bubuk",
+      "nama_en": "powder"
+    },
+    {
+      "id": "cair",
+      "nama": "cair",
+      "nama_en": "liquid"
+    },
+    {
+      "id": "manis",
+      "nama": "manis",
+      "nama_en": "sweet"
+    },
+    {
+      "id": "asin",
+      "nama": "asin",
+      "nama_en": "salty"
+    },
+    {
+      "id": "asam",
+      "nama": "asam",
+      "nama_en": "sour"
+    },
+    {
+      "id": "pedas",
+      "nama": "pedas",
+      "nama_en": "spicy"
+    },
+    {
+      "id": "lengket",
+      "nama": "lengket",
+      "nama_en": "sticky"
+    },
+    {
+      "id": "bergagang",
+      "nama": "bergagang panjang",
+      "nama_en": "long-handled"
+    },
+    {
+      "id": "bagian_tubuh",
+      "nama": "bagian tubuh",
+      "nama_en": "body part"
+    },
+    {
+      "id": "luar",
+      "nama": "di luar rumah",
+      "nama_en": "outdoors"
+    },
+    {
+      "id": "dalam",
+      "nama": "di dalam rumah",
+      "nama_en": "indoors"
+    },
+    {
+      "id": "tinggi",
+      "nama": "di tempat tinggi",
+      "nama_en": "up high"
+    },
+    {
+      "id": "rendah",
+      "nama": "di dekat lantai",
+      "nama_en": "near the floor"
+    }
+  ]
+}

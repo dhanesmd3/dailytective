@@ -1,92 +1,76 @@
 {
-  "versi_skema": 1,
+  "versi_skema": 2,
   "id": 2,
   "tanggal": "2026-11-03",
   "judul": "Kumis di Foto Keluarga",
   "jenis": "kejahilan",
   "kesulitan": { "bintang": 1, "label": "Selasa" },
-  "jatah_periksa": 10,
-  "context_card": {
-    "cerita": "Pagi ini semua orang di foto keluarga punya kumis tebal, termasuk Nenek. Fotonya pasti sempat diturunkan dan dicoret kemarin sore. Dimas langsung dituduh, tapi ia bersumpah kali ini bukan dia.",
-    "clue_awal": [
-      { "id": "A1", "teks": "Pelakunya bertangan kanan." },
-      { "id": "A2", "teks": "Spidol hanya ada di Ruang Kerja dan tidak boleh dibawa keluar. Kalau pakai spidol, pasti dicoret di sana." },
-      { "id": "A3", "teks": "Raka merekam konten di Ruang Kerja sepanjang sore dan tidak keluar sama sekali." }
-    ]
+  "adegan": {
+    "ruangan": "ruang_tamu",
+    "waktu": "siang",
+    "tambah": ["kumis_foto"],
+    "belang": "kursi",
+    "keterangan": "Ruang tamu, pagi ini. Semua wajah di foto keluarga berkumis tebal, Nenek juga."
   },
+  "cerita": "Pagi ini semua orang di foto keluarga punya kumis tebal, termasuk Nenek. Fotonya pasti sempat diturunkan dan dicoret kemarin sore. Dimas langsung dituduh, tapi ia bersumpah kali ini bukan dia. Kemarin sore tiga cucu itu masing-masing memegang satu alat dan berada di ruangan yang berbeda.",
   "pilihan": {
-    "siapa":  ["dimas", "sekar", "raka"],
-    "pakai":  ["spidol", "cat_air", "selotip"],
+    "siapa": ["dimas", "sekar", "raka"],
+    "pakai": ["spidol", "cat_air", "selotip"],
     "dimana": ["ruang_tamu", "ruang_kerja", "teras"]
   },
-  "pengakuan": [],
-  "state_ruangan": {
-    "ruang_tamu": { "tambah": ["kumis_foto"], "belang": "keset", "waktu": "siang" }
+  "clue_awal": [
+    { "id": "A1", "teks": "Kumisnya luntur saat diusap tisu basah. Digambar pakai cat air, bukan spidol." },
+    { "id": "A2", "teks": "Raka tidak menyentuh spidol. Takut tintanya kena kemeja putihnya." }
+  ],
+  "kartu": [
+    { "id": "K1", "judul": "Meja teras", "teks": "Di meja teras ada kuas kecil, gelas air keruh, dan bekas lensa kacamata yang dilap." },
+    { "id": "K2", "judul": "Kesaksian Mbok Sri", "teks": "Mbok Sri melihat Dimas main game di ruang tamu sepanjang sore." },
+    { "id": "K3", "judul": "Ruang kerja", "teks": "Gulungan selotip tergeletak di ruang kerja, di samping tripod HP." },
+    { "id": "K4", "judul": "Tutup cat air", "teks": "Tutup cat air dibuka dengan kuku panjang. Orang yang memegangnya perempuan." }
+  ],
+  "solusi": {
+    "pelaku": "sekar",
+    "penugasan": {
+      "sekar": { "pakai": "cat_air", "dimana": "teras" },
+      "dimas": { "pakai": "spidol", "dimana": "ruang_tamu" },
+      "raka": { "pakai": "selotip", "dimana": "ruang_kerja" }
+    }
   },
-  "benda": {
-    "rt_foto":    { "hasil": "clue", "id_clue": "C1", "teks": "Di balik bingkai foto terselip daun belimbing kering. Pohon belimbing hanya tumbuh di teras." },
-    "rt_meja":    { "hasil": "clue", "id_clue": "C2", "teks": "Gulungan selotip di meja kopi masih bersegel plastik. Belum pernah dibuka sama sekali." },
-    "rt_kursi":   { "hasil": "clue", "id_clue": "C3", "teks": "Ada kuas kecil di kursi mustard. Bulunya masih basah oleh cat air hitam." },
-    "rt_lukisan": { "hasil": "clue", "id_clue": "C4", "teks": "Di samping lukisan, paku foto keluarga longgar. Fotonya sempat diturunkan dan dibawa keluar dari ruang tamu." },
-    "rt_rak":     { "hasil": "clue", "id_clue": "C5", "teks": "Kamera Raka di rak buku berisi rekaman Ruang Kerja sepanjang sore. Foto keluarga tak sekali pun muncul." },
-    "rt_sofa":    { "hasil": "pendukung", "id_clue": "C6", "teks": "Terselip pembatas buku farmasi di sela bantal sofa. Ujungnya bernoda hitam." },
-    "rt_jam":     { "hasil": "kosong", "teks": "Jam dinding berdetak santai, seolah tidak terjadi apa-apa." },
-    "rt_keset":   { "hasil": "kosong", "teks": "Sandal berjajar rapi. Ada satu sandal kiri tanpa pasangan, seperti biasa." },
-    "rt_kolong":  { "hasil": "kosong", "teks": "Kolong sofa: dua tutup pulpen dan bulu Si Belang segenggam." },
-    "rt_telepon": { "hasil": "kosong", "teks": "Nada sambungnya normal. Tidak ada pesan yang tertinggal." },
-    "rt_tirai":   { "hasil": "kosong", "teks": "Tirainya wangi sabun. Mbok Sri baru mencucinya minggu lalu." },
-    "rt_lemari":  { "hasil": "kosong", "teks": "Isinya buku telepon, lilin, dan korek api untuk kalau mati lampu." }
-  },
-  "teks_kosong_bawaan": "Tidak ada yang aneh di sini.",
-  "solusi": { "siapa": "sekar", "pakai": "cat_air", "dimana": "teras" },
   "logika": {
-    "A1": { "tipe": "atribut", "atribut": "tangan", "nilai": "kanan" },
-    "A2": { "tipe": "jika_maka", "jika": { "pakai": "spidol" }, "maka": { "dimana": "ruang_kerja" } },
-    "A3": { "tipe": "jika_maka", "jika": { "siapa": "raka" }, "maka": { "dimana": "ruang_kerja" } },
-    "C1": { "tipe": "fakta", "dimana": "teras" },
-    "C2": { "tipe": "bukan", "pakai": "selotip" },
-    "C3": { "tipe": "fakta", "pakai": "cat_air" },
-    "C4": { "tipe": "bukan", "dimana": "ruang_tamu" },
-    "C5": { "tipe": "bukan", "dimana": "ruang_kerja" }
+    "A1": { "tipe": "sama", "a": { "pelaku": true }, "b": { "pakai": "cat_air" } },
+    "A2": { "tipe": "beda", "a": { "siapa": "raka" }, "b": { "pakai": "spidol" } },
+    "K1": { "tipe": "atribut", "ref": { "dimana": "teras" }, "atribut": "kacamata", "nilai": true },
+    "K2": { "tipe": "sama", "a": { "siapa": "dimas" }, "b": { "dimana": "ruang_tamu" } },
+    "K3": { "tipe": "sama", "a": { "pakai": "selotip" }, "b": { "dimana": "ruang_kerja" } },
+    "K4": { "tipe": "atribut", "ref": { "pakai": "cat_air" }, "atribut": "kelamin", "nilai": "P" }
   },
   "penjelasan": [
-    { "teks": "Pelakunya bertangan kanan, jadi Dimas memang tidak bersalah kali ini.", "bukti": ["A1"] },
-    { "teks": "Daun belimbing di balik bingkai: fotonya dicoret di teras.", "bukti": ["C1"] },
-    { "teks": "Raka tidak keluar dari Ruang Kerja, jadi bukan dia. Pelakunya Sekar.", "bukti": ["A3", "C1"] },
-    { "teks": "Kuas basah cat air di kursi mustard: kumisnya dilukis dengan cat air.", "bukti": ["C3"] }
+    { "teks": "Kumisnya digambar pakai cat air, jadi pelakunya si pemegang cat air.", "bukti": ["A1"] },
+    { "teks": "Pemegang cat air perempuan, dan satu-satunya perempuan adalah Sekar.", "bukti": ["K4"] },
+    { "teks": "Di teras ada orang berkacamata, yaitu Sekar. Bisa juga dari sisa tempat: Dimas di ruang tamu, selotip di ruang kerja, dan Raka tidak memegang spidol, jadi Raka si pemegang selotip di ruang kerja.", "bukti": ["K1", "K2", "K3", "A2"] }
   ],
   "komentar_nenek": "Sekar, Nenek tahu Dimas sering jahil. Tapi balasnya jangan ke foto keluarga, Nenek jadi ikut berkumis.",
   "terjemahan": {
     "en": {
       "judul": "Mustaches on the Family Photo",
-      "cerita": "This morning everyone in the family photo has a thick mustache, Grandma included. The photo must have been taken down and drawn on yesterday afternoon. Everyone blamed Dimas right away, but he swears it wasn't him this time.",
+      "cerita": "This morning everyone in the family photo has a thick mustache, Grandma included. The photo must have been taken down and drawn on yesterday afternoon. Dimas was blamed at once, but he swears it wasn't him this time. Yesterday afternoon the three grandkids each held one tool and were each in a different room.",
+      "adegan": "Living room, this morning. Every face in the family photo has a bushy mustache, Grandma's too.",
       "clue_awal": {
-        "A1": "The culprit is right-handed.",
-        "A2": "The only markers are in the Study, and they're not allowed out. If a marker was used, it was done there.",
-        "A3": "Raka was filming content in the Study all afternoon and never left."
+        "A1": "The mustaches smear off with a wet tissue. They were drawn in watercolor, not marker.",
+        "A2": "Raka didn't touch the marker. He was afraid of getting ink on his white shirt."
       },
-      "benda": {
-        "rt_foto": "A dry starfruit leaf is tucked behind the photo frame. Starfruit only grows on the porch.",
-        "rt_meja": "The roll of tape on the coffee table is still sealed in plastic. It's never been opened.",
-        "rt_kursi": "There's a small brush on the mustard armchair. Its bristles are still wet with black watercolor.",
-        "rt_lukisan": "Next to the painting, the nail for the family photo is loose. The photo was taken down and carried out of the living room.",
-        "rt_rak": "Raka's camera on the bookshelf holds footage of the Study all afternoon. The family photo never appears once.",
-        "rt_sofa": "A pharmacy bookmark is wedged between the sofa cushions. Its tip is stained black.",
-        "rt_jam": "The wall clock ticks along calmly, as if nothing happened.",
-        "rt_keset": "The sandals are lined up neatly. There's one left sandal without a partner, as usual.",
-        "rt_kolong": "Under the sofa: two pen caps and a handful of Belang's fur.",
-        "rt_telepon": "The dial tone is normal. No messages left.",
-        "rt_tirai": "The curtains smell of soap. Mbok Sri washed them just last week.",
-        "rt_lemari": "Inside: phone books, candles, and matches for when the power goes out."
+      "kartu": {
+        "K1": { "judul": "Porch table", "teks": "On the porch table: a small brush, a glass of murky water, and a smudge where someone wiped their glasses." },
+        "K2": { "judul": "Mbok Sri's account", "teks": "Mbok Sri saw Dimas gaming in the living room all afternoon." },
+        "K3": { "judul": "Study", "teks": "A roll of tape lies in the study, next to a phone tripod." },
+        "K4": { "judul": "Paint lid", "teks": "The watercolor lid was pried open with long nails. Whoever held it is a woman." }
       },
-      "teks_kosong_bawaan": "Nothing unusual here.",
       "penjelasan": [
-        "The culprit is right-handed, so Dimas really is innocent this time.",
-        "A starfruit leaf behind the frame: the photo was drawn on at the porch.",
-        "Raka never left the Study, so it wasn't him. The culprit is Sekar.",
-        "A brush wet with watercolor on the armchair: the mustaches were painted with watercolor."
+        "The mustaches were painted in watercolor, so the culprit is whoever held the watercolors.",
+        "The watercolor holder is a woman, and the only woman here is Sekar.",
+        "Someone with glasses was on the porch: Sekar. Or by elimination: Dimas was in the living room, the tape was in the study, and Raka didn't hold the marker, so Raka had the tape in the study."
       ],
-      "komentar_nenek": "Sekar, Grandma knows Dimas pranks you a lot. But don't get back at him through the family photo. Now Grandma has a mustache too."
+      "komentar_nenek": "Sekar, I know Dimas teases you a lot. But don't get back at him through the family photo, now I have a mustache too."
     }
   }
 }

@@ -32,7 +32,9 @@ export const KUNCI = {
 	statistik: 'dt_statistik',
 	pengaturan: 'dt_pengaturan',
 	sesi: (tanggal: string) => `dt_sesi_${tanggal}`,
-	coret: (tanggal: string) => `dt_coret_${tanggal}`
+	/** Isi grid deduksi pemain (v2). */
+	grid: (tanggal: string) => `dt_grid2_${tanggal}`
 };
 
-export type Tanda = 'x' | '?' | 'v';
+/** Isi satu sel grid deduksi: kosong, silang (bukan), atau centang (pasangan). */
+export type Tanda = 'x' | 'v';

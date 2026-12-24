@@ -170,6 +170,31 @@ export function konfigRedis(e: Record<string, string | undefined> = process.env)
 	return tcp ? { jenis: 'tcp', url: tcp } : null;
 }
 
+/**
+ * Sesi dari format lama (v1: ruangan & jatah periksa) tidak cocok dengan aturan main sekarang.
+ * Sesi seperti itu dianggap tidak ada; sesi baru akan menimpanya di kunci yang sama.
+ */
+export class HanyaVersiBaru implements PenyimpananSesi {
+	constructor(private dasar: PenyimpananSesi) {}
+
+	async ambil(pemainId: string, kasusId: number): Promise<Sesi | null> {
+		const s = await this.dasar.ambil(pemainId, kasusId);
+		return s?.versi === 2 ? s : null;
+	}
+
+	simpan(sesi: Sesi): Promise<void> {
+		return this.dasar.simpan(sesi);
+	}
+
+	hapus(pemainId: string, kasusId: number): Promise<void> {
+		return this.dasar.hapus(pemainId, kasusId);
+	}
+
+	async milikPemain(pemainId: string): Promise<Sesi[]> {
+		return (await this.dasar.milikPemain(pemainId)).filter((s) => s.versi === 2);
+	}
+}
+
 let instance: PenyimpananSesi | null = null;
 
 export function penyimpanan(): PenyimpananSesi {
@@ -186,5 +211,6 @@ export function penyimpanan(): PenyimpananSesi {
 	} else {
 		instance = new PenyimpananFile(join(process.env.DT_AKAR ?? process.cwd(), '.data', 'sesi.json'));
 	}
+	instance = new HanyaVersiBaru(instance);
 	return instance;
 }
