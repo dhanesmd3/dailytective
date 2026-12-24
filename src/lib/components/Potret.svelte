@@ -1,5 +1,6 @@
 <!--
-	Potret sementara (fase 1). Dirakit dari lapisan seperti sistem modular di dokumen 05 bagian 5:
+	Kalau ada file src/lib/assets/potret/<id>.webp (atau .png/.jpg), potret memakai gambar itu, dipotong lingkaran.
+	Selain itu, potret sementara (fase 1). Dirakit dari lapisan seperti sistem modular di dokumen 05 bagian 5:
 	latar → badan → kepala → rambut/penutup kepala → wajah (dapat diganti per ekspresi) → kacamata.
 	Ciri yang dipakai sebagai clue (kacamata, rambut) wajib terlihat jelas.
 -->
@@ -13,6 +14,14 @@
 	}: { id: string; ekspresi?: Ekspresi; ukuran?: number; label?: string } = $props();
 
 	const uid = $props.id();
+
+	/** Potret jadi (ilustrasi). Pola relatif, supaya tidak terpengaruh huruf drive "d:"/"D:" di Windows. */
+	const GAMBAR = Object.fromEntries(
+		Object.entries(
+			import.meta.glob<string>('../assets/potret/*.{webp,png,jpg}', { eager: true, import: 'default', query: '?url' })
+		).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1).replace(/\.\w+$/, ''), url])
+	);
+	const gambar = $derived(GAMBAR[id]);
 
 	const WARNA: Record<string, { kulit: string; baju: string; latar: string }> = {
 		benny: { kulit: '#E3A877', baju: '#7A4A22', latar: '#E8C98F' },
@@ -34,6 +43,25 @@
 	const mataY = $derived(id === 'sekar' ? 52 : 50);
 </script>
 
+{#if gambar}
+<svg
+	viewBox="0 0 100 100"
+	width={ukuran}
+	height={ukuran}
+	role={label ? 'img' : undefined}
+	aria-label={label}
+	aria-hidden={label ? undefined : 'true'}
+	class="potret"
+>
+	<defs>
+		<clipPath id="klip-{uid}"><circle cx="50" cy="50" r="47" /></clipPath>
+	</defs>
+	<circle cx="50" cy="50" r="47" fill={w.latar} />
+	<!-- Diperbesar sedikit supaya wajah mengisi lingkaran. -->
+	<image href={gambar} x="-9" y="-3" width="118" height="118" preserveAspectRatio="xMidYMid slice" clip-path="url(#klip-{uid})" />
+	<circle cx="50" cy="50" r="47" fill="none" stroke={T} stroke-width="3" />
+</svg>
+{:else}
 <svg
 	viewBox="0 0 100 100"
 	width={ukuran}
@@ -218,6 +246,7 @@
 	</g>
 	<circle cx="50" cy="50" r="47" fill="none" stroke={T} stroke-width="3" />
 </svg>
+{/if}
 
 <style>
 	.potret {
