@@ -9,7 +9,8 @@
     "ruangan": "ruang_tamu",
     "waktu": "malam",
     "tambah": ["tripod_kosong"],
-    "keterangan": "Ruang tamu, pukul 20.00. Begitu lampu menyala, tripod Raka sudah kosong."
+    "keterangan": "Ruang tamu, pukul 20.00. Begitu lampu menyala, tripod Raka sudah kosong.",
+    "gambar": "2026-11-06.webp"
   },
   "cerita": "Raka sedang live di ruang tamu saat listrik padam sebentar pukul 20.00. Begitu lampu menyala, HP-nya hilang dari tripod dan sudah dibawa keluar dari ruang tamu. Saat itu empat orang lain di rumah masing-masing memegang satu wadah dan berada di tempat yang berbeda.",
   "pilihan": {
