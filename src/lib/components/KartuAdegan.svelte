@@ -80,6 +80,17 @@
 		padding: 5px 10px;
 		border-radius: 6px;
 	}
+	/* Di HP keterangan pindah ke bawah gambar, supaya benda penting di adegan tidak tertutup. */
+	@media (max-width: 640px) {
+		figcaption {
+			position: static;
+			width: auto;
+			max-width: none;
+			background: var(--kayu-gelap);
+			padding: 8px 18px;
+			border-radius: 0;
+		}
+	}
 	.isi {
 		padding: 14px 18px 16px;
 		display: grid;

@@ -4,7 +4,6 @@
 	import MatriksSkor from './MatriksSkor.svelte';
 	import Modal from './Modal.svelte';
 	import Potret from './Potret.svelte';
-	import Adegan from './ruang/Adegan.svelte';
 
 	let { selesai }: { selesai: () => void } = $props();
 	const t = pakaiT();
@@ -22,7 +21,7 @@
 <Modal judul={t('ob.judul')} tutup={selesai} labelTutup={t('umum.tutup')} lebar={560}>
 	<div class="peraga" aria-hidden="true">
 		{#if langkah === 0}
-			<div class="gambar"><Adegan id="ruang_tamu" state={{ waktu: 'malam', tambah: ['bekas_toples'], belang: 'sofa' }} /></div>
+			<div class="gambar"><img src="/adegan/2026-11-02.webp" alt="" width="1344" height="784" /></div>
 		{:else if langkah === 1}
 			<table class="mini">
 				<thead>
@@ -90,7 +89,7 @@
 		overflow: hidden;
 		line-height: 0;
 	}
-	.gambar :global(svg) {
+	.gambar img {
 		width: 100%;
 		height: auto;
 	}
