@@ -83,7 +83,7 @@ Rate limit masih di memori per instance: di Vercel perlindungannya lebih longgar
 ```
 data/                  karakter, barang & lokasi (+ sifat), sifat, motif, ruangan (ilustrasi adegan)
 kasus/YYYY-MM-DD.json  satu file per kasus (skema v2): adegan, clue awal, kartu, logika, solusi (hanya dibaca server)
-tools/                 cek-kasus (validator + solver), buat-draf (generator)
+tools/                 cek-kasus (validator + solver), buat-draf (generator), ilustrasi/ (sumber gambar cat air)
 src/lib/engine/        logika murni: solver (enumerasi dunia + bitset kartu), validator, generator, jadwal, aturan main, waktu WIB
 src/lib/server/        muat data, token pemain, penyimpanan sesi, rate limit, layanan API
 src/lib/components/    UI: KartuAdegan, PanelClue, GridDeduksi, FormTuduhan, MatriksSkor, Hasil; ruang/ = ilustrasi adegan
