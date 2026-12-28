@@ -68,6 +68,18 @@ export const potret = (svg, lebar, tinggi, { transparan = false } = {}) =>
 		return readFileSync(png);
 	});
 
+/** Potong lembar PNG (8 gambar per baris, sisi asal `sisi`) menjadi WebP persegi berukuran `akhir`. */
+export const potongWebp = (png, jumlah, sisi, akhir, mutu) =>
+	giliran(async () => {
+		const dom = await buka(
+			`<pre id="o"></pre><img id="m" hidden src="data:image/png;base64,${png.toString('base64')}"><script>onload=()=>{o.textContent=Array.from({length:${jumlah}},(_,n)=>{const c=document.createElement('canvas');c.width=c.height=${akhir};const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(m,n%8*${sisi},Math.floor(n/8)*${sisi},${sisi},${sisi},0,0,${akhir},${akhir});return c.toDataURL('image/webp',${mutu})}).join('\\n')}</script>`,
+			['--dump-dom']
+		);
+		const hasil = [...dom.matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g)].map((h) => Buffer.from(h[1], 'base64'));
+		if (hasil.length !== jumlah) throw new Error(`Ikon yang dihasilkan ${hasil.length}, seharusnya ${jumlah}`);
+		return hasil;
+	});
+
 /** PNG → WebP (Buffer) dengan ukuran akhir tertentu. */
 export const keWebp = (png, lebar, tinggi, mutu) =>
 	giliran(async () => {
