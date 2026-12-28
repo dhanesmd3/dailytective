@@ -92,7 +92,7 @@
 						{#each opsi(kk) as o, j (o.id)}
 							<th scope="col" class="kepala-kolom" class:awal-kotak={j === 0} title={o.nama}>
 								<span class="ikon">
-									{#if kk === 'kenapa'}<span class="motif">?</span>{:else}<Ikon id={o.id} ukuran={22} />{/if}
+									{#if kk === 'kenapa'}<span class="motif">?</span>{:else}<Ikon id={o.id} ukuran={26} />{/if}
 								</span>
 								<span class="nama-tegak">{o.nama}</span>
 							</th>
@@ -109,7 +109,7 @@
 							{/if}
 							<th scope="row" class="kepala-baris" title={b.nama}>
 								<span class="isi-baris">
-									{#if kb === 'siapa'}<Potret id={b.id} ukuran={24} />{:else if kb === 'kenapa'}<span class="motif">?</span>{:else}<Ikon id={b.id} ukuran={20} />{/if}
+									{#if kb === 'siapa'}<Potret id={b.id} ukuran={24} />{:else if kb === 'kenapa'}<span class="motif">?</span>{:else}<Ikon id={b.id} ukuran={24} />{/if}
 									<span class="nama-baris">{b.nama}</span>
 								</span>
 							</th>
@@ -207,6 +207,11 @@
 	.ikon {
 		display: grid;
 		place-items: center;
+	}
+	/* Ikon mengikuti lebar kolom, supaya grid tidak melebar di HP. */
+	.ikon :global(img) {
+		width: min(30px, calc(var(--sel) - 2px));
+		height: auto;
 	}
 	.nama-tegak {
 		display: block;

@@ -80,7 +80,7 @@
 						{#if b === 'siapa'}
 							<Potret id={o.id} ukuran={36} />
 						{:else if b === 'pakai' || b === 'dimana'}
-							<Ikon id={o.id} ukuran={22} />
+							<Ikon id={o.id} ukuran={30} />
 						{/if}
 						<span>{o.nama}</span>
 					</button>

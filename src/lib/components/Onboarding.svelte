@@ -25,7 +25,7 @@
 		{:else if langkah === 1}
 			<table class="mini">
 				<thead>
-					<tr><th></th>{#each BARANG as b (b)}<th><Ikon id={b} ukuran={26} /></th>{/each}</tr>
+					<tr><th></th>{#each BARANG as b (b)}<th><Ikon id={b} ukuran={30} /></th>{/each}</tr>
 				</thead>
 				<tbody>
 					{#each ORANG as o, i (o)}

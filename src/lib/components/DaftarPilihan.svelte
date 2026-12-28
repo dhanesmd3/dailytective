@@ -41,7 +41,7 @@
 				<ul>
 					{#each opsi as o (o.id)}
 						<li>
-							{#if k === 'kenapa'}<span class="motif" aria-hidden="true">?</span>{:else}<Ikon id={o.id} ukuran={30} />{/if}
+							{#if k === 'kenapa'}<span class="motif" aria-hidden="true">?</span>{:else}<Ikon id={o.id} ukuran={40} />{/if}
 							<span>
 								<strong>{o.nama}</strong>
 								{#if o.sifat.length}<span class="sifat">{o.sifat.join(' · ')}</span>{/if}
