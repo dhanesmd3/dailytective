@@ -378,6 +378,7 @@
 		.papan {
 			display: flex;
 			flex-direction: column;
+			align-items: stretch;
 			gap: 14px;
 		}
 		.kanan,
@@ -460,6 +461,9 @@
 		}
 	}
 	@media (max-width: 640px) {
+		.grid-kartu {
+			padding-inline: 8px;
+		}
 		.halaman {
 			padding: 10px 10px 80px;
 		}

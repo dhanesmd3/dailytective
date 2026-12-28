@@ -159,20 +159,22 @@
 		display: grid;
 		gap: 8px;
 		container-type: inline-size;
+	}
+	/* Di .bingkai, bukan di .grid-deduksi: @container tidak bisa mengubah wadahnya sendiri. */
+	.bingkai {
+		overflow-x: auto;
 		/* lebar sel menyesuaikan wadah, supaya grid Minggu (12 kolom) tetap muat di HP */
 		--label: 112px;
-		--sel: clamp(24px, calc((100cqw - var(--label)) / var(--kolom)), 40px);
+		/* 8px untuk garis tebal antar-kotak, 1px untuk garis tiap kolom */
+		--sel: clamp(20px, calc((100cqw - var(--label) - 8px) / var(--kolom) - 1px), 40px);
 	}
 	@container (max-width: 440px) {
-		.grid-deduksi {
-			--label: 52px;
+		.bingkai {
+			--label: 48px;
 		}
 		.nama-baris {
 			display: none;
 		}
-	}
-	.bingkai {
-		overflow-x: auto;
 	}
 	table {
 		border-collapse: collapse;
@@ -255,6 +257,11 @@
 		gap: 5px;
 		height: var(--sel);
 		overflow: hidden;
+	}
+	/* Baris Minggu di HP hanya setinggi 20px: potret dan ikon ikut mengecil, tidak terpotong. */
+	.isi-baris :global(:is(img, svg)) {
+		max-height: calc(var(--sel) - 1px);
+		object-fit: contain;
 	}
 	.nama-baris {
 		white-space: nowrap;
