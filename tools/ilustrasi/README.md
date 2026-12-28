@@ -1,11 +1,12 @@
 # Ilustrasi cat air
 
-Sumber semua potret tokoh dan adegan kasus. Gambarnya ditulis sebagai kode (SVG + filter cat air), lalu dirender
+Sumber semua potret tokoh, adegan kasus, serta ikon barang dan tempat. Gambarnya ditulis sebagai kode (SVG + filter cat air), lalu dirender
 lewat Edge atau Chrome yang sudah terpasang. Tidak ada paket npm tambahan.
 
 ```bash
 node tools/ilustrasi/buat.mjs                       # daftar nama
 node tools/ilustrasi/buat.mjs raka 2026-11-06       # timpa gambar yang dipakai game
+node tools/ilustrasi/buat.mjs ikon                  # semua ikon; satu saja: ikon:garam
 node tools/ilustrasi/buat.mjs teras --ke coba       # simpan ke folder lain dulu
 node tools/ilustrasi/buat.mjs semua
 ```
@@ -19,6 +20,7 @@ Kalau peramban tidak ditemukan, isi environment variable `PERAMBAN` dengan path-
 | `ruangan.mjs` | Benda ruang tamu, Si Belang, cahaya siang/malam |
 | `adegan-ruang-tamu.mjs` | Adegan ruang tamu per kasus |
 | `adegan-lain.mjs` | Dapur, kamar Nenek, ruang kerja, teras |
+| `ikon.mjs` | Ikon barang dan tempat (nama = id di `data/barang.json` dan `data/lokasi.json`) |
 | `peramban.mjs`, `buat.mjs` | Render dan perintah |
 
 ## Adegan ruang tamu baru
@@ -34,6 +36,11 @@ Tambahkan satu baris di `adegan-ruang-tamu.mjs`, dengan tanggal kasus sebagai na
 - `depan: (k) => { ... }`: benda khusus kasus itu. Contohnya ada di kasus lain.
 
 Lalu jalankan `buat.mjs` dengan tanggal itu dan isi `"gambar": "2026-11-14.webp"` di `adegan` file kasusnya.
+
+## Barang atau tempat baru
+
+Tambahkan satu fungsi di `ikon.mjs` dengan id yang sama, lalu jalankan `buat.mjs ikon:<id>`. `npm test` gagal kalau ada
+barang atau tempat tanpa ikon. Ikon tampil kecil (sekitar 30 px), jadi pakai bentuk gemuk dan sedikit detail.
 
 ## Aturan isi
 
