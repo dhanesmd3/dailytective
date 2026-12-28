@@ -12,7 +12,8 @@ import { build, files, version } from '$service-worker';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `dailytective-${version}`;
-const ASET = [...build, ...files];
+/** Ilustrasi adegan tidak ikut di-cache saat install (±120 KB per kasus); dimuat saat kasusnya dibuka. */
+const ASET = [...build, ...files.filter((f) => !f.startsWith('/adegan/'))];
 
 sw.addEventListener('install', (event) => {
 	event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASET)).then(() => sw.skipWaiting()));
