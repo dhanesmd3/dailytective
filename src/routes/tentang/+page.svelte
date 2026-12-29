@@ -14,7 +14,7 @@
 
 		<h2>The household</h2>
 		<div class="tokoh">
-			{#each TOKOH as id (id)}<Potret {id} ukuran={52} />{/each}
+			{#each TOKOH as id (id)}<Potret {id} ukuran={66} />{/each}
 		</div>
 		<p>Grandma is never a suspect. Neither is Belang the cat, even though it keeps napping in suspicious places.</p>
 		<p>A few words you'll meet: <em>Om</em> and <em>Tante</em> mean uncle and aunt, <em>Pak</em> and <em>Bu</em> mean Mr. and Mrs., and <em>Mbok</em> is a warm Javanese title for an older woman.</p>
@@ -27,7 +27,7 @@
 
 		<h2>Penghuni rumah</h2>
 		<div class="tokoh">
-			{#each TOKOH as id (id)}<Potret {id} ukuran={52} />{/each}
+			{#each TOKOH as id (id)}<Potret {id} ukuran={66} />{/each}
 		</div>
 		<p>Nenek tidak pernah jadi tersangka. Si Belang, kucing rumah, juga tidak, meski sering tidur di tempat yang mencurigakan.</p>
 

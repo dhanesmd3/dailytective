@@ -1,4 +1,5 @@
 <script lang="ts">
+	import belang from '$lib/assets/antarmuka/belang.webp?url';
 	import Permainan from '$lib/components/Permainan.svelte';
 	import HitungMundur from '$lib/components/HitungMundur.svelte';
 	import Logo from '$lib/components/Logo.svelte';
@@ -23,6 +24,7 @@
 {:else}
 	<main class="kosong">
 		<Logo ukuran={30} />
+		<img src={belang} width="240" height="180" alt="" />
 		<h1>{t('beranda.belum_ada')}</h1>
 		<p class="redup">{t('beranda.terbit_dalam')} <HitungMundur berikutnya={data.berikutnya} serverTime={data.server_time} /></p>
 		<a class="tombol" href="/">{t('beranda.kembali')}</a>
@@ -32,7 +34,7 @@
 <style>
 	.kosong {
 		max-width: 520px;
-		margin: 12vh auto;
+		margin: 8vh auto;
 		padding: 0 16px;
 		display: grid;
 		gap: 16px;

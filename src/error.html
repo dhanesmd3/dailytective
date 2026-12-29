@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Cadangan terakhir kalau server gagal total: tanpa gambar dan tanpa CSS dari aplikasi. -->
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>%sveltekit.status% · Dailytective</title>
+		<style>
+			body {
+				margin: 0;
+				min-height: 100vh;
+				display: grid;
+				place-items: center;
+				background: #4a2c19;
+				font-family: 'Shantell Sans', 'Comic Sans MS', system-ui, sans-serif;
+			}
+			main {
+				margin: 16px;
+				padding: 24px 32px;
+				text-align: center;
+				color: #33241d;
+				background: #f8edd3;
+				border: 4px solid #33241d;
+				border-radius: 18px 12px 20px 13px / 13px 18px 12px 20px;
+				box-shadow: 0 6px 0 rgba(26, 12, 4, 0.55);
+			}
+			h1 {
+				margin: 0;
+				font: 400 56px/1.1 'Chelsea Market', 'Comic Sans MS', cursive;
+				color: #ad2f20;
+			}
+			a {
+				color: #ad2f20;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>%sveltekit.status%</h1>
+			<p>%sveltekit.error.message%</p>
+			<a href="/">Dailytective</a>
+		</main>
+	</body>
+</html>
