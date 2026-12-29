@@ -14,6 +14,7 @@
 	import { labelKategori } from '$lib/teks';
 	import Ikon from './Ikon.svelte';
 	import Potret from './Potret.svelte';
+	import TeksTanda from './TeksTanda.svelte';
 
 	let {
 		kasus,
@@ -92,7 +93,7 @@
 						{#each opsi(kk) as o, j (o.id)}
 							<th scope="col" class="kepala-kolom" class:awal-kotak={j === 0} title={o.nama}>
 								<span class="ikon">
-									{#if kk === 'kenapa'}<span class="motif">?</span>{:else}<Ikon id={o.id} ukuran={26} />{/if}
+									<Ikon id={o.id} ukuran={26} />
 								</span>
 								<span class="nama-tegak">{o.nama}</span>
 							</th>
@@ -109,7 +110,7 @@
 							{/if}
 							<th scope="row" class="kepala-baris" title={b.nama}>
 								<span class="isi-baris">
-									{#if kb === 'siapa'}<Potret id={b.id} ukuran={24} />{:else if kb === 'kenapa'}<span class="motif">?</span>{:else}<Ikon id={b.id} ukuran={24} />{/if}
+									{#if kb === 'siapa'}<Potret id={b.id} ukuran={24} />{:else}<Ikon id={b.id} ukuran={24} />{/if}
 									<span class="nama-baris">{b.nama}</span>
 								</span>
 							</th>
@@ -125,7 +126,7 @@
 											aria-label={t('grid.sel', { a: b.nama, b: k.nama, isi: labelIsi(v) })}
 											onclick={() => ketuk(kb, b.id, kk, k.id)}
 										>
-											{#if v === 'x'}<span aria-hidden="true">✗</span>{:else if v === 'v'}<span aria-hidden="true">●</span>{/if}
+											{#if v}<Ikon id={v === 'x' ? 'ui_silang' : 'ui_bulat'} ukuran={26} />{/if}
 										</button>
 									</td>
 								{/each}
@@ -150,7 +151,7 @@
 				</button>
 			</span>
 		</div>
-		<p class="ket">{t('grid.ket')}</p>
+		<p class="ket"><TeksTanda teks={t('grid.ket')} /></p>
 	{/if}
 </div>
 
@@ -176,6 +177,11 @@
 			display: none;
 		}
 	}
+	@container (min-width: 520px) {
+		.bingkai {
+			--label: 144px;
+		}
+	}
 	table {
 		border-collapse: collapse;
 		margin: 0 auto;
@@ -187,9 +193,7 @@
 	.kat-kolom {
 		font-family: var(--font-judul);
 		font-weight: 400;
-		font-size: 11px;
-		letter-spacing: 0.6px;
-		text-transform: uppercase;
+		font-size: 13px;
 		color: var(--coklat-teks);
 		border-left: 2.5px solid var(--tinta);
 		padding: 0 4px 2px;
@@ -203,7 +207,7 @@
 		vertical-align: bottom;
 		font-weight: 600;
 	}
-	.awal-kotak {
+	:is(th, td).awal-kotak {
 		border-left: 2.5px solid var(--tinta);
 	}
 	.ikon {
@@ -222,7 +226,7 @@
 		font-size: 11px;
 		line-height: 1;
 		margin: 4px auto;
-		max-height: 88px;
+		max-height: 104px;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -237,9 +241,7 @@
 		transform: rotate(180deg);
 		font-family: var(--font-judul);
 		font-weight: 400;
-		font-size: 10px;
-		letter-spacing: 0.6px;
-		text-transform: uppercase;
+		font-size: 12px;
 		color: var(--coklat-teks);
 		margin: 0 auto;
 		white-space: nowrap;
@@ -272,48 +274,42 @@
 	tr.awal-kotak .kepala-baris {
 		border-top: 2.5px solid var(--tinta);
 	}
-	.motif {
-		display: inline-grid;
-		place-items: center;
-		width: 20px;
-		height: 20px;
-		border-radius: 50%;
-		border: 2px solid var(--tinta);
-		font-family: var(--font-judul);
-		font-size: 12px;
-		flex: none;
-	}
 	td {
-		border-right: 1px solid #c9b48f;
-		border-bottom: 1px solid #c9b48f;
+		border-right: 1px solid var(--garis-halus);
+		border-bottom: 1px solid var(--garis-halus);
 	}
 	.sel {
 		width: var(--sel);
 		height: var(--sel);
 		display: grid;
 		place-items: center;
-		background: #fbf3df;
+		background: rgba(255, 253, 246, 0.8);
 		border: none;
 		padding: 0;
 		cursor: pointer;
-		font-size: calc(var(--sel) * 0.5);
-		font-weight: 700;
-		line-height: 1;
-		color: var(--tinta);
+	}
+	.sel :global(img) {
+		width: 72%;
+		height: auto;
+		animation: cap 160ms ease-out;
+	}
+	@keyframes cap {
+		from {
+			transform: scale(1.7) rotate(-14deg);
+			opacity: 0;
+		}
 	}
 	.sel:hover:not(:disabled) {
-		background: #f3dfae;
+		background: #f8dc94;
 	}
 	.sel:disabled {
 		cursor: default;
 	}
 	.sel.x {
-		color: var(--merah-bata);
-		background: #f1e2c8;
+		background: rgba(200, 57, 43, 0.12);
 	}
 	.sel.v {
-		color: var(--hijau-sukses);
-		background: #d9ead3;
+		background: rgba(77, 154, 92, 0.32);
 	}
 	.alat {
 		display: flex;
@@ -334,16 +330,16 @@
 		font-size: 13px;
 		font-weight: 600;
 	}
-	.tombol-teks.gelap {
-		color: var(--tinta);
-		border-color: var(--coklat-teks);
+	.saklar input {
+		width: 18px;
+		height: 18px;
+		accent-color: var(--hijau-sukses);
 	}
 	.tombol-teks.gelap:disabled {
 		opacity: 0.45;
 		cursor: not-allowed;
 	}
 	.tombol-teks.waspada {
-		border-color: var(--merah-bata);
 		color: var(--merah-bata);
 	}
 	.ket {

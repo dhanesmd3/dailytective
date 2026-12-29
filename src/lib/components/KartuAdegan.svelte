@@ -31,7 +31,7 @@
 	</figure>
 	<div class="isi">
 		<p class="meta">
-			{t('umum.kasus_no', { id: kasus.id })} · {namaHari(kasus.tanggal, t.bahasa)} · <Bintang jumlah={kasus.kesulitan.bintang} warna="var(--tinta)" />
+			{t('umum.kasus_no', { id: kasus.id })} · {namaHari(kasus.tanggal, t.bahasa)} · <Bintang jumlah={kasus.kesulitan.bintang} />
 			· <span class="jenis">{labelJenis(t, kasus.jenis).label}</span>
 		</p>
 		<h1>{kasus.judul}</h1>
@@ -48,6 +48,7 @@
 		margin: 0;
 		position: relative;
 		border-bottom: var(--garis);
+		line-height: 1.4;
 	}
 	.gambar {
 		background: var(--kayu-gelap);
@@ -73,12 +74,15 @@
 		right: 10px;
 		width: fit-content;
 		max-width: calc(100% - 20px);
-		background: rgba(31, 24, 18, 0.86);
-		color: var(--krem);
+		background: var(--krem) var(--kertas);
+		color: var(--tinta);
+		border: var(--garis);
+		border-image: var(--bingkai-kecil);
 		font-size: 13px;
 		font-weight: 600;
-		padding: 5px 10px;
-		border-radius: 6px;
+		padding: 3px 11px;
+		border-radius: var(--sudut-kecil);
+		transform: rotate(-0.8deg);
 	}
 	/* Di HP keterangan pindah ke bawah gambar, supaya benda penting di adegan tidak tertutup. */
 	@media (max-width: 640px) {
@@ -87,8 +91,11 @@
 			width: auto;
 			max-width: none;
 			background: var(--kayu-gelap);
+			color: var(--krem);
+			border: none;
 			padding: 8px 18px;
 			border-radius: 0;
+			transform: none;
 		}
 	}
 	.isi {
@@ -108,12 +115,10 @@
 	.jenis {
 		font-family: var(--font-judul);
 		color: var(--merah-bata);
-		letter-spacing: 1px;
-		text-transform: uppercase;
-		font-size: 12px;
+		font-size: 14px;
 	}
 	h1 {
-		font-size: 26px;
+		font-size: 28px;
 	}
 	.cerita {
 		font-size: 15px;
@@ -121,9 +126,9 @@
 	.aturan {
 		font-size: 13px;
 		font-weight: 600;
-		background: rgba(226, 167, 46, 0.22);
-		border-left: 4px solid var(--mustard);
-		padding: 7px 10px;
-		border-radius: 0 6px 6px 0;
+		background: rgba(236, 174, 48, 0.26);
+		border-left: 5px solid var(--mustard);
+		padding: 7px 11px;
+		border-radius: 3px 14px 10px 5px / 6px 9px 16px 4px;
 	}
 </style>

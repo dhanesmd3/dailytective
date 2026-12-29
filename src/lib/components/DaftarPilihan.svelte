@@ -22,7 +22,7 @@
 	<ul class="tersangka">
 		{#each kasus.pilihan.siapa as s (s.id)}
 			<li>
-				<Potret id={s.id} ukuran={52} label={s.nama} />
+				<Potret id={s.id} ukuran={60} label={s.nama} />
 				<div>
 					<strong>{s.nama}</strong> <span class="peran">{s.peran}</span>
 					<span class="chip-baris">
@@ -41,7 +41,7 @@
 				<ul>
 					{#each opsi as o (o.id)}
 						<li>
-							{#if k === 'kenapa'}<span class="motif" aria-hidden="true">?</span>{:else}<Ikon id={o.id} ukuran={40} />{/if}
+							<Ikon id={o.id} ukuran={44} />
 							<span>
 								<strong>{o.nama}</strong>
 								{#if o.sifat.length}<span class="sifat">{o.sifat.join(' · ')}</span>{/if}
@@ -61,7 +61,7 @@
 		gap: 10px;
 	}
 	h2 {
-		font-size: 18px;
+		font-size: 21px;
 	}
 	.ket {
 		font-size: 12px;
@@ -82,9 +82,10 @@
 		display: flex;
 		gap: 10px;
 		align-items: flex-start;
-		background: #fbf3df;
-		border: 2px solid #d9c4a0;
-		border-radius: 8px;
+		background: rgba(255, 253, 246, 0.72);
+		border: var(--garis);
+		border-image: var(--bingkai-kecil);
+		border-radius: var(--sudut-kecil);
 		padding: 8px;
 	}
 	.tersangka li > div {
@@ -102,12 +103,11 @@
 		gap: 3px;
 	}
 	.chip {
-		font-size: 11px;
+		font-size: 12px;
 		font-weight: 600;
-		background: var(--krem);
-		border: 1.5px solid var(--coklat-teks);
-		border-radius: 999px;
-		padding: 0 6px;
+		background: #f3d892;
+		border-radius: 8px 5px 9px 6px / 6px 9px 5px 8px;
+		padding: 1px 7px;
 	}
 	.kebiasaan {
 		font-size: 12px;
@@ -130,23 +130,13 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		font-size: 13px;
+		font-size: 14px;
 	}
 	.kelompok li > span {
 		display: grid;
 	}
 	.sifat {
-		font-size: 11px;
+		font-size: 12px;
 		color: var(--coklat-teks);
-	}
-	.motif {
-		display: inline-grid;
-		place-items: center;
-		width: 30px;
-		height: 30px;
-		border-radius: 50%;
-		border: 2.5px solid var(--tinta);
-		font-family: var(--font-judul);
-		flex: none;
 	}
 </style>
