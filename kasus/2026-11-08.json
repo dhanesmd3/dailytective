@@ -63,41 +63,49 @@
     {
       "id": "K1",
       "judul": "Lantai ruang kerja",
+      "lambang": "kardus",
       "teks": "Ada sobekan kardus basah di lantai ruang kerja. Kardusnya sempat dibuka di sana."
     },
     {
       "id": "K2",
       "judul": "Meja ruang kerja",
+      "lambang": "meja",
       "teks": "Di meja ruang kerja ada cairan pembersih perhiasan dan buku tebal yang terbuka."
     },
     {
       "id": "K3",
       "judul": "Asbak teras",
+      "lambang": "asbak",
       "teks": "Puntung kretek masih berasap di asbak teras."
     },
     {
       "id": "K4",
       "judul": "Keranjang cucian",
+      "lambang": "keranjang_cucian",
       "teks": "Keranjang cucian sempat ditaruh di kamar Nenek, di samping lemari."
     },
     {
       "id": "K5",
       "judul": "Catatan Om Hendra",
+      "lambang": "catatan",
       "teks": "Catatan di saku Om Hendra: \"Cucian kotor Ibu, jangan lupa.\" Ia salah paham soal sesuatu."
     },
     {
       "id": "K6",
       "judul": "Toples di dapur",
+      "lambang": "toples_kosong",
       "teks": "Toples kosong di dapur wangi parfum melati."
     },
     {
       "id": "K7",
       "judul": "Bisik-bisik arisan",
+      "lambang": "bisik",
       "teks": "Ibu-ibu arisan berbisik: ada yang diam-diam menyiapkan kejutan untuk Nenek, dan orangnya berkacamata."
     },
     {
       "id": "K8",
       "judul": "Surat tagihan",
+      "lambang": "surat",
       "teks": "Surat tagihan koperasi atas nama Om Benny terselip di tas belanja."
     }
   ],

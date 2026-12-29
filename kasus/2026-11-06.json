@@ -23,13 +23,13 @@
     { "id": "A2", "teks": "Pak Tono tidak meninggalkan pos jaga selama listrik padam. Itu tugasnya." }
   ],
   "kartu": [
-    { "id": "K1", "judul": "Tutup toples", "teks": "Tutup toples kosong itu bau bawang merah." },
-    { "id": "K2", "judul": "Kamar Nenek", "teks": "Ada kipas lipat tertinggal di atas ranjang Nenek." },
-    { "id": "K3", "judul": "Ruang kerja", "teks": "Segelas kopi hitam masih hangat di meja ruang kerja." },
-    { "id": "K4", "judul": "Sarung", "teks": "Sarung itu terlipat rapi, dengan kacamata baca terselip di lipatannya." },
-    { "id": "K5", "judul": "Keranjang cucian", "teks": "Keranjang cucian dibawa orang yang tidak tinggal di rumah ini. Isinya kue untuk Nenek." },
-    { "id": "K6", "judul": "Pos jaga", "teks": "Di pos jaga ada kantong kresek berisi gorengan yang masih hangat." },
-    { "id": "K7", "judul": "Lantai dapur", "teks": "Ada jejak sandal jepit basah di lantai dapur." }
+    { "id": "K1", "judul": "Tutup toples", "lambang": "toples_kosong", "teks": "Tutup toples kosong itu bau bawang merah." },
+    { "id": "K2", "judul": "Kamar Nenek", "lambang": "kamar_nenek", "teks": "Ada kipas lipat tertinggal di atas ranjang Nenek." },
+    { "id": "K3", "judul": "Ruang kerja", "lambang": "ruang_kerja", "teks": "Segelas kopi hitam masih hangat di meja ruang kerja." },
+    { "id": "K4", "judul": "Sarung", "lambang": "sarung", "teks": "Sarung itu terlipat rapi, dengan kacamata baca terselip di lipatannya." },
+    { "id": "K5", "judul": "Keranjang cucian", "lambang": "keranjang_cucian", "teks": "Keranjang cucian dibawa orang yang tidak tinggal di rumah ini. Isinya kue untuk Nenek." },
+    { "id": "K6", "judul": "Pos jaga", "lambang": "pos_jaga", "teks": "Di pos jaga ada kantong kresek berisi gorengan yang masih hangat." },
+    { "id": "K7", "judul": "Lantai dapur", "lambang": "jejak", "teks": "Ada jejak sandal jepit basah di lantai dapur." }
   ],
   "solusi": {
     "pelaku": "sri",

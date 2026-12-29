@@ -24,10 +24,10 @@
     { "id": "A2", "teks": "Raka tidak menyentuh spidol. Takut tintanya kena kemeja putihnya." }
   ],
   "kartu": [
-    { "id": "K1", "judul": "Meja teras", "teks": "Di meja teras ada kuas kecil, gelas air keruh, dan bekas lensa kacamata yang dilap." },
-    { "id": "K2", "judul": "Kesaksian Mbok Sri", "teks": "Mbok Sri melihat Dimas main game di ruang tamu sepanjang sore." },
-    { "id": "K3", "judul": "Ruang kerja", "teks": "Gulungan selotip tergeletak di ruang kerja, di samping tripod HP." },
-    { "id": "K4", "judul": "Tutup cat air", "teks": "Tutup cat air dibuka dengan kuku panjang. Orang yang memegangnya perempuan." }
+    { "id": "K1", "judul": "Meja teras", "lambang": "meja", "teks": "Di meja teras ada kuas kecil, gelas air keruh, dan bekas lensa kacamata yang dilap." },
+    { "id": "K2", "judul": "Kesaksian Mbok Sri", "lambang": "sri", "teks": "Mbok Sri melihat Dimas main game di ruang tamu sepanjang sore." },
+    { "id": "K3", "judul": "Ruang kerja", "lambang": "ruang_kerja", "teks": "Gulungan selotip tergeletak di ruang kerja, di samping tripod HP." },
+    { "id": "K4", "judul": "Tutup cat air", "lambang": "cat_air", "teks": "Tutup cat air dibuka dengan kuku panjang. Orang yang memegangnya perempuan." }
   ],
   "solusi": {
     "pelaku": "sekar",

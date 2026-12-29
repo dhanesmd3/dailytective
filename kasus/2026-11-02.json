@@ -24,10 +24,10 @@
     { "id": "A2", "teks": "Mbok Sri tidak menyentuh tas belanja. Itu tas pasar Nenek, dan ia segan memakainya." }
   ],
   "kartu": [
-    { "id": "K1", "judul": "Lemari telepon", "teks": "Pintu lemari telepon wangi parfum mahal, menempel di gagangnya." },
-    { "id": "K2", "judul": "Kesaksian Pak Tono", "teks": "Pak Tono melihat Dimas mengantongi sesuatu ke dalam kantong kresek." },
-    { "id": "K3", "judul": "Kolong sofa", "teks": "Di kolong sofa berceceran remah keripik, masih renyah." },
-    { "id": "K4", "judul": "Rak buku", "teks": "Rak buku bersih bekas dilap. Kainnya bau bawang." }
+    { "id": "K1", "judul": "Lemari telepon", "lambang": "lemari_telepon", "teks": "Pintu lemari telepon wangi parfum mahal, menempel di gagangnya." },
+    { "id": "K2", "judul": "Kesaksian Pak Tono", "lambang": "tono", "teks": "Pak Tono melihat Dimas mengantongi sesuatu ke dalam kantong kresek." },
+    { "id": "K3", "judul": "Kolong sofa", "lambang": "kolong_sofa", "teks": "Di kolong sofa berceceran remah keripik, masih renyah." },
+    { "id": "K4", "judul": "Rak buku", "lambang": "rak_buku", "teks": "Rak buku bersih bekas dilap. Kainnya bau bawang." }
   ],
   "solusi": {
     "pelaku": "raka",

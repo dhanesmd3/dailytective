@@ -26,12 +26,12 @@
   ],
   "bukti_palsu": "A2",
   "kartu": [
-    { "id": "K1", "judul": "Bekas panci", "teks": "Ada bekas lingkaran panci di meja teras. Panci rendang didinginkan di sana sampai diambil Nenek." },
-    { "id": "K2", "judul": "Kesaksian Sekar", "teks": "Sekar melihat Tante Lia mengaduk teh manis di dapur sepanjang sore." },
-    { "id": "K3", "judul": "Kursi teras", "teks": "Sebuah kipas lipat tertinggal di kursi teras." },
-    { "id": "K4", "judul": "Tutup botol cuka", "teks": "Tutup botol cuka diputar ke arah yang aneh: pemegangnya kidal." },
-    { "id": "K5", "judul": "Ruang tamu", "teks": "Bungkus keripik pedas dan taburan cabai bubuk berserakan di ruang tamu." },
-    { "id": "K6", "judul": "Asbak", "teks": "Di ruang kerja, abu kretek di asbak bercampur sejumput garam yang tumpah." }
+    { "id": "K1", "judul": "Bekas panci", "lambang": "panci", "teks": "Ada bekas lingkaran panci di meja teras. Panci rendang didinginkan di sana sampai diambil Nenek." },
+    { "id": "K2", "judul": "Kesaksian Sekar", "lambang": "sekar", "teks": "Sekar melihat Tante Lia mengaduk teh manis di dapur sepanjang sore." },
+    { "id": "K3", "judul": "Kursi teras", "lambang": "kursi", "teks": "Sebuah kipas lipat tertinggal di kursi teras." },
+    { "id": "K4", "judul": "Tutup botol cuka", "lambang": "cuka", "teks": "Tutup botol cuka diputar ke arah yang aneh: pemegangnya kidal." },
+    { "id": "K5", "judul": "Ruang tamu", "lambang": "ruang_tamu", "teks": "Bungkus keripik pedas dan taburan cabai bubuk berserakan di ruang tamu." },
+    { "id": "K6", "judul": "Asbak", "lambang": "asbak", "teks": "Di ruang kerja, abu kretek di asbak bercampur sejumput garam yang tumpah." }
   ],
   "solusi": {
     "pelaku": "wati",

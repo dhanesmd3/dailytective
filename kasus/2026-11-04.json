@@ -53,36 +53,43 @@
     {
       "id": "K1",
       "judul": "Balik tirai",
+      "lambang": "balik_tirai",
       "teks": "Kain tirai ternoda lipstik merah bata, setinggi bahu orang dewasa."
     },
     {
       "id": "K2",
       "judul": "Kesaksian Pak Tono",
+      "lambang": "tono",
       "teks": "Pak Tono melihat orang yang memegang obeng tadi merokok kretek di teras."
     },
     {
       "id": "K3",
       "judul": "Rak buku",
+      "lambang": "rak_buku",
       "teks": "Buku di rak paling atas bergeser. Hanya orang setinggi 175 cm ke atas yang bisa meraihnya."
     },
     {
       "id": "K4",
       "judul": "Kolong sofa",
+      "lambang": "kolong_sofa",
       "teks": "Sebuah kipas lipat tertinggal di kolong sofa."
     },
     {
       "id": "K5",
       "judul": "Struk di lantai",
+      "lambang": "struk",
       "teks": "Ada struk ATM terjatuh. Pemegang kartu ATM datang dari luar rumah."
     },
     {
       "id": "K6",
       "judul": "Balik lukisan",
+      "lambang": "balik_lukisan",
       "teks": "Paku di balik lukisan disentuh orang yang tidak kidal."
     },
     {
       "id": "K7",
       "judul": "Jepit rambut",
+      "lambang": "jepit_rambut",
       "teks": "Jepit rambut di lantai masih mengait sehelai rambut. Pemegangnya tinggal di rumah ini."
     }
   ],

@@ -50,36 +50,43 @@
     {
       "id": "K1",
       "judul": "Kesaksian Om Hendra",
+      "lambang": "hendra",
       "teks": "Om Hendra mendengar pintu dibanting, lalu melihat orang yang membantingnya lewat sambil memeluk buku tebal."
     },
     {
       "id": "K2",
       "judul": "Ruang kerja",
+      "lambang": "ruang_kerja",
       "teks": "Di meja ruang kerja ada kotak kacamata yang terbuka."
     },
     {
       "id": "K3",
       "judul": "Bola plastik",
+      "lambang": "bola",
       "teks": "Bola Dimas tidak pernah keluar dari ruang tamu. Masih nyangkut di bawah kursi."
     },
     {
       "id": "K4",
       "judul": "Lantai dapur",
+      "lambang": "dapur",
       "teks": "Lantai dapur basah bekas dipel. Langkahnya lebar: yang mengepel lebih tinggi dari 170 cm."
     },
     {
       "id": "K5",
       "judul": "Gagang pel",
+      "lambang": "gagang_pel",
       "teks": "Ada senter tergantung di gagang pel."
     },
     {
       "id": "K6",
       "judul": "Daun di teras",
+      "lambang": "daun",
       "teks": "Daun kering di teras sudah tersapu rapi. Sapunya bersandar di pagar."
     },
     {
       "id": "K7",
       "judul": "Kesaksian Mbok Sri",
+      "lambang": "sri",
       "teks": "Mbok Sri bolak-balik dapur dan ruang tamu sepanjang sore. Tidak ada yang pecah di kedua ruangan itu."
     }
   ],
