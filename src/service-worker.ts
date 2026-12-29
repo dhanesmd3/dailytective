@@ -13,7 +13,7 @@ import { build, files, version } from '$service-worker';
 const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `dailytective-${version}`;
 /** Ilustrasi adegan tidak ikut di-cache saat install (±120 KB per kasus); dimuat saat kasusnya dibuka. */
-const ASET = [...build, ...files.filter((f) => !f.startsWith('/adegan/'))];
+const ASET = [...build, ...files.filter((f) => !f.startsWith('/adegan/') && f !== '/og.png')];
 
 sw.addEventListener('install', (event) => {
 	event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASET)).then(() => sw.skipWaiting()));
@@ -29,9 +29,9 @@ sw.addEventListener('activate', (event) => {
 });
 
 const HALAMAN_OFFLINE = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Dailytective</title></head>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#2B1D14;color:#F4E7C9;font-family:system-ui,sans-serif;text-align:center;padding:16px">
-<div><h1 style="font-family:Georgia,serif">Butuh koneksi untuk menyelidiki</h1><p>Sambungkan lagi ke internet, lalu muat ulang halaman ini.</p>
-<button onclick="location.reload()" style="font:inherit;padding:10px 18px;border-radius:8px;border:2px solid #1F1812;background:#E2A72E;cursor:pointer">Coba lagi</button></div></body></html>`;
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#4A2C19;color:#F8EDD3;font-family:'Shantell Sans','Comic Sans MS',system-ui,sans-serif;text-align:center;padding:16px">
+<div><h1 style="font-family:'Chelsea Market','Comic Sans MS',cursive;font-weight:400">Butuh koneksi untuk menyelidiki</h1><p>Sambungkan lagi ke internet, lalu muat ulang halaman ini.</p>
+<button onclick="location.reload()" style="font:inherit;padding:10px 18px;border-radius:12px 9px 13px 8px;border:3px solid #33241D;background:#ECAE30;color:#33241D;cursor:pointer">Coba lagi</button></div></body></html>`;
 
 sw.addEventListener('fetch', (event) => {
 	const req = event.request;
