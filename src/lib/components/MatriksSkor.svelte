@@ -76,21 +76,23 @@
 	td {
 		text-align: center;
 		padding: 5px 4px;
-		border-radius: 5px;
+		border-radius: 9px 6px 10px 5px / 6px 9px 5px 8px;
+		background: transparent var(--kertas);
+		background-blend-mode: multiply;
 		font-weight: 700;
 		position: relative;
 	}
 	td.legendaris {
-		background: var(--mustard);
+		background-color: var(--mustard);
 	}
 	td.ulung {
-		background: #e9c977;
+		background-color: #f0cf7c;
 	}
 	td.tekun {
-		background: #e6d5ae;
+		background-color: #f2dfb2;
 	}
 	td.beruntung {
-		background: #eadfca;
+		background-color: #f1e6cf;
 		color: var(--coklat-teks);
 	}
 	td.di {
@@ -99,9 +101,7 @@
 	}
 	.kamu {
 		display: block;
-		font-size: 10px;
+		font-size: 11px;
 		color: var(--merah-bata);
-		text-transform: uppercase;
-		letter-spacing: 0.4px;
 	}
 </style>
