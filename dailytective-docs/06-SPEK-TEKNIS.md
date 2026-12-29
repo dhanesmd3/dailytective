@@ -223,7 +223,7 @@ Panel admin berbasis web (P1) bisa dibuat belakangan untuk penulis yang tidak me
 - **Aksesibilitas keyboard:** semua benda yang bisa diklik di ruangan aktif bisa dijangkau dengan Tab, punya label ("Periksa jam dinding"), dan bisa ditampilkan sebagai daftar. Yang dirahasiakan adalah *isi* benda, bukan *keberadaannya*, jadi ini tidak membocorkan clue.
 
 ### PWA
-- Manifest: nama "Dailytective", ikon, warna tema `#2B1D14`, `display: standalone`
+- Manifest: nama "Dailytective", ikon, warna tema `#4A2C19`, `display: standalone`
 - Service worker: cache aset statis dan gambar ruangan. Data kasus dan aksi (periksa, tuduh) tetap butuh koneksi.
 - Saat offline: tampilkan pesan "Butuh koneksi untuk menyelidiki", dengan progres yang sudah ada tetap terlihat.
 
