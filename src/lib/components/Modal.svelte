@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import Ikon from './Ikon.svelte';
 
 	let {
 		judul,
@@ -52,9 +53,7 @@
 				<h2 id="judul-{uid}">{judul}</h2>
 				{#if tutup}
 					<button class="tutup" onclick={tutup} aria-label={labelTutup}>
-						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
-							><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg
-						>
+						<Ikon id="ui_silang" ukuran={26} />
 					</button>
 				{/if}
 			</div>
@@ -72,7 +71,7 @@
 	.latar {
 		position: fixed;
 		inset: 0;
-		background: rgba(20, 12, 8, 0.72);
+		background: rgba(24, 11, 4, 0.74);
 		display: grid;
 		place-items: center;
 		padding: 16px;
@@ -93,7 +92,8 @@
 		left: 0;
 		width: 160px;
 		height: 24px;
-		background: #e9cf96;
+		background: #ecd29a var(--sapuan);
+		background-blend-mode: multiply;
 		border: 3px solid var(--tinta);
 		border-bottom: none;
 		border-radius: 10px 10px 0 0;
@@ -103,16 +103,17 @@
 		flex-direction: column;
 		max-height: calc(100vh - 32px);
 		max-height: calc(100dvh - 32px);
-		background: var(--krem);
+		background: var(--krem) var(--kertas);
 		color: var(--tinta);
-		border: 3px solid var(--tinta);
-		border-radius: 12px;
-		box-shadow: 0 6px 0 var(--tinta);
+		border: var(--garis);
+		border-image: var(--bingkai);
+		border-radius: var(--sudut);
+		box-shadow: var(--bayangan);
 		position: relative;
 	}
 	.wadah.map .kotak {
-		background: #e9cf96;
-		border-radius: 4px 12px 12px 12px;
+		background-color: #ecd29a;
+		background-blend-mode: multiply;
 		max-height: calc(100vh - 54px);
 		max-height: calc(100dvh - 54px);
 	}
@@ -133,23 +134,27 @@
 		padding: 2px 24px 22px;
 	}
 	.kaki {
-		border-top: 2px dashed rgba(31, 24, 18, 0.35);
+		border-top: 2px dashed var(--garis-halus);
 		padding: 12px 24px 16px;
 	}
 	h2 {
-		font-size: 24px;
+		font-size: 27px;
 	}
 	.tutup {
 		flex-shrink: 0;
 		background: none;
-		border: 2px solid var(--tinta);
-		border-radius: 8px;
-		width: 36px;
-		height: 36px;
+		border: none;
+		border-radius: 50%;
+		width: 40px;
+		height: 40px;
+		margin: -4px -8px 0 0;
+		transition: transform 120ms;
 		display: grid;
 		place-items: center;
 		cursor: pointer;
-		color: var(--tinta);
+	}
+	.tutup:hover {
+		transform: rotate(8deg) scale(1.1);
 	}
 	@media (max-width: 640px) {
 		.kepala {
@@ -162,7 +167,7 @@
 			padding: 10px 16px 12px;
 		}
 		h2 {
-			font-size: 21px;
+			font-size: 24px;
 		}
 	}
 	@keyframes naik {

@@ -59,7 +59,11 @@
 	<circle cx="50" cy="50" r="47" fill={w.latar} />
 	<!-- Diperbesar sedikit supaya wajah mengisi lingkaran. -->
 	<image href={gambar} x="-9" y="-3" width="118" height="118" preserveAspectRatio="xMidYMid slice" clip-path="url(#klip-{uid})" />
-	<circle cx="50" cy="50" r="47" fill="none" stroke={T} stroke-width="3" />
+	<!-- dua lingkaran sedikit bergeser: tebal garisnya berubah-ubah seperti goresan tinta -->
+	<g fill="none" stroke="#33241D">
+		<ellipse cx="49.7" cy="49.8" rx="47" ry="47.2" stroke-width="2.6" />
+		<ellipse cx="50.5" cy="50.7" rx="47.2" ry="46.4" stroke-width="2.4" />
+	</g>
 </svg>
 {:else}
 <svg

@@ -1,30 +1,52 @@
-/* Token desain dari dokumen 05 (Art Direction). */
+/*
+	Token desain (dokumen 05). Semua permukaan memakai bahan yang sama dengan ilustrasinya: kertas cat air, sapuan warna,
+	dan garis tinta tidak rata. Gambarnya dibuat dari tools/ilustrasi/tekstur.mjs.
+*/
 :root {
-	--kayu-gelap: #2b1d14;
-	--kayu-garis: #2f2017;
-	--tinta: #1f1812;
-	--krem: #f4e7c9;
-	--krem-redup: #cdb89a;
-	--mustard: #e2a72e;
-	--merah-bata: #b23a2a;
-	--hijau-tua: #2e6b5e;
-	--hijau-sukses: #2e6b47;
-	--biru-malam: #3e5c8a;
-	--coklat-teks: #6b5643;
+	--kayu-gelap: #3a2113;
+	--kayu-garis: rgba(24, 11, 4, 0.55);
+	--tinta: #33241d;
+	--krem: #f8edd3;
+	--krem-redup: #e6d2ac;
+	--kertas-terang: #fffaf0;
+	--garis-halus: #cfb48a;
+	--mustard: #ecae30;
+	--merah: #c8392b;
+	--merah-bata: #ad2f20;
+	--hijau-tua: #2f7f6c;
+	--hijau-sukses: #2b6b45;
+	--biru-malam: #3f6ba6;
+	--coklat-teks: #5f422f;
 
-	--font-judul: 'Alfa Slab One', Georgia, serif;
-	--font-isi: 'Work Sans', system-ui, sans-serif;
+	--font-judul: 'Chelsea Market', 'Comic Sans MS', cursive;
+	--font-isi: 'Shantell Sans', 'Comic Sans MS', system-ui, sans-serif;
 
-	--garis: 2.5px solid var(--tinta);
-	--sudut: 10px;
-	--bayangan: 0 4px 0 var(--tinta);
-	--bayangan-kecil: 0 3px 0 var(--tinta);
+	/* Tekstur. "sapuan" dikalikan (multiply) dengan warna di bawahnya, jadi satu gambar cukup untuk semua warna. */
+	--kertas: url('./lib/assets/antarmuka/kertas.webp');
+	--sapuan: url('./lib/assets/antarmuka/sapuan.webp');
+	--batik: url('./lib/assets/antarmuka/batik.webp');
+	--taplak: url('./lib/assets/antarmuka/taplak.webp');
+	--meja: url('./lib/assets/antarmuka/meja.webp');
+
+	/* Garis tinta: border biasa + border-image tidak rata di atasnya. Selalu dipasang berpasangan. */
+	--garis: 3px solid var(--tinta);
+	--bingkai: url('./lib/assets/antarmuka/bingkai.svg') 30 / 20px / 2px stretch;
+	--bingkai-kecil: url('./lib/assets/antarmuka/bingkai-kecil.svg') 30 / 13px / 1px stretch;
+	--bingkai-krem: url('./lib/assets/antarmuka/bingkai-krem.svg') 30 / 13px / 1px stretch;
+	--sudut: 14px;
+	--sudut-kecil: 9px;
+	--bayangan: 0 6px 0 rgba(26, 12, 4, 0.55), 0 14px 26px rgba(26, 12, 4, 0.35);
+	--bayangan-kecil: 0 4px 0 rgba(26, 12, 4, 0.45);
+	/* Pinggiran cat yang mengumpul saat kering */
+	--tepi-basah: inset 0 0 12px rgba(70, 25, 10, 0.32);
 
 	color-scheme: dark;
 }
 
 * {
 	box-sizing: border-box;
+	scrollbar-width: thin;
+	scrollbar-color: #a9713f transparent;
 }
 
 html,
@@ -34,20 +56,26 @@ body {
 }
 
 body {
-	background-color: var(--kayu-gelap);
-	/* serat kayu: garis horizontal halus */
-	background-image: repeating-linear-gradient(
-		0deg,
-		var(--kayu-garis) 0 2px,
-		transparent 2px 9px,
-		var(--kayu-garis) 9px 10px,
-		transparent 10px 23px
-	);
+	background: var(--kayu-gelap) var(--meja) 50% 0 / 1120px;
 	color: var(--krem);
 	font-family: var(--font-isi);
 	font-size: 15px;
+	font-weight: 450;
 	line-height: 1.45;
+	/* font judul cuma punya satu ketebalan; jangan ditebalkan paksa */
+	font-synthesis-weight: none;
 	-webkit-font-smoothing: antialiased;
+}
+/* Cahaya lampu gantung di atas meja, pinggirnya meredup */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(90% 70% at 50% 0, rgba(255, 205, 120, 0.2), transparent 70%),
+		radial-gradient(120% 110% at 50% 35%, transparent 50%, rgba(20, 8, 2, 0.6));
 }
 
 h1,
@@ -78,78 +106,95 @@ a {
 	outline-offset: 2px;
 }
 
-/* Kartu karton */
+/* Lembar kertas cat air */
 .kartu {
-	background: var(--krem);
+	background: var(--krem) var(--kertas);
 	color: var(--tinta);
 	border: var(--garis);
+	border-image: var(--bingkai);
 	border-radius: var(--sudut);
 	box-shadow: var(--bayangan);
 }
 
-/* Tombol karton: bayangan padat, turun 2px saat ditekan */
+/* Tombol: sapuan cat dalam garis tinta, turun 2px saat ditekan */
 .tombol {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
 	font-family: var(--font-judul);
-	font-size: 15px;
-	letter-spacing: 0.8px;
-	text-transform: uppercase;
+	font-size: 16px;
+	letter-spacing: 0.5px;
 	text-decoration: none;
-	padding: 11px 20px;
+	padding: 10px 20px;
 	min-height: 44px;
 	border: var(--garis);
-	border-radius: 9px;
-	background: var(--mustard);
+	border-image: var(--bingkai-kecil);
+	border-radius: var(--sudut-kecil);
+	background: var(--mustard) var(--sapuan);
+	background-blend-mode: multiply;
 	color: var(--tinta);
-	box-shadow: var(--bayangan-kecil);
+	box-shadow: var(--tepi-basah), var(--bayangan-kecil);
 	cursor: pointer;
-	transition: transform 80ms, box-shadow 80ms;
+	transition: transform 120ms, box-shadow 80ms;
+}
+.tombol:hover:not(:disabled) {
+	transform: rotate(-1deg);
 }
 .tombol:active:not(:disabled) {
 	transform: translateY(2px);
-	box-shadow: 0 1px 0 var(--tinta);
+	box-shadow: var(--tepi-basah), 0 2px 0 rgba(26, 12, 4, 0.45);
 }
 .tombol:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
 }
 .tombol.merah {
-	background: var(--merah-bata);
-	color: var(--krem);
+	background-color: var(--merah);
+	color: var(--kertas-terang);
 }
 .tombol.krem {
-	background: var(--krem);
+	background: var(--kertas-terang) var(--kertas);
+	background-blend-mode: multiply;
 }
 .tombol.kecil {
-	font-size: 13px;
-	padding: 7px 12px;
+	font-size: 14px;
+	padding: 6px 12px;
 	min-height: 36px;
 }
 
-/* Tombol teks sekunder di latar gelap */
+/* Tombol teks sekunder: garis kapur di atas kayu, atau garis tinta (.gelap) di atas kertas */
 .tombol-teks {
-	background: none;
-	border: 2px solid var(--krem-redup);
-	border-radius: 999px;
+	background: rgba(30, 14, 6, 0.42);
+	border: 3px solid var(--krem-redup);
+	border-image: var(--bingkai-krem);
+	border-radius: var(--sudut-kecil);
 	color: var(--krem);
-	padding: 6px 14px;
-	font-weight: 600;
+	padding: 5px 13px;
+	font-weight: 650;
 	font-size: 13px;
 	cursor: pointer;
 	min-height: 36px;
+	transition: transform 120ms;
 }
-.tombol-teks:hover {
-	border-color: var(--mustard);
+.tombol-teks:hover:not(:disabled) {
+	transform: rotate(-1deg);
+	color: var(--mustard);
+}
+.tombol-teks.gelap {
+	background: none;
+	border-color: var(--tinta);
+	border-image: var(--bingkai-kecil);
+	color: var(--tinta);
+}
+.tombol-teks.gelap:hover:not(:disabled) {
+	color: var(--merah-bata);
 }
 
 .label {
 	font-family: var(--font-judul);
-	font-size: 13px;
-	letter-spacing: 1px;
-	text-transform: uppercase;
+	font-size: 15px;
+	letter-spacing: 0.4px;
 }
 
 .redup {
@@ -168,16 +213,18 @@ a {
 	border: 0;
 }
 
-/* Stempel tinta */
+/* Stempel tinta: bagian dalamnya tidak rata seperti cap yang kurang ditekan */
 .stempel {
 	display: inline-block;
 	font-family: var(--font-judul);
 	text-transform: uppercase;
-	letter-spacing: 2px;
+	letter-spacing: 1.5px;
 	border: 4px solid currentColor;
-	border-radius: 6px;
+	border-radius: 14px 9px 16px 8px / 9px 15px 8px 14px;
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
 	padding: 6px 16px;
-	transform: rotate(-8deg);
+	transform: rotate(-6deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -197,18 +244,36 @@ html[data-kurangi-animasi] *::after {
 	transition-duration: 1ms !important;
 }
 
-/* Kontras tinggi: teks sekunder lebih terang, latar lebih gelap, garis lebih tebal */
+/* Kontras tinggi: teks sekunder lebih terang, latar lebih gelap, garis lebih tebal, tanpa tekstur */
 html[data-kontras-tinggi] {
-	--kayu-gelap: #140d08;
-	--kayu-garis: #140d08;
-	--krem-redup: #f1e3c6;
-	--coklat-teks: #3d2f22;
+	--kayu-gelap: #1d0f07;
+	--kayu-garis: #1d0f07;
+	--tinta: #1a100b;
+	--krem: #fff8e6;
+	--krem-redup: #fbeccb;
+	--garis-halus: #6b4c36;
+	--merah: #a32518;
+	--merah-bata: #8a2013;
+	--biru-malam: #274a7c;
+	--coklat-teks: #3d2a1c;
 	--garis: 3.5px solid var(--tinta);
+	/* Tekstur dilepas dan garisnya lurus, supaya tulisan tidak pernah bersaing dengan gambar. */
+	--kertas: none;
+	--sapuan: none;
+	--batik: none;
+	--meja: none;
+	--bingkai: none;
+	--bingkai-kecil: none;
+	--bingkai-krem: none;
+	--tepi-basah: 0 0 0 0 transparent;
 }
 html[data-kontras-tinggi] a {
 	text-decoration-thickness: 2px;
 }
-html[data-kontras-tinggi] .tombol-teks {
+html[data-kontras-tinggi] body::before {
+	display: none;
+}
+html[data-kontras-tinggi] .tombol-teks:not(.gelap) {
 	border-width: 3px;
 	border-color: var(--krem);
 }
