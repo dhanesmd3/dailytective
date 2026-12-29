@@ -86,10 +86,11 @@
 		gap: 14px;
 		align-items: center;
 		justify-content: space-between;
-		border: 2px solid var(--tinta);
-		border-radius: 10px;
+		background: var(--kertas-terang);
+		border: var(--garis);
+		border-image: var(--bingkai-kecil);
+		border-radius: var(--sudut-kecil);
 		padding: 10px 12px;
-		background: #fff8e6;
 	}
 	li.bahasa {
 		flex-wrap: wrap;
@@ -101,7 +102,7 @@
 	.pilih-bahasa {
 		display: inline-flex;
 		border: 2.5px solid var(--tinta);
-		border-radius: 999px;
+		border-radius: 14px 10px 15px 9px / 10px 14px 9px 15px;
 		overflow: hidden;
 	}
 	.pilih-bahasa button {
@@ -121,9 +122,10 @@
 		flex-shrink: 0;
 		width: 56px;
 		height: 32px;
-		border-radius: 999px;
+		border-radius: 17px 15px 18px 14px / 15px 18px 14px 17px;
 		border: 2.5px solid var(--tinta);
-		background: #d8cfc0;
+		background: #d9ccb4 var(--sapuan);
+		background-blend-mode: multiply;
 		position: relative;
 		cursor: pointer;
 	}
@@ -133,13 +135,13 @@
 		left: 3px;
 		width: 21px;
 		height: 21px;
-		border-radius: 50%;
-		background: var(--krem);
+		border-radius: 52% 48% 50% 50% / 48% 52% 49% 51%;
+		background: var(--kertas-terang);
 		border: 2px solid var(--tinta);
 		transition: transform 120ms;
 	}
 	.saklar[aria-checked='true'] {
-		background: var(--hijau-sukses);
+		background-color: #4d9a5c;
 	}
 	.saklar[aria-checked='true'] span {
 		transform: translateX(24px);

@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { pakaiT, type KunciTeks } from '$lib/i18n';
 	import Ikon from './Ikon.svelte';
+	import Lambang from './Lambang.svelte';
 	import MatriksSkor from './MatriksSkor.svelte';
 	import Modal from './Modal.svelte';
 	import Potret from './Potret.svelte';
+	import TeksTanda from './TeksTanda.svelte';
 
 	let { selesai }: { selesai: () => void } = $props();
 	const t = pakaiT();
@@ -33,7 +35,7 @@
 							<th><Potret id={o} ukuran={30} /></th>
 							{#each BARANG as b, j (b)}
 								{@const v = contoh(i, j)}
-								<td class:x={v === 'x'} class:v={v === 'v'}>{v === 'v' ? '●' : v === 'x' ? '✗' : ''}</td>
+								<td class:x={v === 'x'} class:v={v === 'v'}>{#if v}<Ikon id={v === 'x' ? 'ui_silang' : 'ui_bulat'} ukuran={28} />{/if}</td>
 							{/each}
 						</tr>
 					{/each}
@@ -41,8 +43,8 @@
 			</table>
 		{:else if langkah === 2}
 			<div class="dua-kartu">
-				<div class="punggung"><span>🔎</span><strong>{t('ob.demo.kartu')}</strong></div>
-				<span class="panah">→</span>
+				<div class="punggung"><Lambang id="tono" ukuran={66} /><strong>{t('ob.demo.kartu')}</strong></div>
+				<Ikon id="ui_panah" ukuran={38} />
 				<div class="muka"><strong>{t('ob.demo.kartu')}</strong><p>{t('ob.demo.kartu_isi')}</p></div>
 			</div>
 		{:else}
@@ -59,7 +61,7 @@
 	</div>
 	<p class="nomor">{t('ob.langkah', { n: langkah + 1, m: JUMLAH })}</p>
 	<h3>{judul}</h3>
-	<p class="isi">{isi}</p>
+	<p class="isi"><TeksTanda teks={isi} /></p>
 
 	{#snippet kaki()}
 		<div class="aksi">
@@ -85,7 +87,8 @@
 	.gambar {
 		width: 100%;
 		border: var(--garis);
-		border-radius: 8px;
+		border-image: var(--bingkai);
+		border-radius: var(--sudut);
 		overflow: hidden;
 		line-height: 0;
 	}
@@ -99,19 +102,17 @@
 	.mini td {
 		width: 40px;
 		height: 40px;
-		text-align: center;
-		font-weight: 700;
-		font-size: 18px;
-		border: 1px solid #c9b48f;
-		background: #fbf3df;
+		border: 1px solid var(--garis-halus);
+		background: rgba(255, 253, 246, 0.8);
+	}
+	.mini td :global(img) {
+		margin: auto;
 	}
 	.mini td.x {
-		color: var(--merah-bata);
-		background: #f1e2c8;
+		background: rgba(200, 57, 43, 0.12);
 	}
 	.mini td.v {
-		color: var(--hijau-sukses);
-		background: #d9ead3;
+		background: rgba(77, 154, 92, 0.32);
 	}
 	.mini th {
 		padding: 2px 6px;
@@ -124,9 +125,10 @@
 	.punggung,
 	.muka {
 		width: 170px;
-		min-height: 110px;
+		min-height: 132px;
 		border: var(--garis);
-		border-radius: 9px;
+		border-image: var(--bingkai);
+		border-radius: var(--sudut);
 		padding: 10px;
 		box-shadow: var(--bayangan-kecil);
 		display: grid;
@@ -135,18 +137,19 @@
 		font-size: 13px;
 	}
 	.punggung {
-		background: var(--biru-malam);
-		color: var(--krem);
+		background:
+			radial-gradient(62% 58% at 50% 70%, var(--biru-malam) 45%, transparent),
+			var(--batik) 50% 50% / 48px,
+			var(--sapuan),
+			var(--biru-malam);
+		background-blend-mode: normal, soft-light, multiply;
+		color: var(--kertas-terang);
 		justify-items: center;
 		text-align: center;
 	}
 	.muka {
-		background: #fffaf0;
+		background: var(--kertas-terang);
 		align-content: start;
-	}
-	.panah {
-		font-size: 22px;
-		font-weight: 700;
 	}
 	.tuduh {
 		width: 100%;
@@ -176,14 +179,12 @@
 		border-radius: 999px;
 	}
 	.nomor {
-		font-size: 12px;
+		font-size: 13px;
 		font-weight: 700;
 		color: var(--coklat-teks);
-		text-transform: uppercase;
-		letter-spacing: 1px;
 	}
 	h3 {
-		font-size: 20px;
+		font-size: 23px;
 		margin: 4px 0 8px;
 	}
 	.isi {

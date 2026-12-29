@@ -65,7 +65,7 @@
 		<h2 id="judul-tuduh">{t('tuduh.judul')}</h2>
 		<span class="sisa">
 			{#each Array.from({ length: kasus.maks_tuduhan }, (_, i) => i) as i (i)}
-				<span class="bulat" class:terpakai={i < tuduhan.length} aria-hidden="true"></span>
+				<span class="jatah" class:terpakai={i < tuduhan.length}><Ikon id="ui_tuduh" ukuran={26} /></span>
 			{/each}
 			<span>{t('tuduh.sisa_dari', { sisa, maks: kasus.maks_tuduhan })}</span>
 		</span>
@@ -79,7 +79,7 @@
 					<button class="pilih" class:aktif={pilih[b] === o.id} aria-pressed={pilih[b] === o.id} onclick={() => pilihOpsi(b, o.id)}>
 						{#if b === 'siapa'}
 							<Potret id={o.id} ukuran={36} />
-						{:else if b === 'pakai' || b === 'dimana'}
+						{:else if b !== 'palsu'}
 							<Ikon id={o.id} ukuran={30} />
 						{/if}
 						<span>{o.nama}</span>
@@ -132,7 +132,7 @@
 		gap: 8px;
 	}
 	h2 {
-		font-size: 18px;
+		font-size: 21px;
 	}
 	.sisa {
 		display: inline-flex;
@@ -141,15 +141,10 @@
 		font-size: 12px;
 		font-weight: 700;
 	}
-	.bulat {
-		width: 12px;
-		height: 12px;
-		border-radius: 50%;
-		background: var(--merah-bata);
-		border: 2px solid var(--tinta);
-	}
-	.bulat.terpakai {
-		background: transparent;
+	/* tangan menunjuk = kesempatan menuduh; yang sudah dipakai memudar */
+	.jatah.terpakai {
+		filter: grayscale(1);
+		opacity: 0.35;
 	}
 	fieldset {
 		border: none;
@@ -171,9 +166,9 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		background: #fbf3df;
-		border: 2px solid #c9b48f;
-		border-radius: 8px;
+		background: rgba(255, 253, 246, 0.8);
+		border: 2px solid var(--garis-halus);
+		border-radius: 12px 9px 13px 8px / 9px 13px 8px 12px;
 		padding: 4px 9px;
 		font-size: 13px;
 		font-weight: 600;
@@ -185,9 +180,11 @@
 		padding: 3px 9px 3px 3px;
 	}
 	.pilih.aktif {
-		background: var(--mustard);
+		background: var(--mustard) var(--sapuan);
+		background-blend-mode: multiply;
 		border-color: var(--tinta);
-		box-shadow: 0 2px 0 var(--tinta);
+		box-shadow: var(--tepi-basah), 0 2px 0 var(--tinta);
+		transform: rotate(-1deg);
 	}
 	.kirim {
 		display: flex;
@@ -195,10 +192,6 @@
 		align-items: center;
 		gap: 8px;
 		margin-top: 2px;
-	}
-	.tombol-teks.gelap {
-		color: var(--tinta);
-		border-color: var(--coklat-teks);
 	}
 	.catatan {
 		font-size: 12px;
@@ -210,7 +203,7 @@
 		font-weight: 700;
 	}
 	.riwayat {
-		border-top: 2px dashed #c9b48f;
+		border-top: 2px dashed var(--garis-halus);
 		padding-top: 8px;
 	}
 	.riwayat h3 {

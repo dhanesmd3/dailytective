@@ -75,6 +75,8 @@ export interface ClueAwal {
 export interface KartuClue {
 	id: string;
 	judul: string;
+	/** Gambar di punggung kartu: id ikon atau tokoh. Terlihat sebelum dibuka, jadi harus cocok dengan judul, bukan isinya. */
+	lambang?: string;
 	teks: string;
 }
 

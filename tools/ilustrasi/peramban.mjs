@@ -57,12 +57,14 @@ function buka(html, argumen) {
 }
 
 /** SVG → PNG (Buffer). */
-export const potret = (svg, lebar, tinggi, { transparan = false } = {}) =>
+export const potret = (svg, lebar, tinggi, { transparan = false, tunggu = 0 } = {}) =>
 	giliran(async () => {
 		const png = join(kerja, `${nomor}.png`);
 		await buka(`<body style="margin:0;${transparan ? 'background:transparent' : ''}">${svg}`, [
 			`--window-size=${lebar},${tinggi}`,
 			`--screenshot=${png}`,
+			// Memberi waktu font dari internet selesai dimuat.
+			...(tunggu ? [`--virtual-time-budget=${tunggu}`] : []),
 			...(transparan ? ['--default-background-color=00000000'] : [])
 		]);
 		return readFileSync(png);

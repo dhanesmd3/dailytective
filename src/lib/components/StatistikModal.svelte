@@ -44,13 +44,14 @@
 	}
 	.angka div {
 		text-align: center;
-		background: #fff8e6;
-		border: 2px solid var(--tinta);
-		border-radius: 8px;
+		background: var(--kertas-terang);
+		border: var(--garis);
+		border-image: var(--bingkai-kecil);
+		border-radius: var(--sudut-kecil);
 		padding: 6px 4px;
 	}
 	dt {
-		font-size: 11px;
+		font-size: 12px;
 		font-weight: 700;
 		color: var(--coklat-teks);
 	}
@@ -81,18 +82,19 @@
 		font-size: 13px;
 	}
 	.batang {
-		background: var(--hijau-sukses);
+		background: #2f7043 var(--sapuan);
+		background-blend-mode: multiply;
 		color: var(--krem);
 		font-weight: 700;
 		font-size: 13px;
 		text-align: right;
 		padding: 2px 8px;
 		border: 2px solid var(--tinta);
-		border-radius: 6px;
+		border-radius: 5px 11px 8px 6px / 7px 9px 12px 5px;
 		min-width: 28px;
 	}
 	.batang.gagal {
-		background: var(--merah-bata);
+		background-color: var(--merah);
 	}
 	.catatan {
 		font-size: 13px;

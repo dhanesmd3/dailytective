@@ -1,8 +1,8 @@
-<!-- Footer halaman beranda & halaman statis: tepi papan kotak-kotak, merek, tautan, dan Si Belang. -->
+<!-- Footer halaman beranda & halaman statis: taplak kotak-kotak, merek, tautan, dan Si Belang. -->
 <script lang="ts">
 	import { pakaiT } from '$lib/i18n';
+	import belang from '$lib/assets/antarmuka/belang.webp?url';
 	import Logo from './Logo.svelte';
-	import Belang from './ruang/Belang.svelte';
 
 	const t = pakaiT();
 	const tahun = new Date().getFullYear();
@@ -30,9 +30,7 @@
 			<a href="/privasi">{t('nav.privasi')}</a>
 		</nav>
 
-		<svg class="kucing" viewBox="-60 -68 112 82" width="112" height="82" aria-hidden="true"
-			><Belang x={0} y={0} s={0.9} hidup /></svg
-		>
+		<img class="kucing" src={belang} width="160" height="120" alt="" loading="lazy" />
 	</div>
 	<p class="hak">{t('kaki.hak', { tahun })}</p>
 </footer>
@@ -41,15 +39,14 @@
 	/* kertas krem seperti kartu di dalam game, kontras dengan latar kayu gelap */
 	.kaki {
 		margin-top: 48px;
-		background-color: var(--krem);
-		background-image: repeating-linear-gradient(0deg, rgba(107, 86, 67, 0.07) 0 1px, transparent 1px 7px);
+		background: var(--krem) var(--kertas);
 		color: var(--tinta);
 		border-top: 3px solid var(--tinta);
 	}
-	/* tepi papan permainan, sama dengan bingkai kotak-kotak di beranda */
+	/* taplak Nenek, sama dengan alas papan di beranda */
 	.pita {
-		height: 14px;
-		background: repeating-conic-gradient(var(--mustard) 0 25%, var(--tinta) 0 50%) 0 0 / 14px 14px;
+		height: 26px;
+		background: #d8452f var(--taplak) 0 0 / 52px;
 		border-bottom: 3px solid var(--tinta);
 	}
 	.dalam {
@@ -64,6 +61,7 @@
 	/* Si Belang di pojok, duduk di garis bawah baris */
 	.kucing {
 		align-self: end;
+		margin-bottom: -26px;
 	}
 	@media (max-width: 760px) {
 		.dalam {
@@ -86,9 +84,10 @@
 		text-decoration: none;
 		justify-self: start;
 	}
-	/* versi logo untuk latar terang */
-	.logo :global(.logo) {
+	/* di atas kertas, huruf tinta polos lebih jelas daripada huruf bergaris */
+	.logo :global(.nama) {
 		color: var(--tinta);
+		text-shadow: none;
 	}
 	.logo :global(.aksen) {
 		color: var(--merah-bata);
@@ -103,9 +102,7 @@
 		font-size: 14px;
 	}
 	h2 {
-		font-size: 13px;
-		letter-spacing: 1.5px;
-		text-transform: uppercase;
+		font-size: 17px;
 		color: var(--merah-bata);
 		margin-bottom: 2px;
 	}
@@ -125,7 +122,7 @@
 		max-width: 1040px;
 		margin: 0 auto;
 		padding: 12px 20px 22px;
-		border-top: 1.5px dashed rgba(107, 86, 67, 0.5);
+		border-top: 2px dashed var(--garis-halus);
 		font-size: 12px;
 		color: var(--coklat-teks);
 	}

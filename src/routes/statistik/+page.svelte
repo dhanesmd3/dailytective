@@ -41,9 +41,10 @@
 		margin: 0;
 	}
 	dl div {
-		background: #fff8e6;
-		border: 2px solid var(--tinta);
-		border-radius: 10px;
+		background: var(--kertas-terang);
+		border: var(--garis);
+		border-image: var(--bingkai-kecil);
+		border-radius: var(--sudut-kecil);
 		padding: 10px;
 		text-align: center;
 	}
@@ -68,15 +69,16 @@
 		gap: 10px;
 	}
 	.isi {
-		background: var(--hijau-sukses);
+		background: #2f7043 var(--sapuan);
+		background-blend-mode: multiply;
 		color: var(--krem);
 		border: 2px solid var(--tinta);
-		border-radius: 6px;
+		border-radius: 5px 11px 8px 6px / 7px 9px 12px 5px;
 		padding: 2px 8px;
 		text-align: right;
 		font-weight: 700;
 	}
 	.isi.gagal {
-		background: var(--merah-bata);
+		background-color: var(--merah);
 	}
 </style>

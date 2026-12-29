@@ -38,16 +38,24 @@
 		text-decoration: none;
 	}
 	article {
-		padding: 24px 26px;
+		padding: 26px 30px;
 	}
 	h1 {
-		font-size: 30px;
+		font-size: 34px;
 		margin-bottom: 14px;
 	}
 	article :global(h2) {
-		font-size: 19px;
+		font-size: 22px;
 		margin: 20px 0 8px;
 		color: var(--merah-bata);
+	}
+	@media (max-width: 640px) {
+		article {
+			padding: 18px 16px;
+		}
+		h1 {
+			font-size: 28px;
+		}
 	}
 	article :global(p),
 	article :global(li) {

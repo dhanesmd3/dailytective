@@ -53,8 +53,8 @@ export interface KasusPublik {
 	adegan: Adegan;
 	cerita: string;
 	clue_awal: { id: string; teks: string }[];
-	/** Kartu tertutup: judul saja. Isinya dikirim satu per satu saat dibuka. */
-	kartu: { id: string; judul: string }[];
+	/** Kartu tertutup: judul dan lambangnya saja. Isinya dikirim satu per satu saat dibuka. */
+	kartu: { id: string; judul: string; lambang?: string }[];
 	/** Hari bukti palsu: satu clue awal ditanam pelaku. */
 	ada_palsu: boolean;
 	pilihan: PilihanTampil;
@@ -79,7 +79,7 @@ export function kasusPublik(kasus: KasusFile, dunia: DataDunia): KasusPublik {
 		adegan: kasus.adegan,
 		cerita: kasus.cerita,
 		clue_awal: kasus.clue_awal.map((c) => ({ id: c.id, teks: c.teks })),
-		kartu: kasus.kartu.map((k) => ({ id: k.id, judul: k.judul })),
+		kartu: kasus.kartu.map((k) => ({ id: k.id, judul: k.judul, lambang: k.lambang })),
 		ada_palsu: !!kasus.bukti_palsu,
 		pilihan: {
 			siapa: kasus.pilihan.siapa.map((id) => {

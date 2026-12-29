@@ -145,7 +145,7 @@
 								{:else if b === 'pakai' || b === 'dimana'}
 									<span class="lingkar"><Ikon id={id ?? ''} ukuran={58} /></span>
 								{:else}
-									<span class="lingkar tanya">{b === 'palsu' ? '!' : '?'}</span>
+									<span class="lingkar tanya"><Ikon id={b === 'palsu' ? 'ui_palsu' : (id ?? '')} ukuran={60} /></span>
 								{/if}
 								<span class="label">{b === 'siapa' ? t('hasil.pelaku') : labelKategori(t, b)}</span>
 								<strong>{nama(b, id)}</strong>
@@ -225,15 +225,7 @@
 					<div><dt>{t('hasil.waktu')}</dt><dd>{formatDurasi(akhir.durasi_detik)}</dd></div>
 				</dl>
 				<div class="streak">
-					<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-						<path
-							d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8.6 11 5 12 2z"
-							fill={statistik.streak ? '#E2A72E' : 'none'}
-							stroke="#1F1812"
-							stroke-width="2"
-							stroke-linejoin="round"
-						/>
-					</svg>
+					<span class="api" class:padam={!statistik.streak}><Ikon id="ui_api" ukuran={46} /></span>
 					<div>
 						<strong>{statistik.streak}</strong> {t('hasil.berturut')}
 						<span class="redup-krem">{t('hasil.terpanjang', { n: statistik.streak_terpanjang })}</span>
@@ -315,11 +307,11 @@
 		padding: 16px 18px;
 	}
 	.kartu h2 {
-		font-size: 19px;
+		font-size: 22px;
 		margin-bottom: 10px;
 	}
 	.kartu h3 {
-		font-size: 15px;
+		font-size: 17px;
 		margin: 14px 0 6px;
 	}
 	.status {
@@ -327,16 +319,16 @@
 		align-items: center;
 		gap: 22px;
 		padding: 4px;
-		color: #ff8e7a;
+		color: #ff9a84;
 		flex-wrap: wrap;
 	}
 	.status.menang {
-		color: #7fd19b;
+		color: #9be0ac;
 	}
 	.status .stempel {
 		font-size: 28px;
 		animation: hentak 600ms cubic-bezier(0.3, 1.6, 0.5, 1);
-		background: rgba(244, 231, 201, 0.06);
+		background: rgba(30, 14, 6, 0.4);
 	}
 	.gelar {
 		font-family: var(--font-judul);
@@ -354,7 +346,7 @@
 		color: var(--tinta);
 		background: var(--mustard);
 		border: 2px solid var(--tinta);
-		border-radius: 999px;
+		border-radius: 12px 9px 13px 8px / 9px 12px 8px 13px;
 		padding: 2px 10px;
 	}
 	.gagal {
@@ -416,20 +408,19 @@
 		height: 88px;
 		display: grid;
 		place-items: center;
-		background: #fff8e6;
+		background: var(--kertas-terang) var(--kertas);
+		background-blend-mode: multiply;
 		border: 3px solid var(--tinta);
-		border-radius: 50%;
+		border-radius: 49% 51% 48% 52% / 52% 48% 51% 49%;
 	}
 	.tanya {
-		font-family: var(--font-judul);
-		font-size: 40px;
-		background: var(--mustard);
+		background-color: #f3cf73;
 	}
 	.palsu {
 		margin-top: 12px;
 		background: rgba(178, 58, 42, 0.12);
 		border: 2px dashed var(--merah-bata);
-		border-radius: 8px;
+		border-radius: 12px 8px 14px 9px / 9px 13px 8px 12px;
 		padding: 8px 10px;
 		font-size: 14px;
 	}
@@ -438,9 +429,10 @@
 		gap: 12px;
 		align-items: center;
 		margin: 14px 0 0;
-		background: #fff8e6;
-		border: 2px solid var(--tinta);
-		border-radius: 10px;
+		background: var(--kertas-terang);
+		border: var(--garis);
+		border-image: var(--bingkai-kecil);
+		border-radius: var(--sudut-kecil);
 		padding: 10px 12px;
 		font-style: italic;
 		font-weight: 500;
@@ -463,9 +455,10 @@
 	.chip {
 		font-size: 12px;
 		font-weight: 700;
-		background: var(--mustard);
+		background: var(--mustard) var(--sapuan);
+		background-blend-mode: multiply;
 		border: 2px solid var(--tinta);
-		border-radius: 999px;
+		border-radius: 11px 8px 12px 7px / 8px 11px 7px 12px;
 		padding: 1px 9px;
 	}
 	.chip.belum {
@@ -485,14 +478,14 @@
 	.tabel-grid td {
 		text-align: left;
 		padding: 5px 8px;
-		border-bottom: 1px solid #d9c4a0;
+		border-bottom: 1px solid var(--garis-halus);
 	}
 	.tabel-grid thead th {
 		font-size: 12px;
 		color: var(--coklat-teks);
 	}
 	.tabel-grid tr.pelaku {
-		background: rgba(226, 167, 46, 0.3);
+		background: rgba(236, 174, 48, 0.35);
 		font-weight: 700;
 	}
 	.orang {
@@ -529,9 +522,10 @@
 		margin: 0 0 12px;
 	}
 	dl div {
-		background: #fff8e6;
-		border: 2px solid var(--tinta);
-		border-radius: 8px;
+		background: var(--kertas-terang);
+		border: var(--garis);
+		border-image: var(--bingkai-kecil);
+		border-radius: var(--sudut-kecil);
 		text-align: center;
 		padding: 6px;
 	}
@@ -555,6 +549,10 @@
 		gap: 10px;
 		margin-bottom: 12px;
 	}
+	.api.padam {
+		filter: grayscale(1);
+		opacity: 0.5;
+	}
 	.streak strong {
 		font-family: var(--font-judul);
 		font-size: 22px;
@@ -565,9 +563,9 @@
 		color: var(--coklat-teks);
 	}
 	pre {
-		background: #fff8e6;
+		background: var(--kertas-terang);
 		border: 2px dashed var(--tinta);
-		border-radius: 8px;
+		border-radius: 12px 8px 14px 9px / 9px 13px 8px 12px;
 		padding: 10px 12px;
 		font-family: var(--font-isi);
 		font-size: 14px;

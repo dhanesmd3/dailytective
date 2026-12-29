@@ -162,7 +162,7 @@
 
 <div class="halaman">
 	<header>
-		<a href="/{q}" class="beranda" aria-label={t('umum.beranda_aria')}><Logo ukuran={22} /></a>
+		<a href="/{q}" class="beranda" aria-label={t('umum.beranda_aria')}><Logo ukuran={25} /></a>
 		<div class="meta">
 			<span class="nomor">{t('umum.kasus_no', { id: kasus.id })}</span>
 			<strong class="judul">{kasus.judul}</strong>
@@ -273,7 +273,7 @@
 		gap: 18px;
 		flex-wrap: wrap;
 		padding-bottom: 12px;
-		border-bottom: 2px solid var(--kayu-garis);
+		border-bottom: 3px solid var(--kayu-garis);
 		margin-bottom: 14px;
 	}
 	.beranda {
@@ -291,19 +291,21 @@
 	.nomor {
 		font-family: var(--font-judul);
 		color: var(--mustard);
-		letter-spacing: 0.5px;
+		font-size: 16px;
 	}
 	.judul {
 		font-family: var(--font-judul);
 		font-weight: 400;
-		font-size: 17px;
+		font-size: 21px;
+		line-height: 1.15;
+		text-shadow: 0 2px 0 rgba(20, 8, 2, 0.55);
 	}
 	.percobaan {
 		font-size: 12px;
 		font-weight: 700;
 		color: var(--tinta);
 		background: var(--mustard);
-		border-radius: 999px;
+		border-radius: 11px 8px 12px 7px / 8px 11px 7px 12px;
 		padding: 2px 9px;
 	}
 	nav {
@@ -317,13 +319,13 @@
 		font-weight: 700;
 		background: var(--biru-malam);
 		border: 2px solid var(--krem-redup);
-		border-radius: 6px;
+		border-radius: 9px 6px 10px 5px / 6px 9px 5px 10px;
 		padding: 3px 8px;
 	}
 	.bagian-hasil {
 		margin-bottom: 22px;
 		padding-bottom: 22px;
-		border-bottom: 2px dashed var(--kayu-garis);
+		border-bottom: 3px dashed var(--kayu-garis);
 	}
 
 	/* Papan: desktop dua kolom (kanan menempel saat di-scroll), HP satu kolom berurutan. */
@@ -359,7 +361,9 @@
 		/* grid Minggu + form bisa lebih tinggi dari layar: gulir di dalam kolom kanan */
 		max-height: calc(100vh - 24px);
 		overflow-y: auto;
-		padding-bottom: 6px;
+		/* ruang untuk bayangan dan garis tinta yang keluar sedikit dari kotaknya */
+		padding: 3px 4px 10px;
+		margin-inline: -4px;
 	}
 	.grid-kartu {
 		padding: 14px 16px 16px;
@@ -367,7 +371,7 @@
 		gap: 8px;
 	}
 	.grid-kartu h2 {
-		font-size: 18px;
+		font-size: 21px;
 	}
 	.buka-lembar,
 	.tirai,
@@ -410,7 +414,7 @@
 		.jumlah {
 			background: var(--tinta);
 			color: var(--krem);
-			border-radius: 999px;
+			border-radius: 9px 7px 10px 6px / 7px 9px 6px 10px;
 			padding: 0 7px;
 			font-size: 12px;
 		}
@@ -419,7 +423,7 @@
 			position: fixed;
 			inset: 0;
 			z-index: 39;
-			background: rgba(20, 12, 8, 0.5);
+			background: rgba(24, 11, 4, 0.55);
 			border: none;
 		}
 		.lembar {
@@ -433,8 +437,7 @@
 			overflow-y: auto;
 			z-index: 40;
 			padding: 14px 16px 20px;
-			border-radius: 14px 14px 0 0;
-			border-bottom: none;
+			margin-bottom: -6px;
 		}
 		.kepala-lembar {
 			display: flex;
@@ -470,19 +473,23 @@
 		header {
 			gap: 10px;
 		}
+		.meta {
+			flex-basis: 100%;
+		}
 	}
 	.toast {
 		position: fixed;
 		left: 50%;
 		bottom: 22px;
 		transform: translateX(-50%);
-		background: var(--tinta);
-		color: var(--krem);
-		border: 2px solid var(--mustard);
-		border-radius: 10px;
+		background: var(--kertas-terang) var(--kertas);
+		color: var(--tinta);
+		border: var(--garis);
+		border-image: var(--bingkai-kecil);
+		border-radius: var(--sudut-kecil);
 		padding: 10px 18px;
 		font-weight: 600;
 		z-index: 60;
-		box-shadow: 0 4px 0 #000;
+		box-shadow: var(--bayangan);
 	}
 </style>

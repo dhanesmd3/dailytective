@@ -8,7 +8,7 @@
 
 **Kata kunci:** board game di meja kayu · karikatur jenaka · hangat · rumah Indonesia · misteri ringan
 
-**Bayangan besarnya:** pemain seolah duduk di depan papan permainan detektif di atas meja kayu, di malam hari. Semua elemen terasa seperti benda fisik: kartu karton, token, papan bermotif, stempel tinta. Ilustrasi ruangan dan tokoh bergaya **karikatur** seperti ilustrasi di kotak dan kartu board game: proporsi dilebih-lebihkan, garis tepi tegas, warna datar dengan bayangan sederhana.
+**Bayangan besarnya:** pemain seolah duduk di depan papan permainan detektif di atas meja kayu, di malam hari. Semua elemen terasa seperti benda fisik: kartu karton, token, papan bermotif, stempel tinta. Ilustrasi ruangan dan tokoh bergaya **karikatur** seperti ilustrasi di kotak dan kartu board game: proporsi dilebih-lebihkan, garis tinta tidak rata, warna **cat air** di atas kertas. Antarmukanya memakai bahan yang sama: kertas, sapuan cat, garis tinta, batik, dan taplak.
 
 **Bukan:** horor, realistis, gelap pekat, gaya anime, atau gaya flat korporat yang dingin.
 
@@ -20,17 +20,18 @@
 
 | Token | Hex | Nama | Pemakaian |
 |---|---|---|---|
-| `--kayu-gelap` | `#2B1D14` | Meja kayu | Latar halaman |
-| `--kayu-garis` | `#2F2017` | Serat kayu | Garis motif latar |
-| `--tinta` | `#1F1812` | Tinta | Garis tepi, teks di atas krem, bayangan kartu |
-| `--krem` | `#F4E7C9` | Karton | Kartu, panel, teks di atas latar gelap |
-| `--krem-redup` | `#CDB89A` | Karton tua | Teks sekunder di latar gelap |
-| `--mustard` | `#E2A72E` | Mustard | Aksen utama, bukti, tombol sekunder, nomor kasus |
-| `--merah-bata` | `#B23A2A` | Merah bata | Tombol TUDUH, stempel, tuduhan salah, coretan |
-| `--hijau-tua` | `#2E6B5E` | Hijau botol | Furnitur, aksen sekunder |
-| `--hijau-sukses` | `#2E6B47` | Hijau daun | Kasus terpecahkan |
-| `--biru-malam` | `#3E5C8A` | Biru malam | Aksen sekunder, langit malam |
-| `--coklat-teks` | `#6B5643` | Coklat | Label di atas kartu krem |
+| `--kayu-gelap` | `#3A2113` | Meja kayu | Latar halaman |
+| `--kayu-garis` | `rgba(24,11,4,.55)` | Serat kayu | Garis pembatas di atas kayu |
+| `--tinta` | `#33241D` | Tinta | Garis tepi, teks di atas krem, bayangan kartu |
+| `--krem` | `#F8EDD3` | Karton | Kartu, panel, teks di atas latar gelap |
+| `--krem-redup` | `#E6D2AC` | Karton tua | Teks sekunder di latar gelap |
+| `--mustard` | `#ECAE30` | Mustard | Aksen utama, bukti, tombol sekunder, nomor kasus |
+| `--merah-bata` | `#AD2F20` | Merah bata | Teks merah di atas kertas, stempel, tuduhan salah |
+| `--merah` | `#C8392B` | Merah cat | Bidang merah: tombol TUDUH, kartu terangkat |
+| `--hijau-tua` | `#2F7F6C` | Hijau botol | Furnitur, aksen sekunder |
+| `--hijau-sukses` | `#2B6B45` | Hijau daun | Kasus terpecahkan |
+| `--biru-malam` | `#3F6BA6` | Biru batik | Punggung kartu clue, aksen sekunder |
+| `--coklat-teks` | `#5F422F` | Coklat | Label di atas kartu krem |
 
 ### Warna status
 | Status | Warna | Catatan |
@@ -52,11 +53,11 @@
 
 | Peran | Font | Ukuran desktop | Ukuran HP | Catatan |
 |---|---|---|---|---|
-| Logo & judul besar | **Alfa Slab One** | 32–40 px | 22–28 px | Hanya untuk judul, label kartu, tombol utama |
-| Label kartu / tombol utama | Alfa Slab One | 14–16 px | 13–15 px | Huruf kapital, `letter-spacing` 0,5–1 px |
-| Teks isi | **Work Sans** 400–500 | 15–16 px | 14–15 px | Tinggi baris 1,4–1,5 |
-| Teks tebal / nama | Work Sans 600–700 | 14–17 px | 13–15 px | – |
-| Teks kecil / label | Work Sans 600 | 12–13 px | 12 px | Minimum 12 px |
+| Logo & judul besar | **Chelsea Market** | 28–50 px | 22–28 px | Hanya untuk judul, label kartu, tombol utama |
+| Label kartu / tombol utama | Chelsea Market | 14–18 px | 14–16 px | Huruf biasa, bukan kapital; hanya satu ketebalan, jangan ditebalkan |
+| Teks isi | **Shantell Sans** 450 | 15–16 px | 14–15 px | Tinggi baris 1,4–1,5 |
+| Teks tebal / nama | Shantell Sans 600–700 | 14–17 px | 13–15 px | – |
+| Teks kecil / label | Shantell Sans 600 | 12–13 px | 12 px | Minimum 12 px |
 
 Kedua font tersedia gratis di Google Fonts dengan lisensi Open Font License.
 
@@ -64,14 +65,15 @@ Kedua font tersedia gratis di Google Fonts dengan lisensi Open Font License.
 
 | Elemen | Gaya |
 |---|---|
-| **Latar** | Serat kayu gelap dengan garis horizontal halus |
-| **Kartu** | Krem, garis tepi `--tinta` 2–3 px, sudut 8–10 px, bayangan padat ke bawah 3–5 px (tanpa blur) |
+| **Latar** | Papan meja kayu cat air (`meja.webp`) dengan cahaya lampu dari atas |
+| **Kartu** | Kertas cat air, bingkai tinta tidak rata (`border-image`), bayangan jatuh ke meja |
+| **Kartu clue** | Punggung batik kawung biru; lambang sesuai judul kartu dilihat lewat kaca pembesar. Lambang tidak boleh membocorkan isi |
 | **Token** | Lingkaran krem bergaris tinta dengan bayangan padat |
-| **Bingkai papan** | Pola kotak-kotak mustard/krem, seperti tepi papan board game |
-| **Stempel** | Teks Alfa Slab One di dalam kotak bergaris merah bata, miring 6–10° |
-| **Tombol utama** | Seperti tombol karton: warna penuh, garis tinta, bayangan padat; saat ditekan, bayangan hilang dan tombol turun 2 px |
+| **Bingkai papan** | Taplak kotak-kotak merah Nenek |
+| **Stempel** | Teks Chelsea Market di dalam kotak bergaris merah bata, miring 6–10° |
+| **Tombol utama** | Sapuan cat dalam garis tinta; miring sedikit saat disorot, turun 2 px saat ditekan |
 | **Chip ruangan** | Pil bergaris mustard; yang aktif terisi mustard |
-| **Ikon** | Garis tebal (2 px pada 24 px), ujung membulat, tanpa emoji di UI |
+| **Ikon** | Digambar di `tools/ilustrasi/ikon.mjs` dengan gaya yang sama seperti potret, tanpa emoji di UI |
 
 **Hindari:** gradien warna-warni, efek kaca (*glassmorphism*), bayangan blur yang lembut, kartu dengan garis aksen di sisi kiri.
 
