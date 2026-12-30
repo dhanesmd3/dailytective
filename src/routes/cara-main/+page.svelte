@@ -1,7 +1,6 @@
 <script lang="ts">
 	import HalamanStatis from '$lib/components/HalamanStatis.svelte';
 	import MatriksSkor from '$lib/components/MatriksSkor.svelte';
-	import TeksTanda from '$lib/components/TeksTanda.svelte';
 	import { pakaiT } from '$lib/i18n';
 
 	const t = pakaiT();
@@ -17,12 +16,12 @@
 		<h2>2. Read the opening clues</h2>
 		<p>A few clues are free and always visible. They are never enough on their own to name the full answer.</p>
 
-		<h2>3. Fill in the grid</h2>
+		<h2>3. Fill in the suspect board</h2>
 		<ul>
 			<li>Each suspect had exactly one item and was in exactly one place. No two suspects share an item or a place.</li>
-			<li>Tap a cell once for <TeksTanda teks="✗" /> (impossible), twice for <TeksTanda teks="●" /> (certain), a third time to clear it.</li>
-			<li>With auto-cross on, a <TeksTanda teks="●" /> crosses out the rest of its row and column for you. You can undo.</li>
-			<li>Your grid is saved on this device.</li>
+			<li>Tap a slot next to a suspect, then pick the item or place. Not sure yet? Mark the impossible ones <strong>Not this</strong>.</li>
+			<li>Anything you give to one suspect fades out for the others. Tap it again to clear it.</li>
+			<li>Your notes are saved on this device.</li>
 		</ul>
 
 		<h2>4. Flip clue cards if you're stuck</h2>
@@ -30,10 +29,10 @@
 
 		<h2>5. Accuse</h2>
 		<ul>
-			<li>Pick the culprit and their pairings. The <strong>Fill from grid</strong> button copies what you marked <TeksTanda teks="●" />.</li>
+			<li>Tap the culprit's face. Their item and place come straight from the board.</li>
 			<li>You get <strong>3 tries</strong>. If you're wrong, you learn how many parts were right, but not which ones. You can't repeat the same accusation.</li>
 			<li>Missed all 3? <strong>Retry the case</strong> (your opened cards stay open) or <strong>show the answer</strong>. Retries don't change your stats or streak.</li>
-			<li>Once it's over you see the full grid, every card, and the shortest card route the solver found.</li>
+			<li>Once it's over you see every match, every card, and the shortest card route the solver found.</li>
 		</ul>
 
 		<h2>Score</h2>
@@ -64,12 +63,12 @@
 		<h2>2. Baca clue awal</h2>
 		<p>Beberapa clue gratis dan selalu terlihat. Clue awal saja tidak pernah cukup untuk menjawab semuanya.</p>
 
-		<h2>3. Isi grid</h2>
+		<h2>3. Isi papan tersangka</h2>
 		<ul>
 			<li>Setiap tersangka memegang tepat satu barang dan berada di tepat satu tempat. Tidak ada dua tersangka yang berbagi barang atau tempat.</li>
-			<li>Ketuk sel sekali untuk <TeksTanda teks="✗" /> (tidak mungkin), dua kali untuk <TeksTanda teks="●" /> (pasti), tiga kali untuk mengosongkan.</li>
-			<li>Kalau coret otomatis aktif, <TeksTanda teks="●" /> langsung mencoret sisa baris dan kolomnya. Ada tombol urungkan.</li>
-			<li>Isi grid tersimpan di perangkat ini.</li>
+			<li>Ketuk slot di samping tersangka, lalu pilih barang atau tempatnya. Belum yakin? Tandai <strong>Bukan</strong> untuk yang tidak mungkin.</li>
+			<li>Yang sudah dipasang ke satu orang otomatis pudar di orang lain. Ketuk lagi untuk mengosongkan.</li>
+			<li>Catatanmu tersimpan di perangkat ini.</li>
 		</ul>
 
 		<h2>4. Buka kartu clue kalau buntu</h2>
@@ -77,10 +76,10 @@
 
 		<h2>5. Menuduh</h2>
 		<ul>
-			<li>Pilih pelaku beserta pasangannya. Tombol <strong>Isi dari grid</strong> menyalin yang sudah kamu tandai <TeksTanda teks="●" />.</li>
+			<li>Ketuk wajah pelakunya. Barang dan tempatnya otomatis diambil dari papan.</li>
 			<li>Kamu punya <strong>3 kesempatan</strong>. Kalau salah, kamu diberi tahu berapa bagian yang tepat, tapi tidak bagian yang mana. Tuduhan yang sama tidak bisa diulang.</li>
 			<li>Meleset tiga kali? <strong>Ulangi kasus</strong> (kartu yang sudah dibuka tetap terbuka) atau <strong>tampilkan jawaban</strong>. Mengulang tidak mengubah statistik maupun streak.</li>
-			<li>Setelah selesai, kamu bisa melihat grid lengkap, semua kartu, dan rute kartu tercepat yang ditemukan solver.</li>
+			<li>Setelah selesai, kamu bisa melihat pasangan lengkap, semua kartu, dan rute kartu tercepat yang ditemukan solver.</li>
 		</ul>
 
 		<h2>Skor</h2>

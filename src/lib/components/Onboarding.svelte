@@ -5,7 +5,6 @@
 	import MatriksSkor from './MatriksSkor.svelte';
 	import Modal from './Modal.svelte';
 	import Potret from './Potret.svelte';
-	import TeksTanda from './TeksTanda.svelte';
 
 	let { selesai }: { selesai: () => void } = $props();
 	const t = pakaiT();
@@ -14,10 +13,8 @@
 	const judul = $derived(t(`ob.${langkah + 1}.judul` as KunciTeks));
 	const isi = $derived(t(`ob.${langkah + 1}.isi` as KunciTeks));
 
-	// Grid contoh untuk langkah 2: Dimas ● kantong kresek, sisa baris & kolom ✗.
-	const ORANG = ['dimas', 'sri', 'raka'];
+	// Papan contoh untuk langkah 2: kantong kresek sudah dipasang ke Dimas, jadi pudar di Mbok Sri.
 	const BARANG = ['kantong_kresek', 'sarung', 'tas_belanja'];
-	const contoh = (o: number, b: number) => (o === 0 && b === 0 ? 'v' : o === 0 || b === 0 ? 'x' : '');
 </script>
 
 <Modal judul={t('ob.judul')} tutup={selesai} labelTutup={t('umum.tutup')} lebar={560}>
@@ -25,22 +22,12 @@
 		{#if langkah === 0}
 			<div class="gambar"><img src="/adegan/2026-11-02.webp" alt="" width="1344" height="784" /></div>
 		{:else if langkah === 1}
-			<table class="mini">
-				<thead>
-					<tr><th></th>{#each BARANG as b (b)}<th><Ikon id={b} ukuran={30} /></th>{/each}</tr>
-				</thead>
-				<tbody>
-					{#each ORANG as o, i (o)}
-						<tr>
-							<th><Potret id={o} ukuran={30} /></th>
-							{#each BARANG as b, j (b)}
-								{@const v = contoh(i, j)}
-								<td class:x={v === 'x'} class:v={v === 'v'}>{#if v}<Ikon id={v === 'x' ? 'ui_silang' : 'ui_bulat'} ukuran={28} />{/if}</td>
-							{/each}
-						</tr>
-					{/each}
-				</tbody>
-			</table>
+			<div class="mini">
+				<Potret id="dimas" ukuran={58} />
+				<span class="slot terisi"><Ikon id={BARANG[0]} ukuran={44} /></span>
+				<Potret id="sri" ukuran={58} />
+				<span class="slot">{#each BARANG as b, i (b)}<i class:pudar={i === 0}><Ikon id={b} ukuran={36} /></i>{/each}</span>
+			</div>
 		{:else if langkah === 2}
 			<div class="dua-kartu">
 				<div class="punggung"><Lambang id="tono" ukuran={66} /><strong>{t('ob.demo.kartu')}</strong></div>
@@ -61,7 +48,7 @@
 	</div>
 	<p class="nomor">{t('ob.langkah', { n: langkah + 1, m: JUMLAH })}</p>
 	<h3>{judul}</h3>
-	<p class="isi"><TeksTanda teks={isi} /></p>
+	<p class="isi">{isi}</p>
 
 	{#snippet kaki()}
 		<div class="aksi">
@@ -97,25 +84,27 @@
 		height: auto;
 	}
 	.mini {
-		border-collapse: collapse;
+		display: grid;
+		grid-template-columns: auto 170px;
+		align-items: center;
+		gap: 10px 14px;
 	}
-	.mini td {
-		width: 40px;
-		height: 40px;
-		border: 1px solid var(--garis-halus);
-		background: rgba(255, 253, 246, 0.8);
+	.slot {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 8px;
+		min-height: 62px;
+		border: 2.5px dashed #a98a5f;
+		border-radius: 12px 9px 13px 8px;
 	}
-	.mini td :global(img) {
-		margin: auto;
+	.slot.terisi {
+		border: 2.5px solid var(--tinta);
+		background: var(--kertas-terang);
 	}
-	.mini td.x {
-		background: rgba(200, 57, 43, 0.12);
-	}
-	.mini td.v {
-		background: rgba(77, 154, 92, 0.32);
-	}
-	.mini th {
-		padding: 2px 6px;
+	.pudar {
+		opacity: 0.22;
+		filter: grayscale(1);
 	}
 	.dua-kartu {
 		display: flex;
