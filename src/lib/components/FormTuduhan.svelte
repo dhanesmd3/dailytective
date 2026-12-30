@@ -1,13 +1,12 @@
 <!--
-	Form tuduhan: pilih pelaku, lalu barang, tempat, (motif), (clue palsu). Memilih pelaku otomatis mengisi
-	pasangannya dari tanda ● di grid. Penilaian tetap di server; di sini hanya pilihan dan riwayat.
+	Form tuduhan: cukup pilih pelakunya; barang, tempat, dan motifnya diambil dari slotnya di papan tersangka.
+	Hari bukti palsu juga menanyakan clue mana yang palsu. Penilaian tetap di server; di sini hanya pilihan dan riwayat.
 -->
 <script lang="ts">
-	import { pasanganDariGrid } from '$lib/client/grid';
-	import type { Tanda } from '$lib/client/lokal';
 	import type { KasusPublik } from '$lib/engine/permainan';
-	import type { BagianTuduhan, Kategori, Kombinasi, Tuduhan } from '$lib/engine/types';
+	import type { BagianTuduhan, Kombinasi, Tuduhan } from '$lib/engine/types';
 	import { pakaiT } from '$lib/i18n';
+	import type { Catatan, Slot } from '$lib/papan';
 	import { labelKategori, umpanBalik } from '$lib/teks';
 	import Ikon from './Ikon.svelte';
 	import Potret from './Potret.svelte';
@@ -15,19 +14,24 @@
 	let {
 		kasus,
 		tuduhan,
-		tanda,
+		catatan,
 		sibuk,
 		ontuduh
 	}: {
 		kasus: KasusPublik;
 		tuduhan: Tuduhan[];
-		tanda: Record<string, Tanda>;
+		catatan: Catatan;
 		sibuk: boolean;
 		ontuduh: (k: Partial<Kombinasi>) => void;
 	} = $props();
 
 	const t = pakaiT();
-	let pilih = $state<Partial<Record<BagianTuduhan, string>>>({});
+	let siapa = $state<string>();
+	let palsu = $state<string>();
+	const slot = $derived(kasus.bagian.filter((b): b is Slot => b !== 'siapa' && b !== 'palsu'));
+	const isi = $derived(siapa ? catatan.isi[siapa] : undefined);
+	const pilih = $derived<Partial<Record<BagianTuduhan, string>>>({ siapa, ...isi, palsu });
+	const slotPenuh = $derived(slot.every((b) => isi?.[b]));
 	const sisa = $derived(kasus.maks_tuduhan - tuduhan.length);
 	const lengkap = $derived(kasus.bagian.every((b) => pilih[b]));
 	const sama = (a: Partial<Kombinasi>) => kasus.bagian.every((b) => a[b] === pilih[b]);
@@ -39,24 +43,9 @@
 			: ((kasus.pilihan[b] ?? []) as { id: string; nama: string }[]);
 	const nama = (b: BagianTuduhan, id: string | undefined) => opsi(b).find((o) => o.id === id)?.nama ?? '?';
 
-	function isiDariGrid(siapa: string) {
-		const baru = { ...pilih, siapa };
-		for (const k of ['pakai', 'dimana', 'kenapa'] as Kategori[]) {
-			if (!kasus.bagian.includes(k)) continue;
-			const id = pasanganDariGrid(tanda, siapa, k, opsi(k));
-			if (id) baru[k] = id;
-		}
-		pilih = baru;
-	}
-
-	function pilihOpsi(b: BagianTuduhan, id: string) {
-		if (b === 'siapa' && pilih.siapa !== id) isiDariGrid(id);
-		else pilih = { ...pilih, [b]: id };
-	}
-
 	function kirim() {
 		if (!lengkap || ganda || sibuk) return;
-		ontuduh({ ...pilih });
+		ontuduh(Object.fromEntries(kasus.bagian.map((b) => [b, pilih[b]])));
 	}
 </script>
 
@@ -71,36 +60,47 @@
 		</span>
 	</div>
 
-	{#each kasus.bagian as b (b)}
+	<div class="wajah" role="group" aria-labelledby="judul-tuduh">
+		{#each kasus.pilihan.siapa as o (o.id)}
+			<button class:aktif={siapa === o.id} aria-pressed={siapa === o.id} onclick={() => (siapa = o.id)}>
+				<Potret id={o.id} ukuran={60} />
+				<span>{o.nama}</span>
+			</button>
+		{/each}
+	</div>
+
+	{#if siapa}
+		<ul class="bawaan">
+			{#each slot as b (b)}
+				<li class:kosong={!isi?.[b]}>
+					{#if isi?.[b]}<Ikon id={isi[b]} ukuran={32} /> {nama(b, isi[b])}{:else}{labelKategori(t, b)}: {t('tuduh.belum')}{/if}
+				</li>
+			{/each}
+		</ul>
+	{/if}
+
+	{#if kasus.ada_palsu}
 		<fieldset>
-			<legend class="label">{labelKategori(t, b)}</legend>
-			<div class="opsi" class:siapa={b === 'siapa'}>
-				{#each opsi(b) as o (o.id)}
-					<button class="pilih" class:aktif={pilih[b] === o.id} aria-pressed={pilih[b] === o.id} onclick={() => pilihOpsi(b, o.id)}>
-						{#if b === 'siapa'}
-							<Potret id={o.id} ukuran={36} />
-						{:else if b !== 'palsu'}
-							<Ikon id={o.id} ukuran={30} />
-						{/if}
-						<span>{o.nama}</span>
-					</button>
+			<legend class="label">{t('tuduh.palsu_mana')}</legend>
+			<div class="opsi">
+				{#each opsi('palsu') as o (o.id)}
+					<button class="pilih" class:aktif={palsu === o.id} aria-pressed={palsu === o.id} onclick={() => (palsu = o.id)}>{o.nama}</button>
 				{/each}
 			</div>
 		</fieldset>
-	{/each}
+	{/if}
 
-	<div class="kirim">
-		{#if pilih.siapa}
-			<button class="tombol-teks gelap" onclick={() => isiDariGrid(pilih.siapa!)}>{t('tuduh.dari_grid')}</button>
-		{/if}
-		<button class="tombol merah" disabled={!lengkap || ganda || sibuk} onclick={kirim}>
-			{sibuk ? '…' : t('tuduh.tombol')}
-		</button>
-	</div>
-	{#if !lengkap}
-		<p class="catatan">{t('tuduh.lengkapi')}</p>
-	{:else if ganda}
+	<button class="tombol merah kirim" disabled={!lengkap || ganda || sibuk} onclick={kirim}>
+		{sibuk ? '…' : siapa ? t('tuduh.nama', { nama: nama('siapa', siapa) }) : t('tuduh.tombol')}
+	</button>
+	{#if ganda}
 		<p class="catatan peringatan">{t('tuduh.ganda')}</p>
+	{:else if !siapa}
+		<p class="catatan">{t('tuduh.pilih_orang')}</p>
+	{:else if !slotPenuh}
+		<p class="catatan">{t('tuduh.isi_slot', { nama: nama('siapa', siapa) })}</p>
+	{:else if !lengkap}
+		<p class="catatan">{t('tuduh.pilih_palsu')}</p>
 	{/if}
 
 	{#if tuduhan.length}
@@ -176,9 +176,6 @@
 		min-height: 36px;
 		color: var(--tinta);
 	}
-	.opsi.siapa .pilih {
-		padding: 3px 9px 3px 3px;
-	}
 	.pilih.aktif {
 		background: var(--mustard) var(--sapuan);
 		background-blend-mode: multiply;
@@ -186,17 +183,59 @@
 		box-shadow: var(--tepi-basah), 0 2px 0 var(--tinta);
 		transform: rotate(-1deg);
 	}
-	.kirim {
+	.wajah {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+		gap: 6px;
+	}
+	.wajah button {
+		display: grid;
+		justify-items: center;
+		gap: 3px;
+		padding: 6px 2px;
+		background: none;
+		border: 2px solid transparent;
+		border-radius: 14px 10px 15px 9px;
+		color: var(--tinta);
+		font-size: 13.5px;
+		font-weight: 650;
+		line-height: 1.15;
+		cursor: pointer;
+	}
+	.wajah button:hover {
+		background: rgba(236, 174, 48, 0.25);
+	}
+	.wajah button.aktif {
+		background: rgba(236, 174, 48, 0.55);
+		border-color: var(--tinta);
+	}
+	.bawaan {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		display: flex;
-		justify-content: flex-end;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px 18px;
+		font-size: 14px;
+		font-weight: 650;
+	}
+	.bawaan li {
+		display: flex;
 		align-items: center;
-		gap: 8px;
-		margin-top: 2px;
+		gap: 6px;
+	}
+	.bawaan .kosong {
+		color: var(--merah-bata);
+	}
+	.kirim {
+		width: 100%;
 	}
 	.catatan {
-		font-size: 12px;
+		font-size: 13px;
 		color: var(--coklat-teks);
-		text-align: right;
+		text-align: center;
 	}
 	.catatan.peringatan {
 		color: var(--merah-bata);

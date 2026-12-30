@@ -1,27 +1,28 @@
 <!--
 	Satu kasus dalam satu halaman (dokumen 09 bagian 2): kartu ilustrasi + cerita, clue awal + kartu tertutup,
-	tersangka & barang bukti, grid deduksi, dan form tuduhan. Setelah selesai, layar hasil tampil di atas papan.
+	tersangka & barang bukti, papan tersangka, dan form tuduhan. Setelah selesai, layar hasil tampil di atas papan.
 	Semua aturan (kartu, tuduhan, solusi) diputuskan server; komponen ini hanya menampilkan.
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { api, pesanGalat } from '$lib/client/api';
-	import { baca, KUNCI, tulis, type Tanda } from '$lib/client/lokal';
+	import { baca, KUNCI, tulis } from '$lib/client/lokal';
 	import { bunyi } from '$lib/client/suara';
 	import type { HasilAkhir, KartuTerbuka, KasusPublik, StatistikPribadi } from '$lib/engine/permainan';
 	import type { Kombinasi, StatusSesi, Tuduhan } from '$lib/engine/types';
 	import type { DataHariIni } from '$lib/server/layanan';
 	import { pakaiT } from '$lib/i18n';
+	import { catatanKosong, type Catatan } from '$lib/papan';
 	import DaftarPilihan from './DaftarPilihan.svelte';
 	import FormTuduhan from './FormTuduhan.svelte';
-	import GridDeduksi from './GridDeduksi.svelte';
 	import Hasil from './Hasil.svelte';
 	import KartuAdegan from './KartuAdegan.svelte';
 	import Konfirmasi from './Konfirmasi.svelte';
 	import Logo from './Logo.svelte';
 	import Onboarding from './Onboarding.svelte';
 	import PanelClue from './PanelClue.svelte';
+	import PapanTersangka from './PapanTersangka.svelte';
 	import PengaturanModal from './PengaturanModal.svelte';
 	import StatistikModal from './StatistikModal.svelte';
 
@@ -39,7 +40,7 @@
 	let akhir = $state<HasilAkhir | null>(awal?.akhir ?? null);
 	let statistik = $state<StatistikPribadi>(untrack(() => data.statistik));
 	let percobaan = $state(awal?.percobaan ?? 1);
-	let tanda = $state<Record<string, Tanda>>({});
+	let catatan = $state.raw<Catatan>(catatanKosong());
 
 	let modal = $state<null | 'statistik' | 'onboarding' | 'pengaturan' | 'reset'>(null);
 	let lembarClue = $state(false);
@@ -53,13 +54,13 @@
 
 	let siap = $state(false);
 	onMount(() => {
-		tanda = baca(KUNCI.grid(kasus.tanggal), {});
+		catatan = baca(KUNCI.papan(kasus.tanggal), catatanKosong());
 		if (!baca(KUNCI.onboarding, false)) modal = 'onboarding';
 		else if (status === null) mulai();
 		siap = true;
 	});
 	$effect(() => {
-		if (siap) tulis(KUNCI.grid(kasus.tanggal), tanda);
+		if (siap) tulis(KUNCI.papan(kasus.tanggal), catatan);
 	});
 	$effect(() => {
 		if (siap) tulis(KUNCI.statistik, statistik);
@@ -123,7 +124,7 @@
 		}
 	}
 
-	/** Setelah gagal: 3 kesempatan baru. Kartu yang sudah terbuka dan tanda grid tetap. */
+	/** Setelah gagal: 3 kesempatan baru. Kartu yang sudah terbuka dan catatan papan tetap. */
 	async function ulangiKasus() {
 		sibukHasil = true;
 		try {
@@ -155,7 +156,7 @@
 	async function resetSesi() {
 		modal = null;
 		await api.resetSesi(kasus.id);
-		tulis(KUNCI.grid(kasus.tanggal), {});
+		tulis(KUNCI.papan(kasus.tanggal), catatanKosong());
 		location.reload();
 	}
 </script>
@@ -205,12 +206,12 @@
 		<div class="pilihan"><DaftarPilihan {kasus} /></div>
 		<div class="kanan">
 			<div class="tempel">
-				<section class="kartu grid-kartu" aria-labelledby="judul-grid">
-					<h2 id="judul-grid">{t('grid.judul')}</h2>
-					<GridDeduksi {kasus} bind:tanda />
+				<section class="kartu papan-kartu" aria-labelledby="judul-papan">
+					<h2 id="judul-papan">{t('slot.judul')}</h2>
+					<PapanTersangka {kasus} bind:catatan />
 				</section>
 				{#if berjalan}
-					<FormTuduhan {kasus} {tuduhan} {tanda} sibuk={sibukTuduh} ontuduh={tuduh} />
+					<FormTuduhan {kasus} {tuduhan} {catatan} sibuk={sibukTuduh} ontuduh={tuduh} />
 				{/if}
 			</div>
 		</div>
@@ -358,19 +359,19 @@
 		top: 12px;
 		display: grid;
 		gap: 16px;
-		/* grid Minggu + form bisa lebih tinggi dari layar: gulir di dalam kolom kanan */
+		/* papan Minggu + form bisa lebih tinggi dari layar: gulir di dalam kolom kanan */
 		max-height: calc(100vh - 24px);
 		overflow-y: auto;
 		/* ruang untuk bayangan dan garis tinta yang keluar sedikit dari kotaknya */
 		padding: 3px 4px 10px;
 		margin-inline: -4px;
 	}
-	.grid-kartu {
+	.papan-kartu {
 		padding: 14px 16px 16px;
 		display: grid;
 		gap: 8px;
 	}
-	.grid-kartu h2 {
+	.papan-kartu h2 {
 		font-size: 21px;
 	}
 	.buka-lembar,
@@ -398,7 +399,7 @@
 		.clue {
 			order: 3;
 		}
-		.grid-kartu {
+		.papan-kartu {
 			order: 4;
 		}
 		.tempel > :global(.form) {
@@ -464,7 +465,7 @@
 		}
 	}
 	@media (max-width: 640px) {
-		.grid-kartu {
+		.papan-kartu {
 			padding-inline: 8px;
 		}
 		.halaman {
